@@ -1,11 +1,11 @@
-import type { UseFormReturn } from "react-hook-form";
-
-import { generalSettingsFormIds } from "../constants/general-settings.constants";
-
 import { PlatformIdentitySection } from "./platform-identity-section";
 import { PlatformJoiningSection } from "./platform-joining-section";
 
-import type { PlatformSettingsValues } from "../types/general-settings.types";
+import type { UseFormReturn } from "react-hook-form";
+
+import { generalSettingsFormIds } from "../../constants/general-settings.constants";
+
+import type { PlatformSettingsValues } from "../../types/general-settings.types";
 
 interface PlatformSettingsFormProps {
   form: UseFormReturn<PlatformSettingsValues>;
@@ -23,6 +23,7 @@ export const PlatformSettingsForm = ({
       className="space-y-4"
     >
       <PlatformIdentitySection control={form.control} />
+
       <PlatformJoiningSection control={form.control} />
     </form>
   );

@@ -1,4 +1,7 @@
 import type { ReactNode } from "react";
+
+import { Badge } from "@/shared/components/ui";
+
 import type { LucideIcon } from "lucide-react";
 
 interface SettingsSectionCardProps {
@@ -22,7 +25,7 @@ export const SettingsSectionCard = ({
 }: SettingsSectionCardProps) => {
   return (
     <section className="overflow-hidden rounded-xl border border-border bg-white shadow-sm">
-      <header className="flex items-start justify-between gap-3 border-b border-border bg-light-sand/30 px-5 py-4">
+      <header className="flex flex-wrap items-start justify-between gap-3 border-b border-border bg-light-sand/30 px-5 py-4">
         <div className="flex items-start gap-3">
           <span className="rounded-md border border-border bg-white p-2 text-primary">
             <Icon className="size-5" />
@@ -39,13 +42,7 @@ export const SettingsSectionCard = ({
           </div>
         </div>
 
-        {badge && (
-          <span
-            className={`shrink-0 rounded px-2 py-1 text-[11px] font-semibold ${badgeClassName}`}
-          >
-            {badge}
-          </span>
-        )}
+        {badge && <Badge className={`${badgeClassName}`}>{badge}</Badge>}
       </header>
 
       <div className={bodyClassName}>{children}</div>

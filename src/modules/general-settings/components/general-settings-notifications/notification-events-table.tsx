@@ -6,11 +6,10 @@ import {
   TableHeader,
   TableRow,
 } from "@/shared/components/common";
-
-import { ChannelStatusCell } from "../atoms/channel-status-cell";
-import { notificationsCopy } from "../constants/content-notifications-copy.constants";
-import { eventDotClassNames } from "../constants/general-settings.presentation";
-import { notificationEvents } from "../data/notifications-settings.data";
+import { ChannelStatusCell } from "../../atoms/channel-status-cell";
+import { notificationsCopy } from "../../constants/content-notifications-copy.constants";
+import { eventDotClassNames } from "../../constants/general-settings.presentation";
+import { notificationEvents } from "../../data/notifications-settings.data";
 
 export const NotificationEventsTable = () => {
   const copy = notificationsCopy.events;
@@ -57,7 +56,8 @@ export const NotificationEventsTable = () => {
                     <p className="text-sm font-bold text-primary">
                       {event.title}
                     </p>
-                    <p className="mt-0.5 max-w-70 text-xs leading-5 text-text-muted">
+
+                    <p className="mt-0.5 max-w-70 text-xs leading-5 text-text-secondary">
                       {event.description}
                     </p>
                   </div>
@@ -80,7 +80,8 @@ export const NotificationEventsTable = () => {
                 <p className="text-xs font-semibold text-primary">
                   {event.recipientsTitle}
                 </p>
-                <p className="mt-0.5 max-w-60 text-[11px] leading-4 text-text-muted">
+
+                <p className="mt-0.5 max-w-60 text-[11px] leading-4 text-text-secondary">
                   {event.recipientsDetail}
                 </p>
               </TableCell>

@@ -1,17 +1,20 @@
 import {
+  Field,
+  FieldError,
+  FieldLabel,
+  FieldDescription,
+  InputGroup,
+  InputGroupAddon,
+  InputGroupInput,
+  InputGroupText,
+} from "@/shared/components/ui";
+
+import {
   Controller,
   type Control,
   type FieldPath,
   type FieldValues,
 } from "react-hook-form";
-
-import { Field, FieldError, FieldLabel } from "@/shared/components/ui/field";
-import {
-  InputGroup,
-  InputGroupAddon,
-  InputGroupInput,
-  InputGroupText,
-} from "@/shared/components/ui/input-group";
 
 interface SettingsNumberFieldProps<TFieldValues extends FieldValues> {
   control: Control<TFieldValues>;
@@ -41,32 +44,26 @@ export const SettingsNumberField = <TFieldValues extends FieldValues>({
               {label}
             </FieldLabel>
 
-            {boxed && helper && (
-              <p className="text-xs leading-5 text-text-muted">{helper}</p>
-            )}
+            {boxed && helper && <FieldDescription>{helper}</FieldDescription>}
 
-            <InputGroup className="h-11 bg-white">
+            <InputGroup className="h-11 px-3 bg-white">
               <InputGroupInput
                 {...field}
                 id={field.name}
                 type="number"
-                dir="ltr"
                 value={Number.isNaN(field.value) ? "" : (field.value ?? "")}
                 onChange={(event) => field.onChange(event.target.valueAsNumber)}
                 aria-invalid={fieldState.invalid}
-                className="h-full text-left font-semibold"
               />
 
               <InputGroupAddon align="inline-end">
-                <InputGroupText className="text-xs text-text-muted">
+                <InputGroupText className="text-xs text-text-secondary">
                   {suffix}
                 </InputGroupText>
               </InputGroupAddon>
             </InputGroup>
 
-            {!boxed && helper && (
-              <p className="text-xs leading-5 text-text-muted">{helper}</p>
-            )}
+            {!boxed && helper && <FieldDescription>{helper}</FieldDescription>}
 
             <FieldError errors={[fieldState.error]} />
           </Field>

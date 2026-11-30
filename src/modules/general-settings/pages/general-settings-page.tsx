@@ -1,12 +1,12 @@
 import { Tabs, TabsContent } from "@/shared/components/ui/tabs";
 
-import { ContentSettingsForm } from "../components/content-settings-form";
-import {
-  GeneralSettingsSaveBar,
-  GeneralSettingsTabsBar,
-} from "../components/general-settings-header";
-import { NotificationsSettingsForm } from "../components/notifications-settings-form";
-import { PlatformSettingsForm } from "../components/platform-settings-form";
+import { ContentSettingsForm } from "../components/general-settings-content/content-settings-form";
+import { GeneralSettingsTabsBar } from "../components/general-settings-tabs-bar";
+import { NotificationsSettingsForm } from "../components/general-settings-notifications/notifications-settings-form";
+import { PlatformSettingsForm } from "../components/general-settings-platform/platform-settings-form";
+
+import { GeneralSettingsSaveBar } from "../components/general-settings-savd-bar";
+
 import { useGeneralSettings } from "../hooks/use-general-settings";
 
 export const GeneralSettingsPage = () => {

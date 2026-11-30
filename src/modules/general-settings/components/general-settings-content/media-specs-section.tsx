@@ -1,18 +1,18 @@
+import { Checkbox, FieldLabel } from "@/shared/components/ui";
+import { SettingsNumberField } from "../../atoms/settings-number-field";
+import { SettingsSectionCard } from "../../atoms/settings-section-card";
+import { SettingsSelectField } from "../../atoms/settings-select-field";
+
 import { Controller, type Control } from "react-hook-form";
 
-import { SettingsNumberField } from "../atoms/settings-number-field";
-import { SettingsSectionCard } from "../atoms/settings-section-card";
-import { SettingsSelectField } from "../atoms/settings-select-field";
-import { Checkbox } from "@/shared/components/ui/checkbox";
-import { FieldLabel } from "@/shared/components/ui/field";
-import { mediaCopy } from "../constants/content-notifications-copy.constants";
-import { sectionPresentation } from "../constants/general-settings.presentation";
+import { mediaCopy } from "../../constants/content-notifications-copy.constants";
+import { sectionPresentation } from "../../constants/general-settings.presentation";
 import {
   imageFormatOptions,
   watermarkPolicyOptions,
-} from "../data/content-settings.data";
+} from "../../data/content-settings.data";
 
-import type { ContentSettingsValues } from "../types/general-settings.types";
+import type { ContentSettingsValues } from "../../types/general-settings.types";
 
 interface MediaSpecsSectionProps {
   control: Control<ContentSettingsValues>;
@@ -45,6 +45,7 @@ export const MediaSpecsSection = ({ control }: MediaSpecsSectionProps) => {
           label={copy.watermarkLabel}
           options={watermarkPolicyOptions}
           boxed
+          triggerClassName="bg-white"
         />
       </div>
 
@@ -70,7 +71,8 @@ export const MediaSpecsSection = ({ control }: MediaSpecsSectionProps) => {
                       <span className="block text-sm font-bold text-primary">
                         {format.label}
                       </span>
-                      <span className="mt-0.5 block text-[11px] text-text-muted">
+
+                      <span className="mt-0.5 block text-[11px] text-text-secondary">
                         {format.description}
                       </span>
                     </span>

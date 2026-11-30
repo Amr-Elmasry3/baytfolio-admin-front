@@ -1,4 +1,15 @@
 import type { ReactNode } from "react";
+
+import {
+  Field,
+  FieldError,
+  FieldLabel,
+  FieldDescription,
+  InputGroup,
+  InputGroupAddon,
+  InputGroupInput,
+} from "@/shared/components/ui";
+
 import {
   Controller,
   type Control,
@@ -6,20 +17,12 @@ import {
   type FieldValues,
 } from "react-hook-form";
 
-import { Field, FieldError, FieldLabel } from "@/shared/components/ui/field";
-import {
-  InputGroup,
-  InputGroupAddon,
-  InputGroupInput,
-} from "@/shared/components/ui/input-group";
-
 interface SettingsTextFieldProps<TFieldValues extends FieldValues> {
   control: Control<TFieldValues>;
   name: FieldPath<TFieldValues>;
   label: string;
   helper?: string;
   type?: string;
-  dir?: "ltr" | "rtl";
   startAddon?: ReactNode;
   endAddon?: ReactNode;
   readOnly?: boolean;
@@ -31,7 +34,6 @@ export const SettingsTextField = <TFieldValues extends FieldValues>({
   label,
   helper,
   type = "text",
-  dir,
   startAddon,
   endAddon,
   readOnly = false,
@@ -42,22 +44,15 @@ export const SettingsTextField = <TFieldValues extends FieldValues>({
       name={name}
       render={({ field, fieldState }) => (
         <Field data-invalid={fieldState.invalid}>
-          <FieldLabel htmlFor={field.name} className="text-sm font-semibold">
-            {label}
-          </FieldLabel>
+          <FieldLabel htmlFor={field.name}>{label}</FieldLabel>
 
-          <InputGroup className="h-11">
-            {startAddon && (
-              <InputGroupAddon align="inline-start">
-                {startAddon}
-              </InputGroupAddon>
-            )}
+          <InputGroup className="h-11 px-3">
+            {startAddon && <InputGroupAddon>{startAddon}</InputGroupAddon>}
 
             <InputGroupInput
               {...field}
               id={field.name}
               type={type}
-              dir={dir}
               readOnly={readOnly}
               value={field.value ?? ""}
               aria-invalid={fieldState.invalid}
@@ -69,9 +64,7 @@ export const SettingsTextField = <TFieldValues extends FieldValues>({
             )}
           </InputGroup>
 
-          {helper && (
-            <p className="text-xs leading-5 text-text-muted">{helper}</p>
-          )}
+          {helper && <FieldDescription>{helper}</FieldDescription>}
 
           <FieldError errors={[fieldState.error]} />
         </Field>

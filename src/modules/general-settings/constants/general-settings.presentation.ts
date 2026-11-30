@@ -76,7 +76,7 @@ export const deliveryChannelPresentation: Record<
 export const publishingModeFootnoteClassNames: Record<PublishingMode, string> =
   {
     "live-with-post-review": "text-emerald-600",
-    "pre-review": "text-text-muted",
+    "pre-review": "text-text-secondary",
   };
 
 export const gatewayIcon = AtSign;

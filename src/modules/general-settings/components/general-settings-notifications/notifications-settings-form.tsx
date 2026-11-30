@@ -1,13 +1,13 @@
-import type { UseFormReturn } from "react-hook-form";
-
-import { generalSettingsFormIds } from "../constants/general-settings.constants";
-
 import { DeliveryMonitorCard } from "./delivery-monitor-card";
 import { EmailGatewayCard } from "./email-gateway-card";
 import { NotificationEventsTable } from "./notification-events-table";
 import { NotificationTemplateCard } from "./notification-template-card";
 
-import type { NotificationsSettingsValues } from "../types/general-settings.types";
+import type { UseFormReturn } from "react-hook-form";
+
+import { generalSettingsFormIds } from "../../constants/general-settings.constants";
+
+import type { NotificationsSettingsValues } from "../../types/general-settings.types";
 
 interface NotificationsSettingsFormProps {
   form: UseFormReturn<NotificationsSettingsValues>;
@@ -25,10 +25,12 @@ export const NotificationsSettingsForm = ({
       className="space-y-4"
     >
       <EmailGatewayCard control={form.control} />
+
       <NotificationEventsTable />
 
       <div className="grid grid-cols-1 items-start gap-4 xl:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
         <NotificationTemplateCard control={form.control} />
+
         <DeliveryMonitorCard />
       </div>
     </form>

@@ -1,11 +1,13 @@
-import type { Control } from "react-hook-form";
+import { SettingsTextField } from "../../atoms/settings-text-field";
+
 import { PlugZap } from "lucide-react";
 
-import { SettingsTextField } from "../atoms/settings-text-field";
-import { notificationsCopy } from "../constants/content-notifications-copy.constants";
-import { gatewayIcon as GatewayIcon } from "../constants/general-settings.presentation";
+import type { Control } from "react-hook-form";
 
-import type { NotificationsSettingsValues } from "../types/general-settings.types";
+import { notificationsCopy } from "../../constants/content-notifications-copy.constants";
+import { gatewayIcon as GatewayIcon } from "../../constants/general-settings.presentation";
+
+import type { NotificationsSettingsValues } from "../../types/general-settings.types";
 
 interface EmailGatewayCardProps {
   control: Control<NotificationsSettingsValues>;
@@ -24,7 +26,8 @@ export const EmailGatewayCard = ({ control }: EmailGatewayCardProps) => {
 
           <div>
             <h2 className="text-base font-bold text-primary">{copy.title}</h2>
-            <p className="mt-0.5 text-xs text-text-secondary" dir="ltr">
+
+            <p className="mt-0.5 text-xs text-text-secondary">
               {copy.subtitle}
             </p>
           </div>
@@ -41,21 +44,17 @@ export const EmailGatewayCard = ({ control }: EmailGatewayCardProps) => {
           control={control}
           name="smtpHost"
           label={copy.hostLabel}
-          dir="ltr"
         />
 
         <SettingsTextField
           control={control}
           name="senderIdentity"
           label={copy.senderLabel}
-          dir="ltr"
         />
       </div>
 
       <div className="mt-4 flex items-center justify-between gap-3">
-        <span className="text-xs text-text-muted" dir="ltr">
-          {copy.protocolNote}
-        </span>
+        <span className="text-xs text-text-secondary">{copy.protocolNote}</span>
 
         <button
           type="button"

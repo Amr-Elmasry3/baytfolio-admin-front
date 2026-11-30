@@ -1,14 +1,14 @@
+import { ContentGovernanceSection } from "./content-governance-section";
+import { RoomPolicySection } from "./room-policy-section";
+import { BundlePolicySection } from "./bundle-policy-section";
+import { MediaSpecsSection } from "./media-specs-section";
+import { ContentSideColumn } from "./content-side-column";
+
 import type { UseFormReturn } from "react-hook-form";
 
-import { generalSettingsFormIds } from "../constants/general-settings.constants";
+import { generalSettingsFormIds } from "../../constants/general-settings.constants";
 
-import { BundlePolicySection } from "./bundle-policy-section";
-import { ContentGovernanceSection } from "./content-governance-section";
-import { ContentSideColumn } from "./content-side-column";
-import { MediaSpecsSection } from "./media-specs-section";
-import { RoomPolicySection } from "./room-policy-section";
-
-import type { ContentSettingsValues } from "../types/general-settings.types";
+import type { ContentSettingsValues } from "../../types/general-settings.types";
 
 interface ContentSettingsFormProps {
   form: UseFormReturn<ContentSettingsValues>;
@@ -29,8 +29,11 @@ export const ContentSettingsForm = ({
 
         <div className="space-y-4">
           <RoomPolicySection control={form.control} />
+
           <BundlePolicySection control={form.control} />
+
           <MediaSpecsSection control={form.control} />
+
           <ContentGovernanceSection control={form.control} />
         </div>
       </div>

@@ -1,17 +1,19 @@
-import type { Control } from "react-hook-form";
+import { SettingsSectionCard } from "../../atoms/settings-section-card";
+import { SettingsSelectField } from "../../atoms/settings-select-field";
+import { SettingsTextField } from "../../atoms/settings-text-field";
+
 import { Mail } from "lucide-react";
 
-import { SettingsSectionCard } from "../atoms/settings-section-card";
-import { SettingsSelectField } from "../atoms/settings-select-field";
-import { SettingsTextField } from "../atoms/settings-text-field";
-import { platformCopy } from "../constants/general-settings.constants";
-import { sectionPresentation } from "../constants/general-settings.presentation";
+import type { Control } from "react-hook-form";
+
+import { platformCopy } from "../../constants/general-settings.constants";
+import { sectionPresentation } from "../../constants/general-settings.presentation";
 import {
   currencyOptions,
   languageOptions,
-} from "../data/platform-settings.data";
+} from "../../data/platform-settings.data";
 
-import type { PlatformSettingsValues } from "../types/general-settings.types";
+import type { PlatformSettingsValues } from "../../types/general-settings.types";
 
 interface PlatformIdentitySectionProps {
   control: Control<PlatformSettingsValues>;
@@ -43,7 +45,7 @@ export const PlatformIdentitySection = ({
           name="platformNameAr"
           label={copy.nameArLabel}
           helper={copy.nameArHelper}
-          endAddon={<LangChip label="AR" />}
+          startAddon={<LangChip label="AR" />}
         />
 
         <SettingsTextField
@@ -51,8 +53,7 @@ export const PlatformIdentitySection = ({
           name="platformNameEn"
           label={copy.nameEnLabel}
           helper={copy.nameEnHelper}
-          dir="ltr"
-          endAddon={<LangChip label="EN" />}
+          startAddon={<LangChip label="EN" />}
         />
 
         <SettingsTextField
@@ -61,8 +62,7 @@ export const PlatformIdentitySection = ({
           label={copy.emailLabel}
           helper={copy.emailHelper}
           type="email"
-          dir="ltr"
-          endAddon={<Mail className="size-4 text-text-muted" />}
+          startAddon={<Mail className="size-4 text-text-secondary" />}
         />
       </div>
 

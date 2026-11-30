@@ -1,19 +1,20 @@
-import { Controller, type Control } from "react-hook-form";
+import { SettingsNumberField } from "../../atoms/settings-number-field";
+import { SettingsSectionCard } from "../../atoms/settings-section-card";
+import { SettingsToggleField } from "../../atoms/settings-toggle-field";
+import { FieldLabel, RadioGroup, RadioGroupItem } from "@/shared/components/ui";
+
 import { Check, ListChecks } from "lucide-react";
 
-import { SettingsNumberField } from "../atoms/settings-number-field";
-import { SettingsSectionCard } from "../atoms/settings-section-card";
-import { SettingsToggleField } from "../atoms/settings-toggle-field";
-import { FieldLabel } from "@/shared/components/ui/field";
-import { RadioGroup, RadioGroupItem } from "@/shared/components/ui/radio-group";
-import { governanceCopy } from "../constants/content-notifications-copy.constants";
+import { Controller, type Control } from "react-hook-form";
+
+import { governanceCopy } from "../../constants/content-notifications-copy.constants";
 import {
   publishingModeFootnoteClassNames,
   sectionPresentation,
-} from "../constants/general-settings.presentation";
-import { publishingModeOptions } from "../data/content-settings.data";
+} from "../../constants/general-settings.presentation";
+import { publishingModeOptions } from "../../data/content-settings.data";
 
-import type { ContentSettingsValues } from "../types/general-settings.types";
+import type { ContentSettingsValues } from "../../types/general-settings.types";
 
 interface ContentGovernanceSectionProps {
   control: Control<ContentSettingsValues>;
@@ -38,9 +39,7 @@ export const ContentGovernanceSection = ({
         name="publishingMode"
         render={({ field }) => (
           <div>
-            <FieldLabel className="text-sm font-semibold">
-              {copy.publishingModeLabel}
-            </FieldLabel>
+            <FieldLabel>{copy.publishingModeLabel}</FieldLabel>
 
             <RadioGroup
               value={field.value}
@@ -69,9 +68,11 @@ export const ContentGovernanceSection = ({
                       <span className="block text-sm font-bold text-primary">
                         {option.title}
                       </span>
+
                       <span className="mt-1 block text-xs leading-5 text-text-secondary">
                         {option.description}
                       </span>
+
                       <span
                         className={`mt-2 flex items-center gap-1 text-[11px] font-medium ${publishingModeFootnoteClassNames[option.value]}`}
                       >

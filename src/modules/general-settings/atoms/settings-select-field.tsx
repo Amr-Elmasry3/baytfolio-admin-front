@@ -1,18 +1,23 @@
 import {
-  Controller,
-  type Control,
-  type FieldPath,
-  type FieldValues,
-} from "react-hook-form";
-
-import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
 } from "@/shared/components/common";
-import { Field, FieldError, FieldLabel } from "@/shared/components/ui/field";
+import {
+  Field,
+  FieldDescription,
+  FieldError,
+  FieldLabel,
+} from "@/shared/components/ui";
+
+import {
+  Controller,
+  type Control,
+  type FieldPath,
+  type FieldValues,
+} from "react-hook-form";
 
 import type { SelectOption } from "../types/general-settings.types";
 
@@ -23,6 +28,7 @@ interface SettingsSelectFieldProps<TFieldValues extends FieldValues> {
   helper?: string;
   options: SelectOption[];
   boxed?: boolean;
+  triggerClassName?: string;
 }
 
 export const SettingsSelectField = <TFieldValues extends FieldValues>({
@@ -32,6 +38,7 @@ export const SettingsSelectField = <TFieldValues extends FieldValues>({
   helper,
   options,
   boxed = false,
+  triggerClassName = "",
 }: SettingsSelectFieldProps<TFieldValues>) => {
   return (
     <Controller
@@ -44,12 +51,10 @@ export const SettingsSelectField = <TFieldValues extends FieldValues>({
               {label}
             </FieldLabel>
 
-            {boxed && helper && (
-              <p className="text-xs leading-5 text-text-muted">{helper}</p>
-            )}
+            {boxed && helper && <FieldDescription>{helper}</FieldDescription>}
 
             <Select value={field.value} onValueChange={field.onChange}>
-              <SelectTrigger id={field.name} className="h-11 w-full bg-white">
+              <SelectTrigger id={field.name} className={triggerClassName}>
                 <SelectValue />
               </SelectTrigger>
 
@@ -62,9 +67,7 @@ export const SettingsSelectField = <TFieldValues extends FieldValues>({
               </SelectContent>
             </Select>
 
-            {!boxed && helper && (
-              <p className="text-xs leading-5 text-text-muted">{helper}</p>
-            )}
+            {!boxed && helper && <FieldDescription>{helper}</FieldDescription>}
 
             <FieldError errors={[fieldState.error]} />
           </Field>

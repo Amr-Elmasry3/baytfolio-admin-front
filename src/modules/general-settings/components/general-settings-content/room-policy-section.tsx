@@ -1,15 +1,16 @@
+import { SettingsNumberField } from "../../atoms/settings-number-field";
+import { SettingsSectionCard } from "../../atoms/settings-section-card";
+import { SettingsToggleField } from "../../atoms/settings-toggle-field";
+
 import type { Control } from "react-hook-form";
 
-import { SettingsNumberField } from "../atoms/settings-number-field";
-import { SettingsSectionCard } from "../atoms/settings-section-card";
-import { SettingsToggleField } from "../atoms/settings-toggle-field";
-import { contentCopy } from "../constants/general-settings.constants";
+import { contentCopy } from "../../constants/general-settings.constants";
 import {
   sectionPresentation,
   togglePresentation,
-} from "../constants/general-settings.presentation";
+} from "../../constants/general-settings.presentation";
 
-import type { ContentSettingsValues } from "../types/general-settings.types";
+import type { ContentSettingsValues } from "../../types/general-settings.types";
 
 interface RoomPolicySectionProps {
   control: Control<ContentSettingsValues>;

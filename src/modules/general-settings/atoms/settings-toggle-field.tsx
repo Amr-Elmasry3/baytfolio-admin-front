@@ -1,4 +1,7 @@
 import type { ReactNode } from "react";
+
+import { Switch } from "@/shared/components/ui";
+
 import {
   Controller,
   type Control,
@@ -6,8 +9,6 @@ import {
   type FieldValues,
 } from "react-hook-form";
 import type { LucideIcon } from "lucide-react";
-
-import { Switch } from "@/shared/components/ui/switch";
 
 interface SettingsToggleFieldProps<TFieldValues extends FieldValues> {
   control: Control<TFieldValues>;
@@ -54,7 +55,7 @@ export const SettingsToggleField = <TFieldValues extends FieldValues>({
               checked={field.value}
               onCheckedChange={field.onChange}
               aria-label={title}
-              className="mt-1 shrink-0"
+              className="shrink-0"
             />
           </div>
 

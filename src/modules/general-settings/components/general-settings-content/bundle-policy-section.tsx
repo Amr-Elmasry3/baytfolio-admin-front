@@ -1,14 +1,15 @@
+import { SettingsNumberField } from "../../atoms/settings-number-field";
+import { SettingsSectionCard } from "../../atoms/settings-section-card";
+import { SettingsSelectField } from "../../atoms/settings-select-field";
+import { SettingsToggleField } from "../../atoms/settings-toggle-field";
+
 import type { Control } from "react-hook-form";
 
-import { SettingsNumberField } from "../atoms/settings-number-field";
-import { SettingsSectionCard } from "../atoms/settings-section-card";
-import { SettingsSelectField } from "../atoms/settings-select-field";
-import { SettingsToggleField } from "../atoms/settings-toggle-field";
-import { bundleCopy } from "../constants/content-notifications-copy.constants";
-import { sectionPresentation } from "../constants/general-settings.presentation";
-import { bundleDiscountPolicyOptions } from "../data/content-settings.data";
+import { bundleCopy } from "../../constants/content-notifications-copy.constants";
+import { sectionPresentation } from "../../constants/general-settings.presentation";
+import { bundleDiscountPolicyOptions } from "../../data/content-settings.data";
 
-import type { ContentSettingsValues } from "../types/general-settings.types";
+import type { ContentSettingsValues } from "../../types/general-settings.types";
 
 interface BundlePolicySectionProps {
   control: Control<ContentSettingsValues>;
@@ -49,13 +50,13 @@ export const BundlePolicySection = ({ control }: BundlePolicySectionProps) => {
           label={copy.discountPolicyLabel}
           options={bundleDiscountPolicyOptions}
           boxed
+          triggerClassName="bg-white"
         />
 
         <SettingsNumberField
           control={control}
           name="minBundleSavingPercent"
           label={copy.minSavingLabel}
-          helper={copy.minSavingHelper}
           suffix={copy.minSavingSuffix}
           boxed
         />
