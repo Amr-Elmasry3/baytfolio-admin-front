@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
+import { useQueryStates } from "nuqs";
 import { zodResolver } from "@hookform/resolvers/zod";
 
 import { generalSettingsFormIds } from "../constants/general-settings.constants";
@@ -9,6 +10,7 @@ import { platformSettingsDefaults } from "../data/platform-settings.data";
 import { contentSettingsSchema } from "../schemas/content-settings.schema";
 import { notificationsSettingsSchema } from "../schemas/notifications-settings.schema";
 import { platformSettingsSchema } from "../schemas/platform-settings.schema";
+import { generalSettingsParams } from "../utils/general-settings-params";
 
 import type {
   ContentSettingsValues,
@@ -18,7 +20,8 @@ import type {
 } from "../types/general-settings.types";
 
 export const useGeneralSettings = () => {
-  const [activeTab, setActiveTab] = useState<GeneralSettingsTabKey>("platform");
+  const [params, setParams] = useQueryStates(generalSettingsParams);
+  const activeTab = params.tab;
   const [savedTab, setSavedTab] = useState<GeneralSettingsTabKey | null>(null);
 
   const platformForm = useForm<PlatformSettingsValues>({
@@ -37,7 +40,7 @@ export const useGeneralSettings = () => {
   });
 
   const onTabChange = (value: string) => {
-    setActiveTab(value as GeneralSettingsTabKey);
+    void setParams({ tab: value as GeneralSettingsTabKey });
   };
 
   const onCancelChanges = () => {
