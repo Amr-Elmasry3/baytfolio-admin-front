@@ -1,20 +1,16 @@
-import { CalendarDays, RotateCcw } from "lucide-react";
-
 import {
   BtnV2,
   FiltersBox,
   SearchInputGroup,
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
 } from "@/shared/components/common";
+import { ActionFilterSelect } from "../atoms/activity-log-filters/action-filter-select";
+import { AdminFilterSelect } from "../atoms/activity-log-filters/admin-filter-select";
+import { DateFilterInput } from "../atoms/activity-log-filters/date-filter-input";
+import { ModuleFilterSelect } from "../atoms/activity-log-filters/module-filter-select";
 
-import {
-  ALL_FILTER_VALUE,
-  activityLogCopy,
-} from "../constants/activity-log.constants";
+import { RotateCcw } from "lucide-react";
+
+import { activityLogCopy } from "../constants/activity-log.constants";
 
 import type { FilterOption } from "../utils/activity-log-view";
 
@@ -48,80 +44,45 @@ export const ActivityLogFilters = ({
   onResetFilters,
 }: ActivityLogFiltersProps) => {
   return (
-    <FiltersBox className="flex flex-col gap-3 lg:flex-row lg:items-center">
+    <FiltersBox className="grid grid-cols-1 items-center gap-3 sm:grid-cols-2 lg:grid-cols-3">
       <SearchInputGroup
-        className="min-w-0 flex-1"
+        className="min-w-0 w-full"
         value={search}
         onChange={(event) => onSearchChange(event.target.value)}
         placeholder={activityLogCopy.searchPlaceholder}
       />
 
-      <div className="flex flex-wrap items-center gap-3">
-        <Select value={module} onValueChange={onModuleChange}>
-          <SelectTrigger>
-            <SelectValue placeholder={activityLogCopy.allModules} />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value={ALL_FILTER_VALUE}>
-              {activityLogCopy.allModules}
-            </SelectItem>
-            {moduleOptions.map((option) => (
-              <SelectItem key={option.value} value={option.value}>
-                {option.label}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+      <ModuleFilterSelect
+        value={module}
+        options={moduleOptions}
+        onChange={onModuleChange}
+      />
 
-        <Select value={action} onValueChange={onActionChange}>
-          <SelectTrigger>
-            <SelectValue placeholder={activityLogCopy.allActions} />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value={ALL_FILTER_VALUE}>
-              {activityLogCopy.allActions}
-            </SelectItem>
-            {actionOptions.map((option) => (
-              <SelectItem key={option.value} value={option.value}>
-                {option.label}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+      <ActionFilterSelect
+        value={action}
+        options={actionOptions}
+        onChange={onActionChange}
+      />
 
-        <Select value={admin} onValueChange={onAdminChange}>
-          <SelectTrigger>
-            <SelectValue placeholder={activityLogCopy.allAdmins} />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value={ALL_FILTER_VALUE}>
-              {activityLogCopy.allAdmins}
-            </SelectItem>
-            {adminOptions.map((option) => (
-              <SelectItem key={option.value} value={option.value}>
-                {option.label}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+      <AdminFilterSelect
+        value={admin}
+        options={adminOptions}
+        onChange={onAdminChange}
+      />
 
-        <span className="flex h-11 items-center gap-2 rounded-md border border-border bg-background px-3.5 text-sm font-medium text-primary">
-          <CalendarDays className="size-4 text-text-secondary" />
-          {activityLogCopy.todayChip}
-        </span>
+      <DateFilterInput />
 
-        <BtnV2
-          type="button"
-          variant="outline"
-          size="icon"
-          onClick={onResetFilters}
-          aria-label={activityLogCopy.resetFilters}
-          title={activityLogCopy.resetFilters}
-          className="rounded-full"
-        >
-          <RotateCcw className="size-4" />
-        </BtnV2>
-      </div>
+      <BtnV2
+        type="button"
+        variant="outline"
+        size="icon"
+        onClick={onResetFilters}
+        aria-label={activityLogCopy.resetFilters}
+        title={activityLogCopy.resetFilters}
+        className="rounded-full"
+      >
+        <RotateCcw className="size-4" />
+      </BtnV2>
     </FiltersBox>
   );
 };

@@ -14,10 +14,7 @@ export const AdminCell = ({ admin }: AdminCellProps) => {
       <div className="flex flex-col items-start gap-1">
         <p className="text-sm font-semibold text-primary">{admin.name}</p>
 
-        <span
-          dir="ltr"
-          className="rounded-sm bg-background px-1.5 py-0.5 text-[10px] font-medium text-text-secondary"
-        >
+        <span className="rounded-sm bg-background px-1.5 py-0.5 text-[10px] font-medium text-text-secondary">
           {admin.role}
         </span>
       </div>

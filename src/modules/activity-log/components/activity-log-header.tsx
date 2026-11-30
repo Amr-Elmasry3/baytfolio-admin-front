@@ -1,6 +1,6 @@
-import { Download, RefreshCw } from "lucide-react";
-
 import { BtnV2, PagesHeading } from "@/shared/components/common";
+
+import { Download, RefreshCw } from "lucide-react";
 
 import { activityLogCopy } from "../constants/activity-log.constants";
 
@@ -20,24 +20,18 @@ export const ActivityLogHeader = ({
       title={activityLogCopy.pageTitle}
       description={activityLogCopy.pageDescription}
     >
-      <div className="flex items-center gap-2">
+      <div className="flex xl:flex-wrap items-center gap-2">
         <BtnV2
           type="button"
-          variant="white"
+          variant={"white"}
           onClick={onExportCsv}
           disabled={exportDisabled}
-          className="rounded-lg"
         >
           <Download className="size-4" />
           {activityLogCopy.exportCsv}
         </BtnV2>
 
-        <BtnV2
-          type="button"
-          variant="default"
-          onClick={onRefresh}
-          className="rounded-lg"
-        >
+        <BtnV2 type="button" onClick={onRefresh}>
           <RefreshCw className="size-4" />
           {activityLogCopy.refresh}
         </BtnV2>

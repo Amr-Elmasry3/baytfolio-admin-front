@@ -1,11 +1,11 @@
-import { useActivityLog } from "../hooks/use-activity-log";
-
 import { ActivityLogDetailsDialog } from "../components/activity-log-details-dialog";
 import { ActivityLogDiffPanel } from "../components/activity-log-diff-panel";
 import { ActivityLogFilters } from "../components/activity-log-filters";
 import { ActivityLogHeader } from "../components/activity-log-header";
 import { ActivityLogStats } from "../components/activity-log-stats";
 import { ActivityLogTable } from "../components/activity-log-table";
+
+import { useActivityLog } from "../hooks/use-activity-log";
 
 export const ActivityLogPage = () => {
   const activityLog = useActivityLog();

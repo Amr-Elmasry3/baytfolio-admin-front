@@ -1,5 +1,13 @@
 import type { LucideIcon } from "lucide-react";
 
+type StatSyle = {
+  iconClassName: string;
+  progressClassName: string;
+  badgeClassName?: string;
+  footerEndClassName?: string;
+};
+export type StatsStyles = Record<string, StatSyle>;
+
 export type AuditStateValue = string | number | boolean | string[];
 
 export type AuditState = Record<string, AuditStateValue>;
@@ -42,15 +50,11 @@ export interface ActivityLogStat {
   title: string;
   value: number;
   badge?: string;
-  badgeClassName?: string;
   subtitle?: string;
   footerStart: string;
   footerEnd: string;
-  footerEndClassName?: string;
   progress: number;
-  progressClassName: string;
   icon: LucideIcon;
-  iconClassName: string;
 }
 
 export interface ActivityLogFilters {

@@ -1,10 +1,8 @@
-import { IdCard, ScrollText, ShieldAlert, ShieldCheck } from "lucide-react";
+import { type StatsStyles } from "../types/activity-log.types";
 
-import type { ActivityLogStat } from "../types/activity-log.types";
+export const activityLogPageSize = 6;
 
-export const ACTIVITY_LOG_PAGE_SIZE = 6;
-
-export const ALL_FILTER_VALUE = "all";
+export const allFilterValue = "all";
 
 export const activityLogCopy = {
   pageTitle: "سجل العمليات والتدقيق",
@@ -16,7 +14,6 @@ export const activityLogCopy = {
   allModules: "كافة الموديلات والأقسام",
   allActions: "كافة أنواع الإجراءات",
   allAdmins: "كافة المشرفين",
-  todayChip: "اليوم (28 فبراير)",
   resetFilters: "إعادة ضبط الفلاتر",
   tableTitle: "سجل التدقيق الزمني المباشر",
   emptyState: "لا توجد سجلات مطابقة لمعايير البحث الحالية",
@@ -43,62 +40,6 @@ export const activityLogCopy = {
   copiedToast: "تم نسخ JSON بنجاح",
 };
 
-export const activityLogStats: ActivityLogStat[] = [
-  {
-    key: "total",
-    title: "إجمالي العمليات اليوم",
-    value: 148,
-    badge: "+12%",
-    badgeClassName: "bg-users-stat-success-bg text-users-stat-success-fg",
-    footerStart: "معدل النشاط التخيلي",
-    footerEnd: "~18 عملية/ساعة",
-    progress: 68,
-    progressClassName: "bg-accent",
-    icon: ScrollText,
-    iconClassName: "bg-background text-text-secondary",
-  },
-  {
-    key: "critical",
-    title: "الإجراءات الحساسة / الحرجة",
-    value: 6,
-    badge: "تتطلب تدقيقًا",
-    badgeClassName: "bg-status-pending-bg text-status-pending-fg",
-    footerStart: "صلاحيات، كاش، إيقافات",
-    footerEnd: "100% موثقة ومطابقة",
-    footerEndClassName: "text-status-pending-fg",
-    progress: 100,
-    progressClassName: "bg-accent",
-    icon: ShieldAlert,
-    iconClassName: "bg-status-pending-bg text-status-pending-fg",
-  },
-  {
-    key: "admins",
-    title: "المشرفون المتفاعلون اليوم",
-    value: 7,
-    subtitle: "من أصل 12 مسؤول",
-    footerStart: "جلسات نشطة حاليًا",
-    footerEnd: "4 جلسات متصلة",
-    progress: 58,
-    progressClassName: "bg-secondary",
-    icon: IdCard,
-    iconClassName: "bg-badge-info-bg text-badge-info-fg",
-  },
-  {
-    key: "denied",
-    title: "محاولات الوصول المرفوضة",
-    value: 0,
-    badge: "حالة الأمان ممتازة",
-    badgeClassName: "bg-status-active-bg text-status-active-fg",
-    footerStart: "جدار الحماية الإداري (WAF)",
-    footerEnd: "نشط وبدون إنذارات",
-    footerEndClassName: "text-status-active-fg",
-    progress: 100,
-    progressClassName: "bg-success",
-    icon: ShieldCheck,
-    iconClassName: "bg-status-active-bg text-status-active-fg",
-  },
-];
-
 export const actionStyles: Record<string, string> = {
   "تعديل صلاحيات": "bg-status-pending-bg text-status-pending-fg",
   "اعتماد ترويج": "bg-status-active-bg text-status-active-fg",
@@ -115,6 +56,30 @@ export const actionStyles: Record<string, string> = {
   "رفض طلب": "bg-status-suspended-bg text-status-suspended-fg",
   "تفعيل حساب": "bg-status-active-bg text-status-active-fg",
   "إيقاف حساب": "bg-status-deleted-bg text-status-deleted-fg",
+};
+
+export const statsStyles: StatsStyles = {
+  total: {
+    badgeClassName: "bg-users-stat-success-bg text-users-stat-success-fg",
+    iconClassName: "bg-background text-text-secondary",
+    progressClassName: "bg-primary",
+  },
+  critical: {
+    badgeClassName: "bg-status-pending-bg text-status-pending-fg",
+    iconClassName: "text-status-pending-fg",
+    progressClassName: "bg-accent",
+    footerEndClassName: "text-status-pending-fg",
+  },
+  admins: {
+    iconClassName: "bg-badge-info-bg text-badge-info-fg",
+    progressClassName: "bg-secondary",
+  },
+  denied: {
+    badgeClassName: "bg-status-active-bg text-status-active-fg",
+    iconClassName: "bg-status-active-bg text-status-active-fg",
+    progressClassName: "bg-success",
+    footerEndClassName: "text-status-active-fg",
+  },
 };
 
 export const defaultActionStyle = "bg-muted text-text-secondary";

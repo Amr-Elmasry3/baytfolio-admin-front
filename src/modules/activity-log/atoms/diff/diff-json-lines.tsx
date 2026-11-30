@@ -17,7 +17,7 @@ export const DiffJsonLines = ({
 
   return (
     <div dir="ltr" className="overflow-x-auto p-3 text-left">
-      <pre className="font-mono text-xs leading-6 text-text-secondary">
+      <pre className="text-xs leading-6 text-text-secondary">
         {lines.map((line, index) => (
           <div
             key={`${line.key ?? "brace"}-${index}`}
@@ -26,6 +26,7 @@ export const DiffJsonLines = ({
             }`}
           >
             {showSigns && line.changed ? `${sign} ` : ""}
+
             {line.text.trimStart()}
           </div>
         ))}

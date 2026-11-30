@@ -1,14 +1,11 @@
 import { useMemo, useState } from "react";
 import { useQueryStates } from "nuqs";
 
-import { ACTIVITY_LOG_PAGE_SIZE } from "../constants/activity-log.constants";
+import { activityLogPageSize } from "../constants/activity-log.constants";
 import { activityLogEntries } from "../data/activity-log.data";
 
 import { exportActivityLogsCsv } from "../utils/activity-log-export";
-import {
-  activityLogParams,
-  clampActivityLogPage,
-} from "../utils/activity-log-params";
+import { activityLogParams } from "../utils/activity-log-params";
 import {
   filterActivityLogs,
   getActionOptions,
@@ -42,11 +39,11 @@ export function useActivityLog() {
     [search, module, action, admin],
   );
 
-  const totalPages = Math.ceil(filteredLogs.length / ACTIVITY_LOG_PAGE_SIZE);
-  const currentPage = clampActivityLogPage(page, totalPages);
+  const totalPages = Math.ceil(filteredLogs.length / activityLogPageSize);
+  const currentPage = page;
   const paginatedLogs = filteredLogs.slice(
-    (currentPage - 1) * ACTIVITY_LOG_PAGE_SIZE,
-    currentPage * ACTIVITY_LOG_PAGE_SIZE,
+    (currentPage - 1) * activityLogPageSize,
+    currentPage * activityLogPageSize,
   );
 
   const selectedLog =
@@ -76,7 +73,7 @@ export function useActivityLog() {
     currentPage,
     totalPages,
     totalItems: filteredLogs.length,
-    pageSize: ACTIVITY_LOG_PAGE_SIZE,
+    pageSize: activityLogPageSize,
     paginatedLogs,
     selectedLog,
     dialogLog,

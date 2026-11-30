@@ -1,7 +1,12 @@
+import { DiffStateBox } from "../atoms/diff/diff-state-box";
+import { DiffPanelEventMeta } from "../atoms/diff/diff-panel-event-meta";
+import { DiffPanelExecutorMeta } from "../atoms/diff/diff-panel-executor-meta";
+import { DiffPanelSignatureMeta } from "../atoms/diff/diff-panel-signature-meta";
+import { DiffPanelTargetMeta } from "../atoms/diff/diff-panel-target-meta";
+
 import { FileSearch, NotebookText } from "lucide-react";
 
 import { activityLogCopy } from "../constants/activity-log.constants";
-import { DiffStateBox } from "../atoms/diff/diff-state-box";
 
 import type { AuditLogEntry } from "../types/activity-log.types";
 
@@ -13,7 +18,7 @@ export const ActivityLogDiffPanel = ({ log }: ActivityLogDiffPanelProps) => {
   return (
     <aside className="h-fit rounded-xl border border-border bg-white p-4 shadow-sm xl:sticky xl:top-4">
       {/* Header */}
-      <div className="flex items-start justify-between gap-2">
+      <div className="flex flex-wrap items-start justify-between gap-2">
         <h2 className="flex items-center gap-2 text-base font-bold text-primary">
           <span className="flex size-9 items-center justify-center rounded-md border border-border bg-background">
             <FileSearch className="size-4.5 text-text-secondary" />
@@ -23,7 +28,7 @@ export const ActivityLogDiffPanel = ({ log }: ActivityLogDiffPanelProps) => {
 
         <span
           dir="ltr"
-          className="rounded-sm bg-background px-1.5 py-0.5 text-[11px] font-medium text-text-muted"
+          className="rounded-sm bg-background px-1.5 py-0.5 text-[11px] font-medium text-text-secondary"
         >
           ID: #{log.id}
         </span>
@@ -31,45 +36,13 @@ export const ActivityLogDiffPanel = ({ log }: ActivityLogDiffPanelProps) => {
 
       {/* Meta */}
       <dl className="mt-4 space-y-2.5 rounded-lg bg-background/70 p-3 text-xs leading-5">
-        <div className="flex items-start justify-between gap-2">
-          <dt className="shrink-0 text-text-muted">
-            {activityLogCopy.executor}:
-          </dt>
-          <dd className="font-semibold text-primary">
-            {log.admin.name}{" "}
-            <span dir="ltr" className="font-medium text-text-secondary">
-              ({log.admin.role})
-            </span>
-          </dd>
-        </div>
+        <DiffPanelExecutorMeta log={log} />
 
-        <div className="flex items-start justify-between gap-2">
-          <dt className="shrink-0 text-text-muted">{activityLogCopy.event}:</dt>
-          <dd
-            dir="ltr"
-            className="font-mono text-[11px] font-semibold text-accent"
-          >
-            {log.eventCode}
-          </dd>
-        </div>
+        <DiffPanelEventMeta log={log} />
 
-        <div className="flex items-start justify-between gap-2">
-          <dt className="shrink-0 text-text-muted">
-            {activityLogCopy.target}:
-          </dt>
-          <dd dir="ltr" className="text-end font-medium text-primary">
-            {log.targetPath}
-          </dd>
-        </div>
+        <DiffPanelTargetMeta log={log} />
 
-        <div className="flex items-start justify-between gap-2">
-          <dt className="shrink-0 text-text-muted">
-            {activityLogCopy.signature}:
-          </dt>
-          <dd dir="ltr" className="font-mono text-[11px] text-text-secondary">
-            {log.signature}
-          </dd>
-        </div>
+        <DiffPanelSignatureMeta log={log} />
       </dl>
 
       {/* States comparison */}
