@@ -1,4 +1,7 @@
+import { useState } from "react";
+
 import { SettingsSelectField } from "../../atoms/settings-select-field";
+import { TemplateEditorDialog } from "./template-editor-dialog";
 import { BtnV2 } from "@/shared/components/common";
 
 import { Info } from "lucide-react";
@@ -21,6 +24,10 @@ export const NotificationTemplateCard = ({
   control,
 }: NotificationTemplateCardProps) => {
   const copy = notificationsCopy.templates;
+  const [isEditorOpen, setIsEditorOpen] = useState(false);
+  const [templateBody, setTemplateBody] = useState(
+    () => `<p>${templatePreview.body}</p>`,
+  );
 
   return (
     <section className="rounded-xl border border-border bg-white p-5 shadow-sm">
@@ -31,7 +38,12 @@ export const NotificationTemplateCard = ({
           <p className="mt-0.5 text-xs text-text-secondary">{copy.subtitle}</p>
         </div>
 
-        <BtnV2 type="button" variant="white" size="sm">
+        <BtnV2
+          type="button"
+          variant="white"
+          size="sm"
+          onClick={() => setIsEditorOpen(true)}
+        >
           {copy.openEditor}
         </BtnV2>
       </div>
@@ -75,9 +87,10 @@ export const NotificationTemplateCard = ({
             </span>
           </div>
 
-          <p className="mt-3 text-[13px] leading-6 text-text-secondary">
-            {templatePreview.body}
-          </p>
+          <div
+            className="mt-3 text-[13px] leading-6 text-text-secondary [&_p]:mb-2 [&_p:last-child]:mb-0"
+            dangerouslySetInnerHTML={{ __html: templateBody }}
+          />
 
           <BtnV2 type="button" size="sm" className="mt-4">
             {templatePreview.cta}
@@ -103,6 +116,13 @@ export const NotificationTemplateCard = ({
           {copy.saveTemplate}
         </BtnV2>
       </div>
+
+      <TemplateEditorDialog
+        open={isEditorOpen}
+        initialContent={templateBody}
+        onOpenChange={setIsEditorOpen}
+        onSave={setTemplateBody}
+      />
     </section>
   );
 };

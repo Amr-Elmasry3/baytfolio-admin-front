@@ -78,6 +78,11 @@ export const notificationsCopy = {
     openEditor: "فتح المحرر الكامل",
     selectLabel: "اختر القالب للمعاينة والتعديل:",
     saveTemplate: "حفظ نص القالب",
+    editorTitle: "محرر القالب الكامل",
+    editorDescription:
+      "حرّر نص القالب وتنسيقه، وستظهر التعديلات في المعاينة فور الحفظ.",
+    editorSave: "حفظ التعديلات",
+    editorCancel: "إلغاء",
   },
   delivery: {
     title: "سجل محاولات الإرسال الحديثة (Live Delivery Monitor)",
