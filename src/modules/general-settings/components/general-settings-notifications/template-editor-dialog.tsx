@@ -1,120 +1,84 @@
-import { useEffect, useRef } from "react";
-import tinymce from "tinymce/tinymce";
-import "tinymce/icons/default";
-import "tinymce/themes/silver";
-import "tinymce/models/dom";
-import "tinymce/plugins/advlist";
-import "tinymce/plugins/anchor";
-import "tinymce/plugins/autolink";
-import "tinymce/plugins/charmap";
-import "tinymce/plugins/code";
-import "tinymce/plugins/directionality";
-import "tinymce/plugins/fullscreen";
-import "tinymce/plugins/image";
-import "tinymce/plugins/insertdatetime";
-import "tinymce/plugins/link";
-import "tinymce/plugins/lists";
-import "tinymce/plugins/media";
-import "tinymce/plugins/preview";
-import "tinymce/plugins/searchreplace";
-import "tinymce/plugins/table";
-import "tinymce/plugins/visualblocks";
-import "tinymce/plugins/wordcount";
-import "tinymce/skins/ui/oxide/skin.min.css";
+import { Editor } from "@tinymce/tinymce-react";
 
-import { BtnV2 } from "@/shared/components/common";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/shared/components/ui";
-
-import { notificationsCopy } from "../../constants/content-notifications-copy.constants";
-
-import type { Editor as TinyMCEEditor } from "tinymce";
-
-interface TemplateEditorDialogProps {
-  open: boolean;
-  initialContent: string;
-  onOpenChange: (open: boolean) => void;
-  onSave: (content: string) => void;
+interface TemplateEditorProps {
+  initialValue: string;
+  onChange: (content: string) => void;
 }
 
-export const TemplateEditorDialog = ({
-  open,
-  initialContent,
-  onOpenChange,
-  onSave,
-}: TemplateEditorDialogProps) => {
-  const copy = notificationsCopy.templates;
-  const textareaRef = useRef<HTMLTextAreaElement>(null);
-  const editorRef = useRef<TinyMCEEditor | null>(null);
-
-  useEffect(() => {
-    if (!open || !textareaRef.current) return;
-
-    void tinymce.init({
-      target: textareaRef.current,
-      license_key: "gpl",
-      height: 460,
-      menubar: false,
-      directionality: "rtl",
-      skin: false,
-      content_css: false,
-      promotion: false,
-      branding: false,
-      plugins:
-        "advlist autolink lists link image charmap preview anchor searchreplace visualblocks code fullscreen insertdatetime media table wordcount directionality",
-      toolbar:
-        "undo redo | blocks | bold italic underline strikethrough | alignright aligncenter alignleft alignjustify | bullist numlist outdent indent | link image table | ltr rtl | removeformat | preview fullscreen code",
-      content_style:
-        "body { font-family: inherit; font-size: 14px; line-height: 1.8; direction: rtl; }",
-      setup: (editor) => {
-        editorRef.current = editor;
-        editor.on("init", () => {
-          editor.setContent(initialContent);
-        });
-      },
-    });
-
-    return () => {
-      editorRef.current?.destroy();
-      editorRef.current = null;
-    };
-  }, [open, initialContent]);
-
-  const handleSave = () => {
-    onSave(editorRef.current?.getContent() ?? initialContent);
-    onOpenChange(false);
-  };
-
+export const TemplateEditor = ({
+  initialValue,
+  onChange,
+}: TemplateEditorProps) => {
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-4xl">
-        <DialogHeader>
-          <DialogTitle>{copy.editorTitle}</DialogTitle>
-          <DialogDescription>{copy.editorDescription}</DialogDescription>
-        </DialogHeader>
-
-        <textarea ref={textareaRef} className="hidden" />
-
-        <DialogFooter>
-          <BtnV2
-            type="button"
-            variant="white"
-            onClick={() => onOpenChange(false)}
-          >
-            {copy.editorCancel}
-          </BtnV2>
-
-          <BtnV2 type="button" onClick={handleSave}>
-            {copy.editorSave}
-          </BtnV2>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+    <Editor
+      apiKey="guxgg5r6ybdehmvpe0tl9bi75ixfs3w3ceuwp5fwonmvifg4"
+      init={{
+        plugins: [
+          // Core editing features
+          "anchor",
+          "autolink",
+          "charmap",
+          "codesample",
+          "emoticons",
+          "link",
+          "lists",
+          "media",
+          "searchreplace",
+          "table",
+          "visualblocks",
+          "wordcount",
+          // Premium features
+          "checklist",
+          "mediaembed",
+          "casechange",
+          "formatpainter",
+          "pageembed",
+          "a11ychecker",
+          "tinymcespellchecker",
+          "permanentpen",
+          "powerpaste",
+          "advtable",
+          "advcode",
+          "advtemplate",
+          "tinymceai",
+          "uploadcare",
+          "mentions",
+          "tinycomments",
+          "tableofcontents",
+          "footnotes",
+          "mergetags",
+          "autocorrect",
+          "typography",
+          "inlinecss",
+          "markdown",
+          "importword",
+          "exportword",
+          "exportpdf",
+        ],
+        toolbar:
+          "undo redo | tinymceai-chat tinymceai-quickactions tinymceai-review | blocks fontfamily fontsize | bold italic underline strikethrough | link media table mergetags | addcomment showcomments | spellcheckdialog a11ycheck typography uploadcare | align lineheight | checklist numlist bullist indent outdent | emoticons charmap | removeformat",
+        tinycomments_mode: "embedded",
+        tinycomments_author: "Author name",
+        mergetags_list: [
+          { value: "First.Name", title: "First Name" },
+          { value: "Email", title: "Email" },
+        ],
+        tinymceai_token_provider: async () => {
+          await fetch(
+            `https://demo.api.tiny.cloud/1/guxgg5r6ybdehmvpe0tl9bi75ixfs3w3ceuwp5fwonmvifg4/auth/random`,
+            { method: "POST", credentials: "include" },
+          );
+          return {
+            token: await fetch(
+              `https://demo.api.tiny.cloud/1/guxgg5r6ybdehmvpe0tl9bi75ixfs3w3ceuwp5fwonmvifg4/jwt/tinymceai`,
+              { credentials: "include" },
+            ).then((r) => r.text()),
+          };
+        },
+        uploadcare_public_key: "7bc9c467bee7b3c83f1c",
+      }}
+      initialValue={initialValue}
+      onEditorChange={(content) => onChange(content)}
+    />
   );
 };

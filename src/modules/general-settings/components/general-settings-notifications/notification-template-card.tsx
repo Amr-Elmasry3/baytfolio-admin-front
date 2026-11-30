@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 import { SettingsSelectField } from "../../atoms/settings-select-field";
-import { TemplateEditorDialog } from "./template-editor-dialog";
+import { TemplateEditor } from "./template-editor-dialog";
 import { BtnV2 } from "@/shared/components/common";
 
 import { Info } from "lucide-react";
@@ -42,9 +42,9 @@ export const NotificationTemplateCard = ({
           type="button"
           variant="white"
           size="sm"
-          onClick={() => setIsEditorOpen(true)}
+          onClick={() => setIsEditorOpen((open) => !open)}
         >
-          {copy.openEditor}
+          {isEditorOpen ? copy.editorCancel : copy.openEditor}
         </BtnV2>
       </div>
 
@@ -57,51 +57,60 @@ export const NotificationTemplateCard = ({
         />
       </div>
 
-      <div className="mt-4 rounded-lg border border-border bg-light-sand/20 p-4">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <p className="flex items-center gap-2 text-xs font-semibold text-primary">
-            <span className="size-2 rounded-full bg-emerald-500" />
-
-            {templatePreview.previewTitle}
-          </p>
-
-          <span className="text-[11px] text-text-secondary">
-            {templatePreview.previewTech}
-          </span>
+      {isEditorOpen ? (
+        <div className="mt-4">
+          <TemplateEditor
+            initialValue={templateBody}
+            onChange={setTemplateBody}
+          />
         </div>
+      ) : (
+        <div className="mt-4 rounded-lg border border-border bg-light-sand/20 p-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className="flex items-center gap-2 text-xs font-semibold text-primary">
+              <span className="size-2 rounded-full bg-emerald-500" />
 
-        <div className="mt-3 rounded-lg border border-border bg-white p-4">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-3">
-            <span className="flex items-center gap-2">
-              <span className="flex size-8 items-center justify-center rounded bg-primary text-sm font-bold text-primary-foreground">
-                {templatePreview.logoLetter}
-              </span>
+              {templatePreview.previewTitle}
+            </p>
 
-              <span className="text-sm font-bold text-primary">
-                {templatePreview.brand}
-              </span>
-            </span>
-
-            <span className="text-xs text-text-secondary">
-              {templatePreview.from}
+            <span className="text-[11px] text-text-secondary">
+              {templatePreview.previewTech}
             </span>
           </div>
 
-          <div
-            className="mt-3 text-[13px] leading-6 text-text-secondary [&_p]:mb-2 [&_p:last-child]:mb-0"
-            dangerouslySetInnerHTML={{ __html: templateBody }}
-          />
+          <div className="mt-3 rounded-lg border border-border bg-white p-4">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-3">
+              <span className="flex items-center gap-2">
+                <span className="flex size-8 items-center justify-center rounded bg-primary text-sm font-bold text-primary-foreground">
+                  {templatePreview.logoLetter}
+                </span>
 
-          <BtnV2 type="button" size="sm" className="mt-4">
-            {templatePreview.cta}
-          </BtnV2>
+                <span className="text-sm font-bold text-primary">
+                  {templatePreview.brand}
+                </span>
+              </span>
+
+              <span className="text-xs text-text-secondary">
+                {templatePreview.from}
+              </span>
+            </div>
+
+            <div
+              className="mt-3 text-[13px] leading-6 text-text-secondary [&_p]:mb-2 [&_p:last-child]:mb-0"
+              dangerouslySetInnerHTML={{ __html: templateBody }}
+            />
+
+            <BtnV2 type="button" size="sm" className="mt-4">
+              {templatePreview.cta}
+            </BtnV2>
+          </div>
+
+          <p className="mt-3 flex items-start gap-2 rounded-lg bg-badge-info-bg/60 p-3 text-[11px] leading-5 text-text-secondary">
+            <Info className="mt-0.5 size-4 shrink-0 text-badge-info-fg" />
+            {templatePreview.smsRules}
+          </p>
         </div>
-
-        <p className="mt-3 flex items-start gap-2 rounded-lg bg-badge-info-bg/60 p-3 text-[11px] leading-5 text-text-secondary">
-          <Info className="mt-0.5 size-4 shrink-0 text-badge-info-fg" />
-          {templatePreview.smsRules}
-        </p>
-      </div>
+      )}
 
       <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
         <p className="flex items-center gap-2 text-xs text-text-secondary">
@@ -116,13 +125,6 @@ export const NotificationTemplateCard = ({
           {copy.saveTemplate}
         </BtnV2>
       </div>
-
-      <TemplateEditorDialog
-        open={isEditorOpen}
-        initialContent={templateBody}
-        onOpenChange={setIsEditorOpen}
-        onSave={setTemplateBody}
-      />
     </section>
   );
 };
