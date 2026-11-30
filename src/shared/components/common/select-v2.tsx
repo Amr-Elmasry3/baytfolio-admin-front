@@ -35,10 +35,7 @@ function SelectValue({
     <SelectPrimitive.Value
       dir="rtl"
       data-slot="select-value"
-      className={cn(
-        "min-w-0 flex-1 overflow-hidden text-ellipsis whitespace-nowrap",
-        className,
-      )}
+      className={cn("block min-w-0 flex-1 truncate", className)}
       {...props}
     />
   );
@@ -61,7 +58,7 @@ function SelectTrigger({
       data-slot="select-trigger"
       data-size={size}
       className={cn(
-        "relative flex h-full min-h-11 min-w-0 max-w-full py-2 items-center justify-end gap-3 bg-background rounded-md border border-border px-3.5 md:p-5 pr-3 pe-2 ps-2.5 text-sm font-medium text-primary leading-6 whitespace-nowrap transition-[color,box-shadow] outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-placeholder:text-muted-foreground data-[size=default]:h-9 data-[size=sm]:h-8 *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:min-w-0 *:data-[slot=select-value]:flex-1 *:data-[slot=select-value]:truncate *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-1.5 dark:bg-input/30 dark:hover:bg-input/50 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "relative flex h-full min-h-11 min-w-0 max-w-full overflow-hidden py-2 items-center justify-end gap-3 bg-background rounded-md border border-border px-3.5 md:p-5 pr-3 pe-2 ps-2.5 text-sm font-medium text-primary leading-6 whitespace-nowrap transition-[color,box-shadow] outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-placeholder:text-muted-foreground data-[size=default]:h-9 data-[size=sm]:h-8 [&_[data-slot=select-value]]:min-w-0 [&_[data-slot=select-value]]:flex-1 [&_[data-slot=select-value]]:truncate dark:bg-input/30 dark:hover:bg-input/50 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className,
       )}
       {...props}
