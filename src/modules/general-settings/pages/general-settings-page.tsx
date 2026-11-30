@@ -1,7 +1,10 @@
 import { Tabs, TabsContent } from "@/shared/components/ui/tabs";
 
 import { ContentSettingsForm } from "../components/content-settings-form";
-import { GeneralSettingsHeader } from "../components/general-settings-header";
+import {
+  GeneralSettingsSaveBar,
+  GeneralSettingsTabsBar,
+} from "../components/general-settings-header";
 import { NotificationsSettingsForm } from "../components/notifications-settings-form";
 import { PlatformSettingsForm } from "../components/platform-settings-form";
 import { useGeneralSettings } from "../hooks/use-general-settings";
@@ -16,12 +19,7 @@ export const GeneralSettingsPage = () => {
         onValueChange={settings.onTabChange}
         className="gap-4"
       >
-        <GeneralSettingsHeader
-          activeTab={settings.activeTab}
-          activeFormId={settings.activeFormId}
-          isSaved={settings.savedTab === settings.activeTab}
-          onCancelChanges={settings.onCancelChanges}
-        />
+        <GeneralSettingsTabsBar activeTab={settings.activeTab} />
 
         <TabsContent value="platform">
           <PlatformSettingsForm
@@ -43,6 +41,12 @@ export const GeneralSettingsPage = () => {
             onSaved={settings.onFormSaved("notifications")}
           />
         </TabsContent>
+
+        <GeneralSettingsSaveBar
+          activeFormId={settings.activeFormId}
+          isSaved={settings.savedTab === settings.activeTab}
+          onCancelChanges={settings.onCancelChanges}
+        />
       </Tabs>
     </div>
   );

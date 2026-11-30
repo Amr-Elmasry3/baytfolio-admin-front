@@ -10,21 +10,15 @@ import {
 
 import type { GeneralSettingsTabKey } from "../types/general-settings.types";
 
-interface GeneralSettingsHeaderProps {
+interface GeneralSettingsTabsBarProps {
   activeTab: GeneralSettingsTabKey;
-  activeFormId: string;
-  isSaved: boolean;
-  onCancelChanges: () => void;
 }
 
-export const GeneralSettingsHeader = ({
+export const GeneralSettingsTabsBar = ({
   activeTab,
-  activeFormId,
-  isSaved,
-  onCancelChanges,
-}: GeneralSettingsHeaderProps) => {
+}: GeneralSettingsTabsBarProps) => {
   return (
-    <div className="sticky top-0 z-40 space-y-3 bg-background pb-1">
+    <div className="sticky top-0 z-40 bg-background pb-1">
       <TabsList className="shadow-sm sm:grid-cols-3">
         {generalSettingsTabs.map((tab) => (
           <TabsTrigger
@@ -40,7 +34,23 @@ export const GeneralSettingsHeader = ({
           </TabsTrigger>
         ))}
       </TabsList>
+    </div>
+  );
+};
 
+interface GeneralSettingsSaveBarProps {
+  activeFormId: string;
+  isSaved: boolean;
+  onCancelChanges: () => void;
+}
+
+export const GeneralSettingsSaveBar = ({
+  activeFormId,
+  isSaved,
+  onCancelChanges,
+}: GeneralSettingsSaveBarProps) => {
+  return (
+    <div className="sticky bottom-0 z-40 bg-background pt-1">
       <div className="flex flex-col justify-between gap-4 rounded-xl border border-border bg-white px-5 py-4 shadow-sm sm:flex-row sm:items-center">
         <div className="flex flex-col gap-1">
           <div className="flex flex-wrap items-center gap-3">
