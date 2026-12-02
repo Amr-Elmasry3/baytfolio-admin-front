@@ -1,10 +1,39 @@
-import { SHOWROOM_DONUT_CHART } from "../constants/platform-analytics-charts";
+import { Cell, Pie, PieChart } from "recharts";
+
+import {
+  ChartContainer,
+  ChartTooltip,
+  ChartTooltipContent,
+  type ChartConfig,
+} from "@/shared/components/ui/chart";
+
 import { usePlatformAnalytics } from "../hooks/use-platform-analytics";
 import AnalyticsCard from "./analytics-card";
 
+const chartConfig = {
+  count: {
+    label: "معرض",
+  },
+  active: {
+    label: "نشطة",
+    color: "var(--color-success)",
+  },
+  pending: {
+    label: "قيد التفعيل",
+    color: "var(--color-info)",
+  },
+  suspended: {
+    label: "موقوفة",
+    color: "var(--color-destructive)",
+  },
+  closed: {
+    label: "مغلقة",
+    color: "var(--color-text-muted)",
+  },
+} satisfies ChartConfig;
+
 export default function ShowroomStatusCard() {
   const { showroomStatus } = usePlatformAnalytics();
-  const { radius, circumference } = SHOWROOM_DONUT_CHART;
 
   return (
     <AnalyticsCard
@@ -20,36 +49,33 @@ export default function ShowroomStatusCard() {
     >
       <div className="flex h-full min-w-0 flex-col items-center justify-center gap-5 @sm/card:flex-row min-[1022px]:max-[1279px]:flex-row min-[1023px]:max-[1180px]:!flex-col">
         <div className="relative size-32 shrink-0 @sm/card:size-36 min-[1022px]:max-[1279px]:size-36 min-[1023px]:max-[1180px]:!size-32">
-          <svg
-            className="size-full -rotate-90"
-            viewBox="0 0 120 120"
-            role="img"
-            aria-label={`توزيع ${showroomStatus.total} معرض`}
+          <ChartContainer
+            config={chartConfig}
+            dir="ltr"
+            className="aspect-auto size-full"
           >
-            <circle
-              cx="60"
-              cy="60"
-              r={radius}
-              fill="none"
-              className="stroke-users-table-divider"
-              strokeWidth="14"
-            />
-            {showroomStatus.segments.map((segment) => (
-              <circle
-                key={segment.key}
-                cx="60"
-                cy="60"
-                r={radius}
-                fill="none"
-                className={`stroke-current ${segment.colorClassName}`}
-                strokeWidth="14"
-                strokeDasharray={`${segment.dashLength} ${circumference - segment.dashLength}`}
-                strokeDashoffset={-segment.offset}
+            <PieChart accessibilityLayer>
+              <ChartTooltip
+                cursor={false}
+                content={<ChartTooltipContent nameKey="key" hideLabel />}
               />
-            ))}
-          </svg>
 
-          <div className="absolute inset-0 flex flex-col items-center justify-center">
+              <Pie
+                data={showroomStatus.statuses}
+                dataKey="count"
+                nameKey="key"
+                innerRadius="72%"
+                outerRadius="100%"
+                strokeWidth={0}
+              >
+                {showroomStatus.statuses.map((status) => (
+                  <Cell key={status.key} fill={`var(--color-${status.key})`} />
+                ))}
+              </Pie>
+            </PieChart>
+          </ChartContainer>
+
+          <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
             <strong className="text-xl font-bold text-users-text-primary">
               {showroomStatus.total}
             </strong>
