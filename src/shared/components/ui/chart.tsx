@@ -199,7 +199,12 @@ function ChartTooltipContent({
           .map((item, index) => {
             const key = `${nameKey ?? item.name ?? item.dataKey ?? "value"}`;
             const itemConfig = getPayloadConfigFromPayload(config, item, key);
-            const indicatorColor = color ?? item.payload?.fill ?? item.color;
+            const configuredColor =
+              itemConfig && "color" in itemConfig
+                ? itemConfig.color
+                : undefined;
+            const indicatorColor =
+              color ?? configuredColor ?? item.payload?.fill ?? item.color;
 
             return (
               <div

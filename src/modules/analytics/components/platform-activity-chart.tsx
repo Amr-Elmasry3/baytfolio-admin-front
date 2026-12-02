@@ -5,7 +5,7 @@ import {
   ChartTooltip,
   ChartTooltipContent,
   type ChartConfig,
-} from "@/shared/components/ui/chart";
+} from "@/shared/components/ui";
 
 import { activityData } from "../api/analytics.mock";
 import { ACTIVITY_CHART_SERIES } from "../constants/platform-activity-chart";
@@ -53,7 +53,7 @@ export default function PlatformActivityChart() {
         <ChartContainer
           config={chartConfig}
           dir="ltr"
-          className="aspect-auto h-[235px] w-full min-w-[560px]"
+          className="aspect-auto h-87.75 w-full min-w-140"
         >
           <BarChart accessibilityLayer data={activityData}>
             <CartesianGrid

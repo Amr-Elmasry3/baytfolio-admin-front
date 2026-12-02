@@ -1,11 +1,11 @@
-import { Cell, Pie, PieChart } from "recharts";
+import { Pie, PieChart, Sector, type PieSectorShapeProps } from "recharts";
 
 import {
   ChartContainer,
   ChartTooltip,
   ChartTooltipContent,
   type ChartConfig,
-} from "@/shared/components/ui/chart";
+} from "@/shared/components/ui";
 
 import { usePlatformAnalytics } from "../hooks/use-platform-analytics";
 import AnalyticsCard from "./analytics-card";
@@ -47,16 +47,18 @@ export default function ShowroomStatusCard() {
         </span>
       }
     >
-      <div className="flex h-full min-w-0 flex-col items-center justify-center gap-5 @sm/card:flex-row min-[1022px]:max-[1279px]:flex-row min-[1023px]:max-[1180px]:!flex-col">
-        <div className="relative size-32 shrink-0 @sm/card:size-36 min-[1022px]:max-[1279px]:size-36 min-[1023px]:max-[1180px]:!size-32">
+      <div className="flex h-full min-w-0 flex-col items-center justify-center gap-5 @sm/card:flex-row min-[1022px]:max-[1279px]:flex-row min-[1023px]:max-[1180px]:flex-col!">
+        <div className="relative size-32 shrink-0 @sm/card:size-36 min-[1022px]:max-[1279px]:size-36 min-[1023px]:max-[1180px]:size-32!">
           <ChartContainer
             config={chartConfig}
-            dir="ltr"
-            className="aspect-auto size-full"
+            className="aspect-auto size-full z-20"
           >
             <PieChart accessibilityLayer>
               <ChartTooltip
                 cursor={false}
+                allowEscapeViewBox={{ x: true, y: true }}
+                position={{ y: 0 }}
+                offset={12}
                 content={<ChartTooltipContent nameKey="key" hideLabel />}
               />
 
@@ -67,15 +69,18 @@ export default function ShowroomStatusCard() {
                 innerRadius="72%"
                 outerRadius="100%"
                 strokeWidth={0}
-              >
-                {showroomStatus.statuses.map((status) => (
-                  <Cell key={status.key} fill={`var(--color-${status.key})`} />
-                ))}
-              </Pie>
+                shape={(props: PieSectorShapeProps, index: number) => (
+                  <Sector
+                    {...props}
+                    fill={`var(--color-${showroomStatus.statuses[index]?.key})`}
+                    strokeWidth={0}
+                  />
+                )}
+              />
             </PieChart>
           </ChartContainer>
 
-          <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
+          <div className="pointer-events-none absolute inset-0 z-30 flex flex-col items-center justify-center">
             <strong className="text-xl font-bold text-users-text-primary">
               {showroomStatus.total}
             </strong>
@@ -83,7 +88,7 @@ export default function ShowroomStatusCard() {
           </div>
         </div>
 
-        <div className="grid w-full min-w-0 max-w-full grid-cols-1 gap-3 @sm/card:w-auto @sm/card:min-w-[180px] min-[1022px]:max-[1279px]:w-auto min-[1022px]:max-[1279px]:min-w-[180px] min-[1023px]:max-[1180px]:!w-full min-[1023px]:max-[1180px]:!min-w-0">
+        <div className="grid w-full min-w-0 max-w-full grid-cols-1 gap-3 @sm/card:w-auto @sm/card:min-w-45 min-[1022px]:max-[1279px]:w-auto min-[1022px]:max-[1279px]:min-w-45 min-[1023px]:max-[1180px]:w-full! min-[1023px]:max-[1180px]:min-w-0!">
           {showroomStatus.statuses.map((status) => (
             <div
               key={status.key}

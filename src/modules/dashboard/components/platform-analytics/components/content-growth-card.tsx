@@ -47,8 +47,7 @@ export default function ContentGrowthCard() {
         <div className="min-h-0 flex-1">
           <ChartContainer
             config={chartConfig}
-            dir="ltr"
-            className="aspect-auto h-[170px] w-full"
+            className="aspect-auto h-42.5 w-full"
           >
             <LineChart
               accessibilityLayer
