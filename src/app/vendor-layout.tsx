@@ -1,19 +1,23 @@
-import { Outlet } from "react-router";
-
-import { VendorHeader, VendorSidebar } from "@/shared/components/layouts";
+import { DashboardLayout } from "@/shared/components/layouts";
+import { vendorSidebarLinks } from "@/shared/constants/vendor-sidebar.constants";
 
 export const VendorLayout = () => {
   return (
-    <div className="flex xl:fixed xl:inset-0 xl:overflow-hidden">
-      <VendorSidebar />
-
-      <div className="flex min-h-0 min-w-0 flex-1 flex-col">
-        <VendorHeader />
-
-        <main className="min-h-0 flex-1 overflow-y-auto p-6 scrollbar-none">
-          <Outlet />
-        </main>
-      </div>
-    </div>
+    <DashboardLayout
+      sidebar={{
+        brand: {
+          title: "بيت فوليو",
+          badge: "بوابة الشركاء",
+          subtitle: "BAYTFOLIO PARTNER PORTAL",
+        },
+        groups: vendorSidebarLinks,
+        footer: { label: "بيئة التشغيل المباشرة", status: "مستقر" },
+      }}
+      header={{
+        user: { name: "أحمد الخالد", role: "المالك / Owner", initials: "أخ" },
+        showroom: { name: "أثاث تراك", statusLabel: "معرض نشط" },
+        showLanguage: true,
+      }}
+    />
   );
 };

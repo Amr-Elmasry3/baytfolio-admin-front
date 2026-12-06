@@ -5,7 +5,13 @@ import {
   DropdownMenuTrigger,
 } from "../../ui";
 
-export const ProfileMenu = () => {
+import type { HeaderUserData } from "./admin-header";
+
+interface ProfileMenuProps {
+  user: HeaderUserData;
+}
+
+export const ProfileMenu = ({ user }: ProfileMenuProps) => {
   const isImage = false;
 
   return (
@@ -24,17 +30,17 @@ export const ProfileMenu = () => {
               />
             ) : (
               <span className="text-[14px] font-semibold text-primary-foreground">
-                كم
+                {user.initials}
               </span>
             )}
           </div>
 
           <div className="hidden flex-col items-start gap-1 sm:flex">
             <p className="whitespace-nowrap text-xs font-semibold leading-5 text-text-primary sm:text-sm">
-              إبراهيم المهدي
+              {user.name}
             </p>
             <p className="whitespace-nowrap text-[10px] leading-5 text-text-muted sm:text-xs">
-              المسؤول الأعلى
+              {user.role}
             </p>
           </div>
         </div>
