@@ -10,8 +10,8 @@ import {
 import {
   contentStatusColors,
   contentStatusIcons,
-} from "../../constants/content-status.constants";
-import type { ContentStatusGroup } from "../../data/content-status.data";
+} from "../constants/content-status.constants";
+import type { ContentStatusGroup } from "../data/content-status.data";
 
 const chartConfig = {
   published: { label: "منشورة" },
@@ -41,7 +41,7 @@ export const StatusDonut = ({ group }: StatusDonutProps) => {
   return (
     <div className="rounded-xl bg-background p-4">
       <div className="flex items-center gap-2">
-        <Icon className="size-4.5 text-text-muted" />
+        <Icon className="size-4.5 text-text-secondary" />
 
         <h3 className="text-sm font-bold text-text-primary">{group.label}</h3>
       </div>
@@ -65,6 +65,7 @@ export const StatusDonut = ({ group }: StatusDonutProps) => {
               startAngle={90}
               endAngle={450}
               strokeWidth={0}
+              cornerRadius={"10"}
             >
               {chartData.map((entry) => (
                 <Cell key={entry.key} fill={entry.fill} />
@@ -78,7 +79,9 @@ export const StatusDonut = ({ group }: StatusDonutProps) => {
             {group.total}
           </span>
 
-          <span className="mt-1 text-[11px] text-text-muted">{group.unit}</span>
+          <span className="mt-1 text-[11px] text-text-secondary">
+            {group.unit}
+          </span>
         </div>
       </div>
 

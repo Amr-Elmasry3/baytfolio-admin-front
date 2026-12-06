@@ -1,7 +1,7 @@
 import { Card } from "@/shared/components/ui";
 
-import { dashboardStatsPresentation } from "../../constants/dashboard-stats.constants";
-import type { DashboardStat } from "../../data/dashboard-stats.data";
+import { dashboardStatsPresentation } from "../constants/dashboard-stats.constants";
+import type { DashboardStat } from "../data/dashboard-stats.data";
 
 interface StatCardProps {
   stat: DashboardStat;
@@ -29,7 +29,7 @@ export const StatCard = ({ stat }: StatCardProps) => {
         {stat.value}
       </span>
 
-      <span className="mt-1.5 text-xs text-text-muted">{stat.caption}</span>
+      <span className="mt-1.5 text-xs text-text-secondary">{stat.caption}</span>
     </Card>
   );
 };

@@ -1,8 +1,7 @@
 import { PolarAngleAxis, RadialBar, RadialBarChart } from "recharts";
-
 import { ChartContainer, type ChartConfig } from "@/shared/components/ui";
 
-import type { UsageLimit } from "../../data/usage-limits.data";
+import type { UsageLimit } from "../data/usage-limits.data";
 
 const chartConfig = {
   value: { label: "الاستخدام", color: "var(--color-brand-navy)" },

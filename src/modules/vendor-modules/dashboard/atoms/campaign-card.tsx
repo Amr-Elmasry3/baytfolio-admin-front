@@ -1,10 +1,9 @@
 import { Link } from "react-router";
+import { BtnV2 } from "@/shared/components/common";
 
 import { Calendar, ExternalLink, Hourglass } from "lucide-react";
 
-import { BtnV2 } from "@/shared/components/common";
-
-import type { DashboardCampaign } from "../../data/campaigns.data";
+import type { DashboardCampaign } from "../data/campaigns.data";
 
 interface CampaignCardProps {
   campaign: DashboardCampaign;
@@ -23,7 +22,7 @@ export const CampaignCard = ({ campaign }: CampaignCardProps) => {
         </span>
       </div>
 
-      <p className="mt-2 flex items-center gap-1.5 text-xs text-text-muted">
+      <p className="mt-2 flex items-center gap-1.5 text-xs text-text-secondary">
         <Calendar className="size-3.5" />
         {campaign.startDate} — {campaign.endDate}
       </p>
@@ -34,7 +33,9 @@ export const CampaignCard = ({ campaign }: CampaignCardProps) => {
             {campaign.views.toLocaleString("en-US")}
           </span>
 
-          <p className="mt-0.5 text-[11px] text-text-muted">مشاهدات ترويجية</p>
+          <p className="mt-0.5 text-[11px] text-text-secondary">
+            مشاهدات ترويجية
+          </p>
         </div>
 
         <span className="flex items-center gap-1 text-xs font-semibold text-badge-warning-fg">
@@ -43,10 +44,10 @@ export const CampaignCard = ({ campaign }: CampaignCardProps) => {
         </span>
       </div>
 
-      <BtnV2 asChild variant="white" size="sm" className="mt-3">
+      <BtnV2 asChild variant="white" size="sm" className="mt-3 rounded-md">
         <Link to="/vendor/promotions">
-          <ExternalLink className="size-3.5" />
           عرض الحملة
+          <ExternalLink className="size-3.5" />
         </Link>
       </BtnV2>
     </div>

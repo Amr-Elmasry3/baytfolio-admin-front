@@ -6,20 +6,20 @@ import {
   CardHeader,
   CardTitle,
 } from "@/shared/components/ui";
+import { StatusDonut } from "../atoms/status-donut";
 
 import { contentStatusGroups } from "../data/content-status.data";
-import { StatusDonut } from "./atoms/status-donut";
 
 export const ContentStatusCard = () => {
   return (
     <Card className="gap-0 rounded-xl border-border-subtle shadow-none">
-      <CardHeader className="flex flex-row items-start justify-between gap-3 px-5 pt-5">
+      <CardHeader className="flex flex-wrap flex-row items-start justify-between gap-3">
         <div>
           <CardTitle className="text-base font-bold text-text-primary">
             حالة المحتوى
           </CardTitle>
 
-          <CardDescription className="mt-1 text-xs text-text-muted">
+          <CardDescription className="mt-1 text-xs text-text-secondary">
             حالة التوفر والنشر الحالية للمعرض
           </CardDescription>
         </div>

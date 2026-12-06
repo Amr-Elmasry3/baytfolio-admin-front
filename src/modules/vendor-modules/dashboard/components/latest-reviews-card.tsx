@@ -1,7 +1,4 @@
 import { Link } from "react-router";
-
-import { ChevronLeft, Star } from "lucide-react";
-
 import {
   Card,
   CardContent,
@@ -9,27 +6,29 @@ import {
   CardHeader,
   CardTitle,
 } from "@/shared/components/ui";
+import { ReviewCard } from "../atoms/review-card";
+
+import { ChevronLeft, Star } from "lucide-react";
 
 import { latestReviews, reviewsSummary } from "../data/reviews.data";
-import { ReviewCard } from "./atoms/review-card";
 
 export const LatestReviewsCard = () => {
   return (
     <Card className="gap-0 rounded-xl border-border-subtle shadow-none">
-      <CardHeader className="flex flex-row items-start justify-between gap-3 px-5 pt-5">
+      <CardHeader className="flex flex-wrap flex-row items-start justify-between gap-3">
         <div>
           <CardTitle className="text-base font-bold text-text-primary">
             آخر التقييمات
           </CardTitle>
 
-          <CardDescription className="mt-1 text-xs text-text-muted">
+          <CardDescription className="mt-1 text-xs text-text-secondary">
             مراجعات وتفاعلات العملاء
           </CardDescription>
         </div>
 
-        <div className="flex shrink-0 items-center gap-4">
+        <div className="flex flex-wrap items-center gap-4">
           <span className="flex items-center gap-1.5 rounded-full bg-background px-3 py-1.5 text-xs text-text-secondary">
-            <Star className="size-4 fill-brand-gold text-brand-gold" />
+            <Star className="size-4 fill-accent text-accent" />
             <span className="font-bold text-text-primary">
               {reviewsSummary.average}
             </span>
