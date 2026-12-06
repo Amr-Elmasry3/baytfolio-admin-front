@@ -1,33 +1,24 @@
 import { MenuIcon } from "./menu-icon";
 import { NotificationsMenu } from "./notifications-menu";
 import { ProfileMenu } from "./profile-menu";
-import { Button } from "../../ui";
 
-import { Building2, Globe } from "lucide-react";
+import { Building2 } from "lucide-react";
 
-export interface HeaderUserData {
-  name: string;
-  role: string;
-  initials: string;
-}
-
-export interface HeaderShowroomData {
-  name: string;
-  statusLabel: string;
-}
+import type {
+  HeaderUserData,
+  HeaderShowroomData,
+} from "../../../types/dashboard-header.types";
 
 export interface HeaderProps {
   user: HeaderUserData;
   showroom?: HeaderShowroomData;
   showNotifications?: boolean;
-  showLanguage?: boolean;
 }
 
 export const Header = ({
   user,
   showroom,
   showNotifications = false,
-  showLanguage = false,
 }: HeaderProps) => {
   return (
     <header className="sticky top-0 z-40 flex h-22 items-center justify-between gap-3 border-b border-border-subtle bg-card px-6">
@@ -56,21 +47,11 @@ export const Header = ({
       </div>
 
       <div className="flex-1 flex items-center justify-end gap-4">
-        {showLanguage && (
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            className="gap-1.5 rounded-md"
-          >
-            <Globe className="size-4" />
-            EN
-          </Button>
-        )}
-
         {showNotifications && <NotificationsMenu />}
 
-        <div className="relative border-r border-border-divider pr-2 sm:pr-4 lg:pr-5">
+        <div
+          className={`relative ${showNotifications && "border-r border-border-divider pr-2 sm:pr-4 lg:pr-5"}`}
+        >
           <ProfileMenu user={user} />
         </div>
       </div>

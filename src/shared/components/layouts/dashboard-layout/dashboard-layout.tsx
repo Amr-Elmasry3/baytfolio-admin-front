@@ -1,7 +1,7 @@
 import { Outlet } from "react-router";
 
-import { Header, type HeaderProps } from "../admin-header/admin-header";
-import { Sidebar, type SidebarProps } from "../admin-sidebar/admin-sidebar";
+import { Header, type HeaderProps } from "../dashboard-header/header";
+import { Sidebar, type SidebarProps } from "../dashboard-sidebar/sidebar";
 
 interface DashboardLayoutProps {
   sidebar: SidebarProps;

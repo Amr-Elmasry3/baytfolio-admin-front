@@ -16,7 +16,6 @@ export const VendorLayout = () => {
       header={{
         user: { name: "أحمد الخالد", role: "المالك / Owner", initials: "أخ" },
         showroom: { name: "أثاث تراك", statusLabel: "معرض نشط" },
-        showLanguage: true,
       }}
     />
   );

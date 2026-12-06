@@ -1,6 +1,6 @@
 import { PagesHeading } from "@/shared/components/common";
 
-export const OverviewPage = () => {
+export const DashboardPage = () => {
   return (
     <PagesHeading
       title="نظرة عامة"

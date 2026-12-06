@@ -15,7 +15,7 @@ import type { SidebarLinks } from "../types/sidebar-links.types";
 export const vendorSidebarLinks: SidebarLinks[] = [
   {
     title: "الرئيسية",
-    items: [{ label: "نظرة عامة", to: "/vendor/overview", icon: Grid2X2 }],
+    items: [{ label: "نظرة عامة", to: "/vendor/dashboard", icon: Grid2X2 }],
   },
   {
     title: "المحتوى",

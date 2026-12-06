@@ -1,11 +1,11 @@
 import {
-  Button,
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuTrigger,
 } from "../../ui";
+import { BtnV2 } from "../../common";
 
-import type { HeaderUserData } from "./admin-header";
+import type { HeaderUserData } from "../../../types/dashboard-header.types";
 
 interface ProfileMenuProps {
   user: HeaderUserData;
@@ -17,7 +17,7 @@ export const ProfileMenu = ({ user }: ProfileMenuProps) => {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 cursor-pointer">
           <div className="user-image bg-primary overflow-hidden size-10 rounded-full flex items-center justify-center">
             {isImage ? (
               <img
@@ -47,13 +47,9 @@ export const ProfileMenu = ({ user }: ProfileMenuProps) => {
       </DropdownMenuTrigger>
 
       <DropdownMenuContent>
-        <Button
-          unstyled
-          type="button"
-          className="w-full rounded-md px-3 py-2 text-left text-sm font-medium text-logout transition-colors hover:bg-logout-hover"
-        >
+        <BtnV2 type="button" variant={"destructive"} className="w-full">
           Log out
-        </Button>
+        </BtnV2>
       </DropdownMenuContent>
     </DropdownMenu>
   );

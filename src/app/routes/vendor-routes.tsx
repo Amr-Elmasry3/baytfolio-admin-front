@@ -1,7 +1,7 @@
 import { redirect } from "react-router";
 
 import { VendorLayout } from "@/app/vendor-layout";
-import { OverviewPage } from "@/modules/vendor-modules/overview";
+import { DashboardPage } from "@/modules/vendor-modules/dashboard";
 import { ShowroomProfilePage } from "@/modules/vendor-modules/showroom-profile";
 import { RoomsPage } from "@/modules/vendor-modules/rooms";
 import { PackagesPage } from "@/modules/vendor-modules/packages";
@@ -16,12 +16,12 @@ export const vendorRoutes = [
     path: "vendor",
     children: [
       // Vendor Pages
-      { index: true, loader: () => redirect("/vendor/overview") },
+      { index: true, loader: () => redirect("/vendor/dashboard") },
       {
         Component: VendorLayout,
 
         children: [
-          { path: "overview", Component: OverviewPage },
+          { path: "dashboard", Component: DashboardPage },
           { path: "showroom-profile", Component: ShowroomProfilePage },
           { path: "rooms", Component: RoomsPage },
           { path: "packages", Component: PackagesPage },

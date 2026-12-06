@@ -6,17 +6,10 @@ import { ChevronRight } from "lucide-react";
 import { useSidebarStore } from "@/shared/store/sidebar-store";
 
 import type { SidebarLinks } from "../../../types/sidebar-links.types";
-
-export interface SidebarBrandData {
-  title: string;
-  badge: string;
-  subtitle: string;
-}
-
-export interface SidebarFooterData {
-  label: string;
-  status: string;
-}
+import type {
+  SidebarBrandData,
+  SidebarFooterData,
+} from "../../../types/dashboard-sidebar.types";
 
 export interface SidebarProps {
   brand: SidebarBrandData;
