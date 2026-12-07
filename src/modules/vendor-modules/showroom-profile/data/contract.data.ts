@@ -1,3 +1,12 @@
+import {
+  Calendar,
+  DoorOpen,
+  Hourglass,
+  Package,
+  Wallet,
+  type LucideIcon,
+} from "lucide-react";
+
 export const contractData = {
   number: "CTR-2026-084",
   statusLabel: "عقد سنوي نشط",
@@ -16,6 +25,7 @@ export interface ContractUsageItem {
   total: number;
   unit: string;
   barClassName: string;
+  icon: LucideIcon;
 }
 
 export const contractUsage: ContractUsageItem[] = [
@@ -27,6 +37,7 @@ export const contractUsage: ContractUsageItem[] = [
     total: 30,
     unit: "غرفة",
     barClassName: "bg-brand-navy",
+    icon: DoorOpen,
   },
   {
     key: "packages",
@@ -35,6 +46,35 @@ export const contractUsage: ContractUsageItem[] = [
     used: 8,
     total: 15,
     unit: "باقة",
-    barClassName: "bg-brand-gold",
+    barClassName: "bg-accent",
+    icon: Package,
+  },
+];
+
+export const contractStats = [
+  {
+    key: "start",
+    label: "تاريخ بداية العقد",
+    value: contractData.startDate,
+    icon: Calendar,
+  },
+  {
+    key: "end",
+    label: "تاريخ نهاية العقد",
+    value: contractData.endDate,
+    icon: Calendar,
+  },
+  {
+    key: "remaining",
+    label: "المدة المتبقية",
+    value: `متبقي ${contractData.remainingDays} يومًا`,
+    icon: Hourglass,
+  },
+  {
+    key: "value",
+    label: "قيمة العقد",
+    value: `${contractData.value.toLocaleString("en-US")} ج.م`,
+    caption: "قيمة الاشتراك السنوي التعاقدي",
+    icon: Wallet,
   },
 ];

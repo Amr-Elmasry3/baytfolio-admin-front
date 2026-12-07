@@ -1,35 +1,8 @@
-import { Calendar, FileText, Hourglass, Wallet } from "lucide-react";
+import { SectionCard } from "../../atoms/section-card";
 
-import { contractData } from "../data/contract.data";
-import { SectionCard } from "./section-card";
+import { FileText } from "lucide-react";
 
-const contractStats = [
-  {
-    key: "start",
-    label: "تاريخ بداية العقد",
-    value: contractData.startDate,
-    icon: Calendar,
-  },
-  {
-    key: "end",
-    label: "تاريخ نهاية العقد",
-    value: contractData.endDate,
-    icon: Calendar,
-  },
-  {
-    key: "remaining",
-    label: "المدة المتبقية",
-    value: `متبقي ${contractData.remainingDays} يومًا`,
-    icon: Hourglass,
-  },
-  {
-    key: "value",
-    label: "قيمة العقد",
-    value: `${contractData.value.toLocaleString("en-US")} ج.م`,
-    caption: "قيمة الاشتراك السنوي التعاقدي",
-    icon: Wallet,
-  },
-];
+import { contractData, contractStats } from "../../data/contract.data";
 
 export const ContractDetailsCard = () => {
   return (
@@ -49,7 +22,7 @@ export const ContractDetailsCard = () => {
               key={stat.key}
               className="rounded-xl bg-background p-4 text-center"
             >
-              <span className="flex items-center justify-center gap-1.5 text-xs text-text-muted">
+              <span className="flex items-center justify-center gap-1.5 text-xs text-text-secondary">
                 <Icon className="size-3.5" />
                 {stat.label}
               </span>
@@ -59,7 +32,7 @@ export const ContractDetailsCard = () => {
               </p>
 
               {stat.caption && (
-                <p className="mt-1 text-[11px] text-text-muted">
+                <p className="mt-1 text-[11px] text-text-secondary">
                   {stat.caption}
                 </p>
               )}

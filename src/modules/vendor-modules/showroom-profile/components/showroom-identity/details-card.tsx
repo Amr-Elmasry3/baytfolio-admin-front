@@ -1,3 +1,8 @@
+import { SectionCard } from "../../atoms/section-card";
+import { SelectField } from "../../atoms/showroom-identity/select-field";
+import { TextareaField } from "../../atoms/showroom-identity/textarea-field";
+import { TextField } from "../../atoms/showroom-identity/text-field";
+
 import { Store } from "lucide-react";
 
 import type { Control } from "react-hook-form";
@@ -5,13 +10,9 @@ import type { Control } from "react-hook-form";
 import {
   aboutMaxLength,
   activityTypeOptions,
-} from "../data/showroom-identity.data";
-import { SectionCard } from "./section-card";
-import { SelectField } from "./select-field";
-import { TextareaField } from "./textarea-field";
-import { TextField } from "./text-field";
+} from "../../data/showroom-identity.data";
 
-import type { ShowroomIdentityValues } from "../types/showroom-profile.types";
+import type { ShowroomIdentityValues } from "../../types/showroom-profile.types";
 
 interface DetailsCardProps {
   control: Control<ShowroomIdentityValues>;

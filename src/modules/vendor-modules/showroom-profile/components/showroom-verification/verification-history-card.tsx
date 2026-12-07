@@ -1,5 +1,3 @@
-import { Archive, Calendar, Info } from "lucide-react";
-
 import { Badge } from "@/shared/components/ui";
 import {
   Table,
@@ -8,15 +6,17 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/shared/components/ui/table";
+} from "@/shared/components/common";
+import { SectionCard } from "../../atoms/section-card";
+
+import { Archive, Calendar, Info } from "lucide-react";
 
 import {
   verificationHistory,
   verificationHistoryTotal,
-} from "../data/verification.data";
-import { SectionCard } from "./section-card";
+} from "../../data/verification.data";
 
-import type { VerificationStatus } from "../types/showroom-profile.types";
+import type { VerificationStatus } from "../../types/showroom-profile.types";
 
 interface VerificationHistoryCardProps {
   status: VerificationStatus;
@@ -41,7 +41,7 @@ export const VerificationHistoryCard = ({
             لا يوجد سجل توثيق سابق
           </p>
 
-          <p className="text-xs text-text-muted">
+          <p className="text-xs text-text-secondary">
             عند وجود فترات توثيق سابقة، ستظهر هنا.
           </p>
         </div>
@@ -91,8 +91,8 @@ export const VerificationHistoryCard = ({
       </Table>
 
       <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border-divider pt-4">
-        <p className="flex items-center gap-1.5 text-xs text-text-muted">
-          <Info className="size-4" />
+        <p className="flex items-center gap-1.5 text-xs text-text-secondary">
+          <Info className="size-4 min-w-4" />
           يتم أرشفة الفترات المنتهية تلقائيًا بعد اختتام الشهر التعاقدي.
         </p>
 

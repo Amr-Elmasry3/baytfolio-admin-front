@@ -23,7 +23,6 @@ interface TextFieldProps<TFieldValues extends FieldValues> {
   label: string;
   helper?: string;
   type?: string;
-  dir?: string;
   startAddon?: ReactNode;
 }
 
@@ -33,7 +32,6 @@ export const TextField = <TFieldValues extends FieldValues>({
   label,
   helper,
   type = "text",
-  dir,
   startAddon,
 }: TextFieldProps<TFieldValues>) => {
   return (
@@ -54,7 +52,6 @@ export const TextField = <TFieldValues extends FieldValues>({
               {...field}
               id={field.name}
               type={type}
-              dir={dir}
               value={field.value ?? ""}
               aria-invalid={fieldState.invalid}
               className="h-full"

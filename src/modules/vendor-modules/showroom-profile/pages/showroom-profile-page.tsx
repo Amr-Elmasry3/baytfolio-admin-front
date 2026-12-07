@@ -4,11 +4,11 @@ import { PagesHeading } from "@/shared/components/common";
 
 import { contractData } from "../data/contract.data";
 import { useShowroomProfile } from "../hooks/use-showroom-profile";
-import { ShowroomContractTab } from "../components/showroom-contract-tab";
-import { ShowroomIdentityTab } from "../components/showroom-identity-tab";
+import { ShowroomContract } from "../components/showroom-contract/showroom-contract";
+import { ShowroomIdentity } from "../components/showroom-identity/showroom-identity";
 import { ShowroomSaveBar } from "../components/showroom-save-bar";
 import { ShowroomTabsBar } from "../components/showroom-tabs-bar";
-import { ShowroomVerificationTab } from "../components/showroom-verification-tab";
+import { ShowroomVerification } from "../components/showroom-verification/showroom-verification";
 
 export const ShowroomProfilePage = () => {
   const {
@@ -20,7 +20,7 @@ export const ShowroomProfilePage = () => {
   } = useShowroomProfile();
 
   return (
-    <>
+    <div>
       <PagesHeading
         title="ملف المعرض"
         description="إدارة هوية معرضك وبياناته الأساسية التي تظهر للعملاء على BaytFolio."
@@ -37,24 +37,21 @@ export const ShowroomProfilePage = () => {
         <ShowroomTabsBar activeTab={activeTab} />
 
         <TabsContent value="identity" className="mt-4">
-          <ShowroomIdentityTab
-            form={identityForm}
-            onSubmit={onIdentitySubmit}
-          />
+          <ShowroomIdentity form={identityForm} onSubmit={onIdentitySubmit} />
         </TabsContent>
 
         <TabsContent value="contract" className="mt-4">
-          <ShowroomContractTab />
+          <ShowroomContract />
         </TabsContent>
 
         <TabsContent value="verification" className="mt-4">
-          <ShowroomVerificationTab />
+          <ShowroomVerification />
         </TabsContent>
       </Tabs>
 
       {activeTab === "identity" && (
         <ShowroomSaveBar onCancel={onCancelChanges} />
       )}
-    </>
+    </div>
   );
 };

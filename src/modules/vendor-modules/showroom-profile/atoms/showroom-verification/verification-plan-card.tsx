@@ -1,10 +1,9 @@
-import { Minus, Plus } from "lucide-react";
-
-import { Badge } from "@/shared/components/ui";
-import { RadioGroupItem } from "@/shared/components/ui";
+import { Badge, RadioGroupItem } from "@/shared/components/ui";
 import { BtnV2 } from "@/shared/components/common";
 
-import type { VerificationPlan } from "../data/verification.data";
+import { Minus, Plus } from "lucide-react";
+
+import type { VerificationPlan } from "../../data/verification.data";
 
 interface VerificationPlanCardProps {
   plan: VerificationPlan;
@@ -31,16 +30,16 @@ export const VerificationPlanCard = ({
       }`}
     >
       <span className="flex items-start justify-between gap-2">
-        <span className="flex items-center gap-2">
+        <div className="flex-1 flex items-center justify-between gap-2">
+          <span className="text-sm font-bold text-text-primary">
+            {plan.label}
+          </span>
+
           <RadioGroupItem
             id={`verification-plan-${plan.key}`}
             value={plan.key}
           />
-
-          <span className="text-sm font-bold text-text-primary">
-            {plan.label}
-          </span>
-        </span>
+        </div>
 
         {plan.badge && (
           <Badge className="shrink-0 bg-brand-navy text-primary-foreground">
@@ -49,7 +48,7 @@ export const VerificationPlanCard = ({
         )}
       </span>
 
-      <span className="text-xs text-text-muted">{plan.caption}</span>
+      <span className="text-xs text-text-secondary">{plan.caption}</span>
 
       {isCustom ? (
         <span
@@ -83,8 +82,7 @@ export const VerificationPlanCard = ({
       ) : (
         plan.price !== null && (
           <span className="border-t border-border-divider pt-3">
-            <span className="text-xs text-text-muted">المبلغ</span>
-
+            <span className="text-xs text-text-secondary">المبلغ</span>
             <span className="mt-0.5 block text-lg font-bold text-text-primary">
               {plan.price.toLocaleString("en-US")} ج.م
             </span>

@@ -24,7 +24,7 @@ export const SectionCard = ({
   return (
     <section className="overflow-hidden rounded-xl border border-border-subtle bg-card shadow-none">
       <header className="flex flex-wrap items-start justify-between gap-3 border-b border-border-divider bg-background px-5 py-4">
-        <div className="flex items-start gap-3">
+        <div className="flex items-center gap-3">
           <span className="rounded-md border border-border-divider bg-card p-2 text-text-primary">
             <Icon className="size-5" />
           </span>

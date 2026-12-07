@@ -2,10 +2,10 @@ import { MessageCircle, Phone } from "lucide-react";
 
 import type { Control } from "react-hook-form";
 
-import { SectionCard } from "./section-card";
-import { TextField } from "./text-field";
+import { SectionCard } from "../../atoms/section-card";
+import { TextField } from "../../atoms/showroom-identity/text-field";
 
-import type { ShowroomIdentityValues } from "../types/showroom-profile.types";
+import type { ShowroomIdentityValues } from "../../types/showroom-profile.types";
 
 interface ContactCardProps {
   control: Control<ShowroomIdentityValues>;
@@ -24,7 +24,6 @@ export const ContactCard = ({ control }: ContactCardProps) => {
           name="phone"
           label="رقم الهاتف"
           type="tel"
-          dir="ltr"
           helper="يُستخدم للاتصالات المباشرة وتأكيد الحجوزات."
           startAddon={<Phone className="size-4 text-text-secondary" />}
         />
@@ -34,7 +33,6 @@ export const ContactCard = ({ control }: ContactCardProps) => {
           name="whatsapp"
           label="رقم الواتساب"
           type="tel"
-          dir="ltr"
           helper="قناة المحادثة السريعة لاستقبال استفسارات المشترين الفورية."
           startAddon={<MessageCircle className="size-4 text-text-secondary" />}
         />

@@ -1,8 +1,7 @@
-import { Image, ImagePlus, Upload } from "lucide-react";
-
 import { BtnV2 } from "@/shared/components/common";
+import { SectionCard } from "../../atoms/section-card";
 
-import { SectionCard } from "./section-card";
+import { Image, ImagePlus, Upload } from "lucide-react";
 
 export const MediaCard = () => {
   return (
@@ -12,7 +11,7 @@ export const MediaCard = () => {
       description="العناصر البصرية الأساسية التي تعكس هوية المعرض وتميزه أمام العملاء."
     >
       <div>
-        <div className="flex items-start justify-between gap-3">
+        <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <h3 className="text-sm font-bold text-text-primary">صورة الغلاف</h3>
 
@@ -28,7 +27,7 @@ export const MediaCard = () => {
         </div>
 
         <div className="mt-3 flex min-h-52 items-center justify-center rounded-xl border border-border-divider bg-background">
-          <div className="flex flex-col items-center gap-2 text-text-muted">
+          <div className="flex flex-col items-center gap-2 text-text-secondary">
             <ImagePlus className="size-8" />
 
             <span className="text-xs">صورة الغلاف الحالية</span>
@@ -52,7 +51,7 @@ export const MediaCard = () => {
 
         <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border-divider bg-background p-4">
           <div className="flex items-center gap-3">
-            <span className="flex size-14 flex-col items-center justify-center rounded-xl bg-brand-navy text-brand-gold">
+            <span className="flex size-14 min-w-14 flex-col items-center justify-center rounded-xl bg-brand-navy text-brand-gold">
               <span className="text-base font-bold leading-4">TF</span>
 
               <span className="text-[9px] font-semibold tracking-wider">
@@ -65,7 +64,7 @@ export const MediaCard = () => {
                 شعار Track Furniture
               </p>
 
-              <p className="mt-0.5 text-xs text-text-muted">
+              <p className="mt-0.5 text-xs text-text-secondary">
                 صيغة مربعة متناسقة مع كافة بطاقات التجهيز والغرف.
               </p>
             </div>

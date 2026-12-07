@@ -10,7 +10,7 @@ interface ShowroomSaveBarProps {
 
 export const ShowroomSaveBar = ({ onCancel }: ShowroomSaveBarProps) => {
   return (
-    <div className="sticky bottom-0 z-10 mt-6 flex items-center justify-end gap-3 border-t border-border-divider bg-card px-5 py-4">
+    <div className="sticky bottom-0 z-40 mt-1 flex flex-wrap justify-end gap-4 rounded-xl border border-border bg-white px-5 py-4 shadow-sm">
       <BtnV2 type="button" variant="white" onClick={onCancel}>
         إلغاء التغييرات
       </BtnV2>

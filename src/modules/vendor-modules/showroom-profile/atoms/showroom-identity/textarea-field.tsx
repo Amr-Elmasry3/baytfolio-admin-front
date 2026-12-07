@@ -4,7 +4,7 @@ import {
   FieldError,
   FieldLabel,
 } from "@/shared/components/ui";
-import { Textarea } from "@/shared/components/ui/textarea";
+import { Textarea } from "@/shared/components/common";
 
 import {
   Controller,
@@ -42,7 +42,7 @@ export const TextareaField = <TFieldValues extends FieldValues>({
               <span className="text-destructive">*</span>
             </FieldLabel>
 
-            <span className="text-[11px] text-text-muted">
+            <span className="text-[11px] text-text-secondary">
               {counterLabel((field.value ?? "").length)}
             </span>
           </div>
@@ -53,7 +53,7 @@ export const TextareaField = <TFieldValues extends FieldValues>({
             maxLength={maxLength}
             value={field.value ?? ""}
             aria-invalid={fieldState.invalid}
-            className="min-h-28 resize-y"
+            className="min-h-32"
           />
 
           {helper && <FieldDescription>{helper}</FieldDescription>}
