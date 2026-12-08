@@ -46,9 +46,9 @@ export const ItemPickerField = ({
       control={control}
       name="itemIds"
       render={({ field, fieldState }) => {
-        const selectedNames = field.value
-          .map((code) => options.find((item) => item.code === code)?.name)
-          .filter(Boolean);
+        const selectedName = options.find(
+          (item) => item.code === field.value[0],
+        )?.name;
 
         return (
           <Field
@@ -68,10 +68,9 @@ export const ItemPickerField = ({
             </FieldLabel>
 
             <Combobox
-              multiple
               items={items}
-              value={field.value}
-              onValueChange={(value) => field.onChange(value)}
+              value={field.value[0] ?? null}
+              onValueChange={(value) => field.onChange(value ? [value] : [])}
             >
               <ComboboxTrigger
                 render={
@@ -87,13 +86,13 @@ export const ItemPickerField = ({
                   <TriggerIcon className="size-4 shrink-0 text-text-secondary" />
                   <span
                     className={
-                      selectedNames.length > 0
+                      selectedName
                         ? "truncate text-text-primary"
                         : "truncate text-text-secondary"
                     }
                   >
-                    {selectedNames.length > 0
-                      ? selectedNames.join("، ")
+                    {selectedName
+                      ? selectedName
                       : itemType === "room"
                         ? "اختر غرفة من غرف معرضك..."
                         : "اختر باقة من باقات معرضك..."}
@@ -101,15 +100,19 @@ export const ItemPickerField = ({
                 </span>
               </ComboboxTrigger>
 
-              <ComboboxContent container={container}>
+              <ComboboxContent
+                container={container}
+                className="flex flex-col gap-2 w-full p-2"
+              >
                 <ComboboxInput
                   showTrigger={false}
                   placeholder="ابحث باسم العنصر أو الكود..."
+                  className="h-10!"
                 />
 
                 <ComboboxEmpty>لا توجد نتائج مطابقة</ComboboxEmpty>
 
-                <ComboboxList>
+                <ComboboxList className="flex flex-col gap-2">
                   {(item: { value: string; label: string }) => {
                     const option = options.find(
                       (entry) => entry.code === item.value,
@@ -117,48 +120,50 @@ export const ItemPickerField = ({
 
                     if (!option) return null;
 
-                    const selected = field.value.includes(option.code);
+                    const selected = field.value[0] === option.code;
 
                     return (
                       <ComboboxItem
                         key={option.code}
                         value={item.value}
-                        className={`gap-3 px-3 py-2 ring-1 [&>span:last-child]:hidden ${
+                        className={`flex-wrap justify-between gap-3 px-3 py-2 ring-1 [&>span:last-child]:hidden ${
                           selected
                             ? "bg-background ring-border"
                             : "bg-white ring-border/60"
                         }`}
                       >
-                        <img
-                          src={option.image}
-                          alt={option.name}
-                          className="size-10 shrink-0 rounded-lg object-cover"
-                        />
-                        <span className="min-w-0 flex-1">
-                          <span className="flex items-center gap-2">
-                            <span className="truncate font-medium text-text-primary">
-                              {option.name}
+                        <div className="flex items-center gap-2">
+                          <img
+                            src={option.image}
+                            alt={option.name}
+                            className="size-10 shrink-0 rounded-lg object-cover"
+                          />
+                          <span className="min-w-0 flex-1">
+                            <span className="flex items-center gap-2">
+                              <span className="truncate font-medium text-text-primary">
+                                {option.name}
+                              </span>
+                              <ItemTypeChip itemType={itemType} />
                             </span>
-                            <ItemTypeChip itemType={itemType} />
+                            <span className="block text-xs text-text-secondary">
+                              {option.code}
+                            </span>
                           </span>
-                          <span className="block text-xs text-text-secondary">
-                            {option.code}
-                          </span>
-                        </span>
-                        <Badge className="gap-1.5 bg-success/10 text-success">
-                          <span className="size-1.5 rounded-full bg-success" />
-                          منشورة
-                        </Badge>
-                        {selected ? (
-                          <span className="flex shrink-0 items-center gap-1 text-xs font-semibold text-success">
-                            <Check className="size-4" />
-                            تم الاختيار
-                          </span>
-                        ) : (
-                          <span className="shrink-0 text-xs font-semibold text-text-secondary">
-                            اختيار
-                          </span>
-                        )}
+                        </div>
+
+                        <div className="flex items-center gap-1">
+                          <Badge className="gap-1.5 bg-success/10 text-success">
+                            <span className="size-1.5 rounded-full bg-success" />
+                            منشورة
+                          </Badge>
+                          {selected ? (
+                            <Check className="size-4 min-w-4" />
+                          ) : (
+                            <span className="shrink-0 text-xs font-semibold text-text-secondary">
+                              اختيار
+                            </span>
+                          )}
+                        </div>
                       </ComboboxItem>
                     );
                   }}
