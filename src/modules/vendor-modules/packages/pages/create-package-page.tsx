@@ -1,5 +1,4 @@
 import { Link } from "react-router";
-
 import { PagesHeading, WizardStepper } from "@/shared/components/common";
 import { BasicPackageStep } from "../components/create-package/basic-step/basic-package-step";
 import { ContentsPackageStep } from "../components/create-package/contents-step/contents-package-step";

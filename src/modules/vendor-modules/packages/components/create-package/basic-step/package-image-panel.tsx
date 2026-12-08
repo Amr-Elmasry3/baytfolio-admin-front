@@ -25,7 +25,7 @@ export const PackageImagePanel = () => {
             alt="الصورة الرئيسية للباقة"
             className="h-28 w-44 rounded-lg object-cover"
           />
-          <Badge className="absolute bottom-2 start-2 bg-brand-navy text-primary-foreground">
+          <Badge className="absolute bottom-2 inset-s-2 bg-brand-navy text-primary-foreground">
             الصورة الرئيسية
           </Badge>
         </div>
@@ -45,16 +45,11 @@ export const PackageImagePanel = () => {
           </p>
 
           <div className="flex flex-wrap items-center gap-3">
-            <BtnV2 type="button" variant="white" size="sm">
+            <BtnV2 type="button" variant="white">
               <RefreshCw className="size-4" />
               استبدال الصورة
             </BtnV2>
-            <BtnV2
-              type="button"
-              variant="white"
-              size="sm"
-              className="text-destructive"
-            >
+            <BtnV2 type="button" variant="white" className="text-destructive">
               <Trash2 className="size-4" />
               حذف الصورة
             </BtnV2>

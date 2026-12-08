@@ -1,9 +1,7 @@
 import { useState, type ReactNode } from "react";
 
-import { BtnV2, SearchInputGroup } from "@/shared/components/common";
+import { BtnV2 } from "@/shared/components/common";
 import {
-  Badge,
-  Checkbox,
   Dialog,
   DialogClose,
   DialogContent,
@@ -13,24 +11,49 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/shared/components/ui";
-import { FilterSelect } from "../../../atoms/packages/filter-select";
-import { StatusBadge } from "../../../atoms/packages/package-badges";
+import { CategoryField } from "../../../atoms/add-rooms-dialog/category-field";
+import { RoomsSelectionField } from "../../../atoms/add-rooms-dialog/rooms-selection-field";
+import { SearchField } from "../../../atoms/add-rooms-dialog/search-field";
 
 import { Plus } from "lucide-react";
+import { useForm, useWatch } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
 
-import { packageRoomCategoryOptions } from "../../../constants/packages.constants";
 import { availablePackageRooms } from "../../../data/package-rooms.data";
+import {
+  addPackageRoomsSchema,
+  type AddPackageRoomsValues,
+} from "../../../schemas/add-package-rooms.schema";
+
+const initialFormValues: AddPackageRoomsValues = {
+  search: "",
+  category: "all",
+  selectedRoomIds: availablePackageRooms
+    .filter((room) => room.isSelected && !room.isAlreadyAdded)
+    .map((room) => room.id),
+};
 
 interface AddRoomsDialogProps {
   children: ReactNode;
 }
 
 export const AddRoomsDialog = ({ children }: AddRoomsDialogProps) => {
-  const [search, setSearch] = useState("");
-  const [category, setCategory] = useState("all");
+  const [open, setOpen] = useState(false);
+  const form = useForm<AddPackageRoomsValues>({
+    resolver: zodResolver(addPackageRoomsSchema),
+    defaultValues: initialFormValues,
+  });
+  const selectedRoomIds = useWatch({
+    control: form.control,
+    name: "selectedRoomIds",
+  });
+
+  const onSubmit = () => {
+    setOpen(false);
+  };
 
   return (
-    <Dialog>
+    <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>{children}</DialogTrigger>
 
       <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-2xl">
@@ -41,88 +64,34 @@ export const AddRoomsDialog = ({ children }: AddRoomsDialogProps) => {
           </DialogDescription>
         </DialogHeader>
 
-        <div className="space-y-4">
+        <form
+          className="space-y-4"
+          onSubmit={form.handleSubmit(onSubmit)}
+          noValidate
+        >
           <div className="grid gap-3 sm:grid-cols-[1fr_auto]">
-            <SearchInputGroup
-              value={search}
-              onChange={(event) => setSearch(event.target.value)}
-              placeholder="ابحث باسم الغرفة أو الكود"
-            />
+            <SearchField control={form.control} />
             <div className="sm:w-56">
-              <FilterSelect
-                label="التصنيف:"
-                value={category}
-                options={packageRoomCategoryOptions}
-                onChange={setCategory}
-              />
+              <CategoryField control={form.control} />
             </div>
           </div>
 
           <p className="text-xs font-medium text-text-secondary">4 نتائج</p>
 
-          <div className="space-y-3">
-            {availablePackageRooms.map((room) => (
-              <div
-                key={room.id}
-                className={`flex flex-wrap items-center gap-3 rounded-xl border border-border-divider bg-background px-4 py-3 ${
-                  room.isAlreadyAdded ? "opacity-60" : ""
-                }`}
-              >
-                {room.isAlreadyAdded ? (
-                  <Badge className="bg-white text-text-secondary">
-                    مضافة بالفعل
-                  </Badge>
-                ) : (
-                  <Checkbox
-                    defaultChecked={room.isSelected}
-                    aria-label={`اختيار ${room.name}`}
-                    className="size-5"
-                  />
-                )}
+          <RoomsSelectionField control={form.control} />
 
-                <img
-                  src={room.image}
-                  alt={room.name}
-                  className="size-12 shrink-0 rounded-lg object-cover"
-                />
-
-                <div className="min-w-0 flex-1">
-                  <p className="font-bold text-text-primary">{room.name}</p>
-                  <p className="mt-0.5 text-[11px] text-text-secondary">
-                    SKU: {room.sku}
-                  </p>
-                </div>
-
-                {room.category && (
-                  <Badge className="bg-white text-text-secondary">
-                    {room.category}
-                  </Badge>
-                )}
-
-                <p className="font-bold text-text-primary">
-                  {room.price}{" "}
-                  <span className="text-[11px] font-medium">ج.م</span>
-                </p>
-
-                <StatusBadge status={room.status} />
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <DialogFooter>
-          <DialogClose asChild>
-            <BtnV2 type="button" variant="white">
-              إلغاء
-            </BtnV2>
-          </DialogClose>
-          <DialogClose asChild>
-            <BtnV2 type="button">
+          <DialogFooter>
+            <DialogClose asChild>
+              <BtnV2 type="button" variant="white">
+                إلغاء
+              </BtnV2>
+            </DialogClose>
+            <BtnV2 type="submit">
               <Plus className="size-4" />
-              إضافة المحدد (2)
+              إضافة المحدد ({selectedRoomIds.length})
             </BtnV2>
-          </DialogClose>
-        </DialogFooter>
+          </DialogFooter>
+        </form>
       </DialogContent>
     </Dialog>
   );
