@@ -8,7 +8,7 @@ import { packageMainImage } from "../../../data/create-package.data";
 export const PackageImagePanel = () => {
   return (
     <div>
-      <div className="flex items-center justify-between gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="text-sm font-bold text-text-primary">
           الصورة الرئيسية
           <span className="text-destructive"> *</span>
@@ -30,7 +30,7 @@ export const PackageImagePanel = () => {
           </Badge>
         </div>
 
-        <div className="min-w-0 flex-1 space-y-3">
+        <div className="flex-1 space-y-3">
           <div className="flex flex-wrap items-center gap-2">
             <p className="font-bold text-text-primary">
               {packageMainImage.fileName}
