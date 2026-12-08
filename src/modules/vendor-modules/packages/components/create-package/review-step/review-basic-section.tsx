@@ -19,7 +19,7 @@ export const ReviewBasicSection = ({ onEdit }: ReviewBasicSectionProps) => {
           className="h-28 w-44 shrink-0 rounded-lg object-cover"
         />
 
-        <div className="min-w-0 flex-1 space-y-2">
+        <div className="flex-1 space-y-2">
           <div className="flex flex-wrap items-center gap-2">
             <p className="font-bold text-text-primary">
               {packageReviewBasic.name}
