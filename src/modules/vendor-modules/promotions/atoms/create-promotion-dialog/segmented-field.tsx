@@ -52,7 +52,7 @@ export const SegmentedField = <TFieldValues extends FieldValues>({
               field.onChange(value);
               onValueChange?.(value);
             }}
-            className="grid grid-cols-2 gap-1 rounded-xl bg-background p-1"
+            className="grid grid-cols-2 gap-1 rounded-xl border border-border bg-white p-1"
           >
             {options.map((option) => {
               const Icon = option.icon;

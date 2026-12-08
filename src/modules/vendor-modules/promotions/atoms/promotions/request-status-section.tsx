@@ -14,7 +14,7 @@ export const RequestStatusSection = ({
   return (
     <section className="space-y-2">
       <h3 className="text-sm font-bold text-text-primary">حالة الطلب</h3>
-      <div className="space-y-3 rounded-xl bg-background p-4 text-sm">
+      <div className="space-y-3 rounded-xl border border-border bg-white p-4 text-sm">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <RequestStatusBadge status={request.status} />
           <p className="text-text-secondary">
@@ -45,7 +45,7 @@ export const RequestStatusSection = ({
         )}
 
         {request.note && (
-          <div className="rounded-lg bg-white p-3">
+          <div className="rounded-lg bg-background p-3">
             <p className="flex items-center gap-1.5 font-bold text-text-primary">
               <Hourglass className="size-4" />
               {request.status === "rejected" ? "سبب الرفض:" : "ملاحظة الطلب:"}

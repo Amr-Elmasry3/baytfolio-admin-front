@@ -49,7 +49,7 @@ export const DaysField = ({ control }: DaysFieldProps) => {
 
       <Field>
         <FieldLabel>سعر اليوم</FieldLabel>
-        <div className="flex h-11 items-center justify-between rounded-xl border border-border bg-background px-3 text-sm">
+        <div className="flex h-11 items-center justify-between rounded-xl border border-border bg-white px-3 text-sm">
           <span className="font-bold text-text-primary">250 ج.م</span>
           <span className="text-text-secondary">/ يوم</span>
         </div>

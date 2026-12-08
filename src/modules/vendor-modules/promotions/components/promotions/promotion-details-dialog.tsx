@@ -50,7 +50,7 @@ export const PromotionDetailsDialog = ({
               <h3 className="text-sm font-bold text-text-primary">
                 العنصر المراد ترويجه
               </h3>
-              <div className="flex items-center gap-3 rounded-xl bg-background p-4">
+              <div className="flex items-center gap-3 rounded-xl border border-border bg-white p-4">
                 <img
                   src={request.itemImage}
                   alt={request.itemName}
@@ -73,14 +73,14 @@ export const PromotionDetailsDialog = ({
                 بيانات الترويج
               </h3>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                <div className="rounded-xl bg-background p-4">
+                <div className="rounded-xl border border-border bg-white p-4">
                   <p className="text-xs text-text-secondary">نوع الترويج</p>
                   <p className="mt-1 flex items-center gap-2 font-bold text-text-primary">
                     <PromotionTypeIcon className="size-4" />
                     {promotionTypePresentation[request.promotionType].label}
                   </p>
                 </div>
-                <div className="rounded-xl bg-background p-4">
+                <div className="rounded-xl border border-border bg-white p-4">
                   <p className="text-xs text-text-secondary">عدد الأيام</p>
                   <p className="mt-1 flex items-center gap-2 font-bold text-text-primary">
                     <Calendar className="size-4" />
@@ -94,7 +94,7 @@ export const PromotionDetailsDialog = ({
               <h3 className="text-sm font-bold text-text-primary">
                 ملخص التكلفة
               </h3>
-              <div className="space-y-3 rounded-xl bg-background p-4 text-sm">
+              <div className="space-y-3 rounded-xl border border-border bg-white p-4 text-sm">
                 <div className="flex items-center justify-between">
                   <span className="text-text-secondary">سعر اليوم</span>
                   <span className="font-medium text-text-primary">
