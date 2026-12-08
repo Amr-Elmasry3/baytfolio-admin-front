@@ -1,13 +1,8 @@
-import { Fragment } from "react";
-
 import { PagesHeading, SharedPagination } from "@/shared/components/common";
 import { ReviewDialog } from "../components/reviews/review-dialog";
 import { ReviewsFilters } from "../components/reviews/reviews-filters";
 import { ReviewsTable } from "../components/reviews/reviews-table";
 
-import { ChevronLeft } from "lucide-react";
-
-import { reviewsBreadcrumb } from "../constants/reviews.constants";
 import { useReviews } from "../hooks/use-reviews";
 
 export const ReviewsPage = () => {
@@ -16,26 +11,6 @@ export const ReviewsPage = () => {
 
   return (
     <div>
-      <nav
-        aria-label="مسار التنقل"
-        className="flex items-center gap-1 pb-3 text-xs text-text-secondary"
-      >
-        {reviewsBreadcrumb.map((item, index) => (
-          <Fragment key={item}>
-            {index > 0 && <ChevronLeft className="size-3.5" />}
-            <span
-              className={
-                index === reviewsBreadcrumb.length - 1
-                  ? "font-bold text-text-primary"
-                  : undefined
-              }
-            >
-              {item}
-            </span>
-          </Fragment>
-        ))}
-      </nav>
-
       <PagesHeading
         title="التقييمات"
         description="اطلع على تقييمات معرضك والغرف، وتابع ردود المعرض عليها."

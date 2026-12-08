@@ -50,5 +50,3 @@ export const targetPresentation: Record<
   room: { label: "غرفة", className: "bg-muted text-text-secondary" },
   showroom: { label: "المعرض", className: "bg-muted text-text-secondary" },
 };
-
-export const reviewsBreadcrumb = ["لوحة التحكم", "التفاعل والنمو", "التقييمات"];

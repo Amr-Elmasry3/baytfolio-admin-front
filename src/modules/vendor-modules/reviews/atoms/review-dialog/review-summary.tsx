@@ -14,10 +14,10 @@ export const ReviewSummary = ({ review }: ReviewSummaryProps) => {
       : review.targetName;
 
   return (
-    <div className="space-y-3 rounded-xl border border-border-divider bg-background p-4">
+    <div className="space-y-3 rounded-xl border border-border-divider bg-white p-4">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex min-w-0 items-center gap-3">
-          <span className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-muted text-sm font-bold text-text-secondary">
+          <span className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-background text-sm font-bold text-text-secondary">
             {review.initials}
           </span>
           <div className="min-w-0">

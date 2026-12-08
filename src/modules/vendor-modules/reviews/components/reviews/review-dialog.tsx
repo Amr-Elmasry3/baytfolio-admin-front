@@ -65,17 +65,13 @@ export const ReviewDialog = ({ review, onClose }: ReviewDialogProps) => {
         </DialogHeader>
 
         {review && (
-          <form
-            className="space-y-4"
-            onSubmit={form.handleSubmit(onSubmit)}
-            noValidate
-          >
+          <form className="space-y-4" onSubmit={form.handleSubmit(onSubmit)}>
             <ReviewSummary review={review} />
 
             {mode === "view" ? (
               <div className="space-y-2">
                 <p className="text-sm font-bold text-text-primary">رد المعرض</p>
-                <div className="rounded-xl border border-border-divider bg-background p-4">
+                <div className="rounded-xl border border-border-divider bg-white p-4">
                   <p className="text-sm leading-6 text-text-secondary">
                     {review.fullReply}
                   </p>

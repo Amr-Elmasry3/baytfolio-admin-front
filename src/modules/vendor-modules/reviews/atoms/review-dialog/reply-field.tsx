@@ -31,7 +31,7 @@ export const ReplyField = ({ control }: ReplyFieldProps) => {
             value={field.value ?? ""}
             placeholder="اكتب رد المعرض على تقييم العميل..."
             aria-invalid={fieldState.invalid}
-            className="min-h-32"
+            className="min-h-32 bg-white"
           />
 
           <FieldError errors={[fieldState.error]} />
