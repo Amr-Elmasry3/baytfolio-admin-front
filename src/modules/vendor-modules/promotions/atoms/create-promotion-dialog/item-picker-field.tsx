@@ -11,7 +11,9 @@ import {
 } from "@/shared/components/ui/combobox";
 import { ItemTypeChip } from "../promotions/promotion-badges";
 
-import { Archive, DoorOpen } from "lucide-react";
+import { useState } from "react";
+
+import { Archive, Check, DoorOpen } from "lucide-react";
 
 import { Controller, type Control } from "react-hook-form";
 
@@ -35,6 +37,9 @@ export const ItemPickerField = ({
     label: option.name,
   }));
   const TriggerIcon = itemType === "room" ? DoorOpen : Archive;
+  // The dialog is a Radix modal: it traps focus and blocks pointer events
+  // outside its content, so the combobox popup must portal inside it.
+  const [container, setContainer] = useState<HTMLElement | null>(null);
 
   return (
     <Controller
@@ -46,7 +51,17 @@ export const ItemPickerField = ({
           .filter(Boolean);
 
         return (
-          <Field data-invalid={fieldState.invalid}>
+          <Field
+            data-invalid={fieldState.invalid}
+            ref={(element: HTMLElement | null) => {
+              const dialog = element?.closest<HTMLElement>(
+                '[data-slot="dialog-content"]',
+              );
+              setContainer((previous) =>
+                previous === (dialog ?? null) ? previous : (dialog ?? null),
+              );
+            }}
+          >
             <FieldLabel>
               العنصر المراد ترويجه
               <span className="text-destructive">*</span>
@@ -86,7 +101,7 @@ export const ItemPickerField = ({
                 </span>
               </ComboboxTrigger>
 
-              <ComboboxContent>
+              <ComboboxContent container={container}>
                 <ComboboxInput
                   showTrigger={false}
                   placeholder="ابحث باسم العنصر أو الكود..."
@@ -102,11 +117,17 @@ export const ItemPickerField = ({
 
                     if (!option) return null;
 
+                    const selected = field.value.includes(option.code);
+
                     return (
                       <ComboboxItem
                         key={option.code}
                         value={item.value}
-                        className="gap-3 px-3 py-2 [&>span:last-child]:left-2 [&>span:last-child]:right-auto"
+                        className={`gap-3 px-3 py-2 ring-1 [&>span:last-child]:hidden ${
+                          selected
+                            ? "bg-background ring-border"
+                            : "bg-white ring-border/60"
+                        }`}
                       >
                         <img
                           src={option.image}
@@ -128,9 +149,16 @@ export const ItemPickerField = ({
                           <span className="size-1.5 rounded-full bg-success" />
                           منشورة
                         </Badge>
-                        <span className="shrink-0 text-xs font-semibold text-text-secondary">
-                          اختيار
-                        </span>
+                        {selected ? (
+                          <span className="flex shrink-0 items-center gap-1 text-xs font-semibold text-success">
+                            <Check className="size-4" />
+                            تم الاختيار
+                          </span>
+                        ) : (
+                          <span className="shrink-0 text-xs font-semibold text-text-secondary">
+                            اختيار
+                          </span>
+                        )}
                       </ComboboxItem>
                     );
                   }}

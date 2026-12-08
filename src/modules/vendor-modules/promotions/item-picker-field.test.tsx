@@ -27,7 +27,7 @@ const Harness = () => {
 };
 
 describe("ItemPickerField", () => {
-  it("opens dropdown with search above the dialog and multi-selects", async () => {
+  it("opens inside the dialog, searches, multi-selects and marks selected", async () => {
     render(<Harness />);
 
     fireEvent.click(screen.getByText(/اختر غرفة من غرف معرضك/));
@@ -38,13 +38,36 @@ describe("ItemPickerField", () => {
     expect(search).toBeInTheDocument();
     expect(screen.getByText("غرفة نوم ميلانو كونسويت")).toBeInTheDocument();
 
-    // Popup must stack above the dialog (z-110), otherwise it opens hidden.
-    const positioner = search.closest(".isolate");
-    expect(positioner?.className).toContain("z-[120]");
+    // Popup must live inside the Radix dialog content (focus trap +
+    // pointer-events) and stack above it, otherwise it opens unusable.
+    expect(search.closest('[data-slot="dialog-content"]')).not.toBeNull();
+    expect(search.closest(".isolate")?.className).toContain("z-[120]");
 
+    // Search filters the list.
+    fireEvent.change(search, { target: { value: "نورديك" } });
+    expect(
+      await screen.findByText("غرفة معيشة نورديك المعمارية"),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByText("غرفة نوم ميلانو كونسويت"),
+    ).not.toBeInTheDocument();
+
+    fireEvent.change(search, { target: { value: "" } });
+    expect(
+      await screen.findByText("غرفة نوم ميلانو كونسويت"),
+    ).toBeInTheDocument();
+
+    // Multi-select: popup stays open, selected rows are marked.
     fireEvent.click(screen.getByText("غرفة نوم ميلانو كونسويت"));
-    fireEvent.click(screen.getByText("غرفة معيشة نورديك المعمارية"));
+    expect(await screen.findByText("تم الاختيار")).toBeInTheDocument();
+    expect(
+      screen
+        .getAllByText("غرفة نوم ميلانو كونسويت")
+        .some((element) => element.closest("[data-selected]")),
+    ).toBe(true);
 
+    fireEvent.click(screen.getByText("غرفة معيشة نورديك المعمارية"));
+    expect(await screen.findAllByText("تم الاختيار")).toHaveLength(2);
     expect(
       screen.getByText(/غرفة نوم ميلانو كونسويت، غرفة معيشة نورديك/),
     ).toBeInTheDocument();
