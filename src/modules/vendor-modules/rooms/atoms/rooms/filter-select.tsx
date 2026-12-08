@@ -6,13 +6,14 @@ import {
   SelectValue,
 } from "@/shared/components/common";
 
-import type { SelectOption } from "../types/rooms.types";
+import type { SelectOption } from "../../types/rooms.types";
 
 interface FilterSelectProps {
   label?: string;
   value: string;
   options: SelectOption[];
   onChange: (value: string) => void;
+  triggerClassName?: string;
 }
 
 export const FilterSelect = ({
@@ -20,10 +21,11 @@ export const FilterSelect = ({
   value,
   options,
   onChange,
+  triggerClassName,
 }: FilterSelectProps) => {
   return (
     <Select value={value} onValueChange={onChange}>
-      <SelectTrigger selectLabel={label} className="w-full">
+      <SelectTrigger selectLabel={label} className={triggerClassName}>
         <SelectValue />
       </SelectTrigger>
       <SelectContent>

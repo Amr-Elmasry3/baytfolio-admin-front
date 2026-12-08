@@ -1,8 +1,9 @@
+import { SectionCard } from "../../../atoms/create-room/section-card";
+import { RoomImageCard } from "./room-image-card";
+
 import { CloudUpload, ImagePlus, Plus } from "lucide-react";
 
-import { RoomImageCard } from "../atoms/room-image-card";
-import { SectionCard } from "../atoms/section-card";
-import { roomImages } from "../data/room-media.data";
+import { roomImages } from "../../../data/room-media.data";
 
 export const RoomImagesCard = () => {
   return (
@@ -11,11 +12,12 @@ export const RoomImagesCard = () => {
       title="صور الغرفة"
       description="ارفع صوراً معمارية واضحة للغرفة من زوايا متعددة لإبراز التفاصيل للعميل بدقة عالية."
       badge="4 صور مرفوعة"
+      details={
+        <span className="text-[11px] font-semibold text-text-secondary">
+          دقة الصور الموصى بها: 2400 × 1600 بكسل
+        </span>
+      }
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-text-secondary">
-        <span>دقة الصور الموصى بها: 2400 × 1600 بكسل</span>
-      </div>
-
       <div className="flex flex-col items-center rounded-xl border border-dashed border-border bg-background/60 px-5 py-8 text-center">
         <span className="flex size-12 items-center justify-center rounded-full bg-primary/10 text-primary">
           <CloudUpload className="size-6" />
@@ -34,10 +36,7 @@ export const RoomImagesCard = () => {
           <RoomImageCard key={roomImage.id} roomImage={roomImage} />
         ))}
 
-        <button
-          type="button"
-          className="flex aspect-[4/3] flex-col items-center justify-center rounded-xl border border-dashed border-border bg-background/60 px-4 text-center"
-        >
+        <div className="flex aspect-4/3 flex-col items-center justify-center rounded-xl border border-dashed border-border bg-background/60 px-4 text-center">
           <span className="flex size-10 items-center justify-center rounded-full bg-white text-text-primary">
             <Plus className="size-5" />
           </span>
@@ -47,7 +46,7 @@ export const RoomImagesCard = () => {
           <span className="mt-1 text-[11px] text-text-secondary">
             تفاصيل الخشب، الخامات، أو الإنارة
           </span>
-        </button>
+        </div>
       </div>
     </SectionCard>
   );

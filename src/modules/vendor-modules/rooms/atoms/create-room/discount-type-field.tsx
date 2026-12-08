@@ -8,9 +8,9 @@ import {
 
 import { Controller, type Control } from "react-hook-form";
 
-import { discountOptions } from "../constants/rooms.constants";
+import { discountOptions } from "../../constants/rooms.constants";
 
-import type { CreateRoomValues } from "../types/rooms.types";
+import type { CreateRoomValues } from "../../types/rooms.types";
 
 interface DiscountTypeFieldProps {
   control: Control<CreateRoomValues>;

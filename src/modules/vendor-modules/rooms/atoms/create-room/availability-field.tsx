@@ -10,7 +10,7 @@ import {
 import { CheckCircle2 } from "lucide-react";
 import { Controller, type Control } from "react-hook-form";
 
-import type { CreateRoomValues } from "../types/rooms.types";
+import type { CreateRoomValues } from "../../types/rooms.types";
 
 const availabilityOptions = [
   { value: "available", label: "متاحة" },

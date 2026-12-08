@@ -1,10 +1,10 @@
+import { PagesHeading, SharedPagination } from "@/shared/components/common";
+import { RoomsFilters } from "../components/rooms/rooms-filters";
+import { RoomsHeaderActions } from "../components/rooms/rooms-header-actions";
+import { RoomsTable } from "../components/rooms/rooms-table";
+
 import { useQueryStates } from "nuqs";
 
-import { PagesHeading, SharedPagination } from "@/shared/components/common";
-
-import { RoomsFilters } from "../components/rooms-filters";
-import { RoomsHeaderActions } from "../components/rooms-header-actions";
-import { RoomsTable } from "../components/rooms-table";
 import { roomsListParams } from "../utils/rooms-params";
 
 export const RoomsPage = () => {
@@ -32,6 +32,7 @@ export const RoomsPage = () => {
         onPageChange={(page) => {
           void setParams({ page });
         }}
+        className="pt-4"
       />
     </div>
   );

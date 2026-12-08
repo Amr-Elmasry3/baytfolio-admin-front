@@ -1,9 +1,9 @@
 import { Badge } from "@/shared/components/ui";
+import { ReviewCardHeader } from "./review-card-header";
 
 import { ImagePlus } from "lucide-react";
 
-import { ReviewCardHeader } from "../atoms/review-card-header";
-import { roomImages } from "../data/room-media.data";
+import { roomImages } from "../../../data/room-media.data";
 
 const componentChips = [
   "سرير كينج (200×200 سم)",
@@ -30,9 +30,9 @@ export const ReviewImagesCard = ({ onEdit }: ReviewImagesCardProps) => {
           <img
             src={roomImages[0].image}
             alt="الغلاف الرئيسي للغرفة"
-            className="aspect-[16/10] w-full object-cover"
+            className="aspect-16/10 w-full object-cover"
           />
-          <Badge className="absolute bottom-3 start-3 bg-brand-navy text-primary-foreground">
+          <Badge className="absolute bottom-3 inset-s-3 bg-brand-navy text-primary-foreground">
             الغلاف الرئيسي
           </Badge>
         </div>

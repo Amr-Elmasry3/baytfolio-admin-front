@@ -1,13 +1,13 @@
 import { BtnV2, PagesHeading } from "@/shared/components/common";
+import { CreateRoomStepper } from "../components/create-room/create-room-stepper";
+import { BasicRoomStep } from "../components/create-room/basic-step/basic-room-step";
+import { ImagesRoomStep } from "../components/create-room/images-step/images-room-step";
+import { PriceRoomStep } from "../components/create-room/price-step/price-room-step";
+import { ReviewRoomStep } from "../components/create-room/review-step/review-room-step";
+import { CreateRoomBottomBar } from "../components/create-room/create-room-bottom-bar";
 
 import { Save } from "lucide-react";
 
-import { BasicRoomStep } from "../components/basic-room-step";
-import { CreateRoomBottomBar } from "../components/create-room-bottom-bar";
-import { CreateRoomStepper } from "../components/create-room-stepper";
-import { ImagesRoomStep } from "../components/images-room-step";
-import { PriceRoomStep } from "../components/price-room-step";
-import { ReviewRoomStep } from "../components/review-room-step";
 import { useCreateRoom } from "../hooks/use-create-room";
 
 export const CreateRoomPage = () => {
@@ -29,7 +29,7 @@ export const CreateRoomPage = () => {
       >
         {activeStep === "review" && (
           <BtnV2 type="button" variant="white">
-            <Save className="size-4" />
+            <Save />
             حفظ والخروج
           </BtnV2>
         )}

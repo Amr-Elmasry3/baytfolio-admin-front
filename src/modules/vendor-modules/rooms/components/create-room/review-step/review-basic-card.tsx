@@ -1,7 +1,8 @@
+import { ReviewCardHeader } from "./review-card-header";
+
 import { Info, ShieldCheck } from "lucide-react";
 
-import { ReviewCardHeader } from "../atoms/review-card-header";
-import { createRoomDefaults } from "../data/create-room.data";
+import { createRoomDefaults } from "../../../data/create-room.data";
 
 interface ReviewBasicCardProps {
   onEdit: () => void;
@@ -40,7 +41,7 @@ export const ReviewBasicCard = ({ onEdit }: ReviewBasicCardProps) => {
           </p>
         </div>
 
-        <div>
+        <div className="rounded-xl bg-background p-4">
           <p className="text-[11px] font-medium text-text-secondary">
             نبذة المعمار والتصميم
           </p>

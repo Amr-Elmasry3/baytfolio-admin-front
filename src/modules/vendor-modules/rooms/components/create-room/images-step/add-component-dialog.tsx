@@ -14,11 +14,11 @@ import {
   FieldLabel,
   Input,
 } from "@/shared/components/ui";
+import { ComponentProperties } from "../../../atoms/create-room/component-properties";
 
 import { Box, Check, Minus, Plus } from "lucide-react";
 
-import { ComponentProperties } from "../atoms/component-properties";
-import { roomImages } from "../data/room-media.data";
+import { roomImages } from "../../../data/room-media.data";
 
 interface AddComponentDialogProps {
   children: ReactNode;

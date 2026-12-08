@@ -1,8 +1,8 @@
 import { Fragment } from "react";
 
-import { createRoomSteps } from "../constants/rooms.constants";
+import { createRoomSteps } from "../../constants/rooms.constants";
 
-import type { CreateRoomStepKey } from "../types/rooms.types";
+import type { CreateRoomStepKey } from "../../types/rooms.types";
 
 interface CreateRoomStepperProps {
   activeStep: CreateRoomStepKey;

@@ -5,9 +5,9 @@ import {
   TableHeader,
   TableRow,
 } from "@/shared/components/common";
-
-import { roomsList } from "../data/rooms.data";
 import { RoomsTableRow } from "./rooms-table-row";
+
+import { roomsList } from "../../data/rooms.data";
 
 const tableHeadings = [
   "الغرفة",

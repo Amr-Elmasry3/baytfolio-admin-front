@@ -19,7 +19,7 @@ import {
   type FieldValues,
 } from "react-hook-form";
 
-import type { SelectOption } from "../types/rooms.types";
+import type { SelectOption } from "../../types/rooms.types";
 
 interface SelectFieldProps<TFieldValues extends FieldValues> {
   control: Control<TFieldValues>;

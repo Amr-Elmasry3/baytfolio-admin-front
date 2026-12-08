@@ -1,6 +1,6 @@
 import { Badge } from "@/shared/components/ui";
 
-import { roomPreview } from "../data/create-room.data";
+import { roomPreview } from "../../data/create-room.data";
 
 interface RoomPreviewHeaderProps {
   title: string;
@@ -17,7 +17,7 @@ export const RoomPreviewHeader = ({ title }: RoomPreviewHeaderProps) => {
       <img
         src={roomPreview.image}
         alt={roomPreview.title}
-        className="mt-4 aspect-[4/3] w-full rounded-xl object-cover"
+        className="mt-4 aspect-4/3 w-full rounded-xl object-cover"
       />
 
       <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-[11px]">

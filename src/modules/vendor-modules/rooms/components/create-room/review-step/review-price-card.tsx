@@ -2,7 +2,7 @@ import { Badge } from "@/shared/components/ui";
 
 import { Banknote, Truck } from "lucide-react";
 
-import { ReviewCardHeader } from "../atoms/review-card-header";
+import { ReviewCardHeader } from "./review-card-header";
 
 interface ReviewPriceCardProps {
   onEdit: () => void;

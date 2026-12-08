@@ -90,8 +90,8 @@ export const availabilityPresentation: Record<
 > = {
   available: {
     label: "متاحة",
-    className: "bg-primary/10 text-primary",
-    dotClassName: "bg-primary",
+    className: "bg-success/10 text-success",
+    dotClassName: "bg-success",
   },
   unavailable: {
     label: "غير متاحة",

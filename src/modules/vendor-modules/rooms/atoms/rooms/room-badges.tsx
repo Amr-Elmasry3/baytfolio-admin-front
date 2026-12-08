@@ -3,9 +3,9 @@ import { Badge } from "@/shared/components/ui";
 import {
   availabilityPresentation,
   statusPresentation,
-} from "../constants/rooms.constants";
+} from "../../constants/rooms.constants";
 
-import type { RoomAvailability, RoomStatus } from "../types/rooms.types";
+import type { RoomAvailability, RoomStatus } from "../../types/rooms.types";
 
 interface AvailabilityBadgeProps {
   availability: RoomAvailability;

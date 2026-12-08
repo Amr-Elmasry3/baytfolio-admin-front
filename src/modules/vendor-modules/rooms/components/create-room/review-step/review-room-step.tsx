@@ -2,7 +2,7 @@ import { ReviewBasicCard } from "./review-basic-card";
 import { ReviewImagesCard } from "./review-images-card";
 import { ReviewPriceCard } from "./review-price-card";
 
-import type { CreateRoomStepKey } from "../types/rooms.types";
+import type { CreateRoomStepKey } from "../../../types/rooms.types";
 
 interface ReviewRoomStepProps {
   onStepChange: (step: CreateRoomStepKey) => void;

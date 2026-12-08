@@ -2,7 +2,7 @@ import { BtnV2 } from "@/shared/components/common";
 
 import { ArrowLeft, ArrowRight, Mail, Rocket } from "lucide-react";
 
-import { createRoomSteps } from "../constants/rooms.constants";
+import { createRoomSteps } from "../../constants/rooms.constants";
 
 interface CreateRoomBottomBarProps {
   activeStepIndex: number;
@@ -29,7 +29,7 @@ export const CreateRoomBottomBar = ({
       <div className="flex flex-wrap items-center gap-3">
         {previousStep && (
           <BtnV2 type="button" variant="white" onClick={onPreviousStep}>
-            <ArrowRight className="size-4" />
+            <ArrowRight />
             السابق: {previousStep.title}
           </BtnV2>
         )}
@@ -37,11 +37,11 @@ export const CreateRoomBottomBar = ({
         {isReviewStep ? (
           <>
             <BtnV2 type="button" variant="white">
-              <Mail className="size-4" />
+              <Mail />
               حفظ كغير منشورة
             </BtnV2>
             <BtnV2 type="button">
-              <Rocket className="size-4" />
+              <Rocket />
               نشر الغرفة
             </BtnV2>
           </>
@@ -53,7 +53,7 @@ export const CreateRoomBottomBar = ({
             {nextStep && (
               <BtnV2 type="button" onClick={onNextStep}>
                 التالي: {nextStep.title}
-                <ArrowLeft className="size-4" />
+                <ArrowLeft />
               </BtnV2>
             )}
           </>

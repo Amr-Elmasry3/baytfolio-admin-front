@@ -1,12 +1,11 @@
 import { Link } from "react-router";
-
 import { BtnV2 } from "@/shared/components/common";
 import { Progress } from "@/shared/components/ui";
 
 import { Plus } from "lucide-react";
 
-import { createRoomRoute } from "../constants/rooms.constants";
-import { roomsCapacity } from "../data/rooms.data";
+import { createRoomRoute } from "../../constants/rooms.constants";
+import { roomsCapacity } from "../../data/rooms.data";
 
 export const RoomsHeaderActions = () => {
   const capacityPercentage = (roomsCapacity.used / roomsCapacity.total) * 100;

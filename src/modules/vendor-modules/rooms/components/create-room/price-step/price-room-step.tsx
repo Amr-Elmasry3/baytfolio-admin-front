@@ -1,18 +1,18 @@
-import type { UseFormReturn } from "react-hook-form";
-
 import { Badge } from "@/shared/components/ui";
+import { RoomPreviewHeader } from "../room-preview-header";
+import { CompletionCard } from "../completion-card";
+import { AvailabilityField } from "../../../atoms/create-room/availability-field";
+import { DiscountTypeField } from "../../../atoms/create-room/discount-type-field";
+import { SectionCard } from "../../../atoms/create-room/section-card";
+import { TextField } from "../../../atoms/create-room/text-field";
 
 import { Banknote, Tag } from "lucide-react";
 
-import { AvailabilityField } from "../atoms/availability-field";
-import { CompletionCard } from "../atoms/completion-card";
-import { DiscountTypeField } from "../atoms/discount-type-field";
-import { RoomPreviewHeader } from "../atoms/room-preview-header";
-import { SectionCard } from "../atoms/section-card";
-import { TextField } from "../atoms/text-field";
-import { priceCompletionItems } from "../data/create-room.data";
+import type { UseFormReturn } from "react-hook-form";
 
-import type { CreateRoomValues } from "../types/rooms.types";
+import { priceCompletionItems } from "../../../data/create-room.data";
+
+import type { CreateRoomValues } from "../../../types/rooms.types";
 
 interface PriceRoomStepProps {
   form: UseFormReturn<CreateRoomValues>;

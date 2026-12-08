@@ -1,21 +1,25 @@
-import type { UseFormReturn } from "react-hook-form";
+import { CompletionCard } from "../completion-card";
+import { RoomPreviewHeader } from "../room-preview-header";
+import { SectionCard } from "../../../atoms/create-room/section-card";
+import { SelectField } from "../../../atoms/create-room/select-field";
+import { TextField } from "../../../atoms/create-room/text-field";
+import { TextareaField } from "../../../atoms/create-room/textarea-field";
 
 import { SlidersHorizontal } from "lucide-react";
 
-import { CompletionCard } from "../atoms/completion-card";
-import { RoomPreviewHeader } from "../atoms/room-preview-header";
-import { SectionCard } from "../atoms/section-card";
-import { SelectField } from "../atoms/select-field";
-import { TextField } from "../atoms/text-field";
-import { TextareaField } from "../atoms/textarea-field";
+import type { UseFormReturn } from "react-hook-form";
+
 import {
   categoryOptions,
   subcategoryOptions,
   warrantyOptions,
-} from "../constants/rooms.constants";
-import { basicCompletionItems, roomPreview } from "../data/create-room.data";
+} from "../../../constants/rooms.constants";
+import {
+  basicCompletionItems,
+  roomPreview,
+} from "../../../data/create-room.data";
 
-import type { CreateRoomValues } from "../types/rooms.types";
+import type { CreateRoomValues } from "../../../types/rooms.types";
 
 interface BasicRoomStepProps {
   form: UseFormReturn<CreateRoomValues>;

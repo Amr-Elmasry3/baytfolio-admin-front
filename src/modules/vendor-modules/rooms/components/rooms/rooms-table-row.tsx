@@ -5,12 +5,11 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/shared/components/ui";
+import { AvailabilityBadge, StatusBadge } from "../../atoms/rooms/room-badges";
 
 import { MoreVertical } from "lucide-react";
 
-import { AvailabilityBadge, StatusBadge } from "../atoms/room-badges";
-
-import type { RoomListItem } from "../types/rooms.types";
+import type { RoomListItem } from "../../types/rooms.types";
 
 interface RoomsTableRowProps {
   room: RoomListItem;
