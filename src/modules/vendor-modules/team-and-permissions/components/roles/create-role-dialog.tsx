@@ -9,6 +9,7 @@ import {
 } from "@/shared/components/ui";
 import { PermissionsField } from "../../atoms/create-role-dialog/permissions-field";
 import { RoleTextFields } from "../../atoms/create-role-dialog/role-text-fields";
+import { SectionHeading } from "../../atoms/create-role-dialog/section-heading";
 
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -22,23 +23,6 @@ interface CreateRoleDialogProps {
   open: boolean;
   onClose: () => void;
 }
-
-interface SectionHeadingProps {
-  title: string;
-  hint?: string;
-}
-
-const SectionHeading = ({ title, hint }: SectionHeadingProps) => {
-  return (
-    <div className="flex flex-wrap items-center justify-between gap-2">
-      <h3 className="flex items-center gap-2 text-sm font-bold text-text-primary">
-        <span className="h-4 w-1 rounded-full bg-text-primary" />
-        {title}
-      </h3>
-      {hint && <p className="text-xs text-text-secondary">{hint}</p>}
-    </div>
-  );
-};
 
 export const CreateRoleDialog = ({ open, onClose }: CreateRoleDialogProps) => {
   const form = useForm<CreateRoleValues>({

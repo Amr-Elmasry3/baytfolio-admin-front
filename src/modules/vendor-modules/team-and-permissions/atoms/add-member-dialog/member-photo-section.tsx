@@ -4,7 +4,7 @@ import { User } from "lucide-react";
 
 export const MemberPhotoSection = () => {
   return (
-    <div className="flex items-center gap-4 rounded-xl border border-border bg-background p-4">
+    <div className="flex items-center gap-4 rounded-xl border border-border bg-white p-4">
       <span className="flex size-14 shrink-0 items-center justify-center rounded-full bg-muted text-text-secondary">
         <User className="size-6" />
       </span>

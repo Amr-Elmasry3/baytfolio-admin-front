@@ -15,7 +15,7 @@ export const RoleCard = ({ role, selected, onSelect }: RoleCardProps) => {
       variant="none"
       aria-pressed={selected}
       onClick={() => onSelect(role.id)}
-      className={`h-auto! w-full! flex-col items-start gap-1 rounded-xl border px-4 py-3 text-start whitespace-normal transition-colors ${
+      className={`h-auto! w-full! flex-col items-start gap-1 rounded-xl border p-3! text-start whitespace-normal transition-colors ${
         selected
           ? "border-badge-warning-fg/50 bg-background"
           : "border-border bg-white hover:bg-background/60"
