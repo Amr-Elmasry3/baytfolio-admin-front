@@ -12,7 +12,7 @@ import { CreateRoleDialog } from "../components/roles/create-role-dialog";
 import { RoleDetails } from "../components/roles/role-details";
 import { RolesList } from "../components/roles/roles-list";
 
-import { ChevronLeft, UserPlus } from "lucide-react";
+import { UserPlus } from "lucide-react";
 
 import { teamTabs } from "../constants/team-and-permissions.constants";
 import { useTeamAndPermissions } from "../hooks/use-team-and-permissions";
@@ -33,15 +33,6 @@ export const TeamAndPermissionsPage = () => {
 
   return (
     <div>
-      <nav
-        aria-label="مسار التنقل"
-        className="flex items-center gap-1 pb-3 text-xs font-medium text-text-secondary"
-      >
-        <span>الإدارة</span>
-        <ChevronLeft className="size-3.5" />
-        <span className="font-bold text-text-primary">الفريق والصلاحيات</span>
-      </nav>
-
       <PagesHeading
         title="الفريق والصلاحيات"
         description={
@@ -61,23 +52,25 @@ export const TeamAndPermissionsPage = () => {
         value={params.tab}
         onValueChange={(value) => onTabChange(value as TeamTab)}
       >
-        <TabsList
-          variant="line"
-          className="flex w-full justify-start gap-6 rounded-none border-0 border-b border-border p-0"
-        >
-          {teamTabs.map((tab) => (
-            <TabsTrigger
-              key={tab.value}
-              value={tab.value}
-              className="rounded-none bg-transparent px-1 py-2.5 font-semibold text-text-secondary hover:bg-transparent hover:text-text-primary data-active:bg-transparent data-active:text-text-primary"
-            >
-              {tab.value === "roles" && params.tab === "roles" && (
-                <span className="size-1.5 rounded-full bg-badge-warning-fg" />
-              )}
-              {tab.label}
-            </TabsTrigger>
-          ))}
-        </TabsList>
+        <div className="pb-1">
+          <TabsList className="shadow-sm sm:grid-cols-2">
+            {teamTabs.map((tab) => (
+              <TabsTrigger
+                key={tab.value}
+                value={tab.value}
+                className="w-full gap-2"
+              >
+                <tab.icon className="size-4" />
+
+                {tab.label}
+
+                {tab.value === params.tab && (
+                  <span className="size-1.5 rounded-full bg-emerald-500" />
+                )}
+              </TabsTrigger>
+            ))}
+          </TabsList>
+        </div>
 
         <TabsContent value="team" className="mt-4">
           <section className="space-y-4 rounded-2xl border border-border bg-white p-5">

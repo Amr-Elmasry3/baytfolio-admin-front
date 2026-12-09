@@ -4,6 +4,7 @@ import {
   DoorOpen,
   FileText,
   Megaphone,
+  ShieldCheck,
   Star,
   Store,
   Users,
@@ -17,8 +18,8 @@ import type {
 } from "../types/team-and-permissions.types";
 
 export const teamTabs = [
-  { value: "team", label: "الفريق" },
-  { value: "roles", label: "الأدوار والصلاحيات" },
+  { value: "team", label: "الفريق", icon: Users },
+  { value: "roles", label: "الأدوار والصلاحيات", icon: ShieldCheck },
 ] as const;
 
 export const memberFilterOptions = {
