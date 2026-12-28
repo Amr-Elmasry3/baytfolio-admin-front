@@ -106,6 +106,20 @@ export { Switch } from "./switch";
 export { RadioGroup, RadioGroupItem } from "./radio-group";
 
 export {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogMedia,
+  AlertDialogOverlay,
+  AlertDialogPortal,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "./alert-dialog";
+export {
   Dialog,
   DialogClose,
   DialogContent,

@@ -24,7 +24,8 @@ export const AdminLayout = () => {
             role: "المسؤول الأعلى",
             initials: "كم",
           }),
-          showNotifications: true,
+          // Hidden until the backend ships notification endpoints.
+          showNotifications: false,
         }}
       />
     </RequireAuth>

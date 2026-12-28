@@ -46,6 +46,16 @@ Cleared on logout (even if the request fails) and on any 401 from a
 non-auth request (redirect to `/login?role=<scope>`). Login/OTP 401s
 stay form errors.
 
+## Logout
+
+Header profile menu (shared admin + vendor): تسجيل الخروج opens a
+confirmation AlertDialog first; only confirming calls the scope
+logout endpoint. After logout the user lands on
+`/login?role=<scope>&redirect=<page they logged out from>`, so the
+next login returns to that same page. The header notifications
+button is hidden (`showNotifications: false` in admin layout) until
+the backend ships notification endpoints; its code is kept.
+
 ## Guards
 
 - Unauthenticated `/admin/*` or `/vendor/*` → `/login?role=<area>&redirect=<path>`, returning after login (own area only).
