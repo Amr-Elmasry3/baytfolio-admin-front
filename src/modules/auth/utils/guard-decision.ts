@@ -22,12 +22,6 @@ export const resolveProtectedRedirect = (
   return null;
 };
 
-// Where a guest-only page (/, /login) should send the visitor, or
-// null to let them stay. Signed-in users never see the login page.
-export const resolveGuestRedirect = (
-  session: AuthSession | null,
-): string | null => (session ? dashboardPath(session.user.scope) : null);
-
 // Only honour post-login redirects inside the user's own area.
 export const resolvePostLoginPath = (
   scope: AuthScope,
@@ -36,3 +30,14 @@ export const resolvePostLoginPath = (
   redirect && redirect.startsWith(`/${scope}/`)
     ? redirect
     : dashboardPath(scope);
+
+// Where a guest-only page (/, /login) should send the visitor, or
+// null to let them stay. Signed-in users never see the login page.
+// A valid in-scope `redirect` param wins over the dashboard: this is
+// the single decision for where a signed-in visitor lands, so the
+// guard and the login form can never race to different targets.
+export const resolveGuestRedirect = (
+  session: AuthSession | null,
+  redirect: string | null = null,
+): string | null =>
+  session ? resolvePostLoginPath(session.user.scope, redirect) : null;

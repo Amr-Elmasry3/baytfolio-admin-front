@@ -10,14 +10,14 @@ Base URL from `VITE_API_URL` in `.env.local` (ends with `/api`;
 `.env.example` stays empty). All requests send credentials (HttpOnly
 cookie session, no token in body) and `Accept-Language: ar`.
 
-| Flow | Endpoint | Body |
-| --- | --- | --- |
-| Login | `POST /v1/{admin,vendor}/auth/login` | `{ login, password }` |
-| Logout | `POST /v1/{admin,vendor}/auth/logout` | — |
-| Forgot | `POST /v1/{scope}/auth/forgot-password` | `{ email }` |
-| Resend OTP | `POST /v1/{scope}/auth/send-otp` | `{ email }` |
-| Verify OTP | `POST /v1/{scope}/auth/verify-otp` | `{ email, otp }` |
-| Reset | `POST /v1/{scope}/auth/reset-password` | `{ email, resetToken, password, passwordConfirmation }` |
+| Flow       | Endpoint                                | Body                                                    |
+| ---------- | --------------------------------------- | ------------------------------------------------------- |
+| Login      | `POST /v1/{admin,vendor}/auth/login`    | `{ login, password }`                                   |
+| Logout     | `POST /v1/{admin,vendor}/auth/logout`   | —                                                       |
+| Forgot     | `POST /v1/{scope}/auth/forgot-password` | `{ email }`                                             |
+| Resend OTP | `POST /v1/{scope}/auth/send-otp`        | `{ email }`                                             |
+| Verify OTP | `POST /v1/{scope}/auth/verify-otp`      | `{ email, otp }`                                        |
+| Reset      | `POST /v1/{scope}/auth/reset-password`  | `{ email, resetToken, password, passwordConfirmation }` |
 
 Login 200 `data`: `{ user: { name, avatar, email, phone, scope },
 role, permissions[] }`. Errors: `{ message, errors?: { field:
@@ -50,7 +50,7 @@ stay form errors.
 
 - Unauthenticated `/admin/*` or `/vendor/*` → `/login?role=<area>&redirect=<path>`, returning after login (own area only).
 - Authenticated other-area visit → own dashboard.
-- Authenticated `/` or `/login` → own dashboard (never sees login).
+- Authenticated `/` or `/login` → the valid in-scope `redirect` target when present, otherwise own dashboard (never sees login). The guard owns this decision, so it cannot race the login form's navigation.
 
 ## Login page
 
