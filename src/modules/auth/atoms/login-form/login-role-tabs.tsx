@@ -15,7 +15,7 @@ export const LoginRoleTabs = ({ value, onValueChange }: LoginRoleTabsProps) => {
       onValueChange={(nextValue) => onValueChange(nextValue as LoginRole)}
       className="mb-6"
     >
-      <TabsList className="w-full">
+      <TabsList className="grid w-full grid-cols-2">
         {rolesWithLabels.map(({ value, label }) => {
           return (
             <TabsTrigger key={value} value={value} className="flex-1">

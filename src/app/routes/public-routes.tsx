@@ -3,17 +3,26 @@ import {
   ForgotPasswordPage,
   VerifyOtpPage,
   ResetPasswordPage,
+  RequireGuest,
 } from "@/modules/auth";
 import { HomePage, NotFoundPage } from "@/modules/app-pages";
 
 export const publicRoutes = [
   {
     path: "/",
-    Component: HomePage,
+    element: (
+      <RequireGuest>
+        <HomePage />
+      </RequireGuest>
+    ),
   },
   {
     path: "login",
-    Component: LoginPage,
+    element: (
+      <RequireGuest>
+        <LoginPage />
+      </RequireGuest>
+    ),
   },
   {
     path: "forgot-password",

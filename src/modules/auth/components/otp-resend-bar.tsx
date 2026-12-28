@@ -1,4 +1,4 @@
-import { Button } from "@/shared/components/ui";
+import { BtnV2 } from "@/shared/components/common";
 import { Clock3 } from "lucide-react";
 
 interface OtpResendBarProps {
@@ -14,15 +14,15 @@ export const OtpResendBar = ({
 }: OtpResendBarProps) => {
   return (
     <div className="flex items-center justify-between text-sm leading-5">
-      <Button
-        unstyled
+      <BtnV2
+        variant="none"
         type="button"
         disabled={!canResend}
         onClick={onResend}
         className="cursor-pointer font-medium text-auth-text-muted transition-colors enabled:text-auth-link-hover enabled:hover:underline disabled:cursor-not-allowed disabled:opacity-70"
       >
         طلب رمز جديد
-      </Button>
+      </BtnV2>
       <span className="flex items-center gap-1.5 text-text-secondary">
         <Clock3 aria-hidden="true" className="size-3.5 text-auth-text-muted" />
         {canResend ? (
@@ -30,9 +30,7 @@ export const OtpResendBar = ({
         ) : (
           <>
             إعادة الإرسال خلال:
-            <b dir="ltr" className="font-semibold text-auth-navy">
-              {formattedCountdown}
-            </b>
+            <b className="font-semibold text-auth-navy">{formattedCountdown}</b>
           </>
         )}
       </span>

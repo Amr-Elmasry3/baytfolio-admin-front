@@ -1,10 +1,12 @@
 import { OtpVerificationForm } from "../components/otp-verification-form";
+import { readResetFlow } from "../utils/reset-flow-storage";
 import { AuthCard } from "../components/auth-card";
 import { AuthLayout } from "../components/auth-layout";
 
 import { ShieldCheck, ShieldUser } from "lucide-react";
 
 export const VerifyOtpPage = () => {
+  const email = readResetFlow()?.email;
   return (
     <AuthLayout>
       <div className="w-full max-w-2xl">
@@ -33,9 +35,11 @@ export const VerifyOtpPage = () => {
             </p>
             <p className="mt-1 text-sm text-text-secondary">
               تم إرسال الرمز إلى البريد المسجل
-              <span className="mr-1 inline-block text-sm text-text-secondary">
-                a•••••@baytfolio.com
-              </span>
+              {email && (
+                <span className="mr-1 inline-block text-sm text-text-secondary">
+                  {email}
+                </span>
+              )}
             </p>
           </div>
 

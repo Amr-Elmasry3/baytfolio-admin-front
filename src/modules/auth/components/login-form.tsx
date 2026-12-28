@@ -1,32 +1,45 @@
-import { EmailField } from "../atoms/email-field";
-import { PasswordField } from "../atoms/password-field";
-import { LoginRememberDeviceField } from "../atoms/login-form/login-remember-device-field";
-import { BtnV2 } from "@/shared/components/common";
-
-import { Loader2, ArrowLeft } from "lucide-react";
-
-import { Link } from "react-router";
-
+import { useState } from "react";
+import { Link, useNavigate, useSearchParams } from "react-router";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { ArrowLeft, Loader2 } from "lucide-react";
 
+import { EmailField } from "../atoms/email-field";
+import { PasswordField } from "../atoms/password-field";
+import { BtnV2 } from "@/shared/components/common";
+import { FormAlert } from "@/shared/components/ui";
+import { loginRequest } from "@/shared/api/auth.api";
+import { useAuthStore } from "@/shared/store/auth-store";
 import { loginSchema, type LoginFormValues } from "../schemas/login.schema";
-
 import { getAuthPath } from "../utils/auth-paths";
-
+import { applyApiErrors } from "../utils/form-errors";
+import { resolvePostLoginPath } from "../utils/guard-decision";
 import type { LoginRole } from "../types/login.types";
 
 export const LoginForm = ({ role }: { role: LoginRole }) => {
+  const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const setSession = useAuthStore((state) => state.setSession);
+  const [formError, setFormError] = useState<string | null>(null);
+
   const form = useForm<LoginFormValues>({
     resolver: zodResolver(loginSchema),
-    defaultValues: {
-      email: "",
-      password: "",
-      rememberDevice: false,
-    },
+    defaultValues: { email: "", password: "" },
   });
 
-  const onSubmit = () => {};
+  const onSubmit = async (values: LoginFormValues) => {
+    setFormError(null);
+    try {
+      const session = await loginRequest(role, values.email, values.password);
+      // Cookie is written inside setSession before navigation.
+      setSession(session);
+      navigate(resolvePostLoginPath(role, searchParams.get("redirect")), {
+        replace: true,
+      });
+    } catch (error) {
+      setFormError(applyApiErrors(form, error, { login: "email" }));
+    }
+  };
 
   const isSubmitting = form.formState.isSubmitting;
   const formId = `login-form-${role}`;
@@ -38,6 +51,8 @@ export const LoginForm = ({ role }: { role: LoginRole }) => {
       data-role={role}
       className="space-y-5"
     >
+      {formError && <FormAlert variant="error">{formError}</FormAlert>}
+
       <EmailField control={form.control} name="email" />
 
       <PasswordField
@@ -53,8 +68,6 @@ export const LoginForm = ({ role }: { role: LoginRole }) => {
         >
           هل نسيت كلمة المرور؟
         </Link>
-
-        <LoginRememberDeviceField control={form.control} />
       </div>
 
       <BtnV2

@@ -1,10 +1,12 @@
 import { ResetPasswordForm } from "../components/reset-password-form";
+import { readResetFlow } from "../utils/reset-flow-storage";
 import { AuthCard } from "../components/auth-card";
 import { AuthLayout } from "../components/auth-layout";
 
 import { Clock3, KeyRound, ShieldUser } from "lucide-react";
 
 export const ResetPasswordPage = () => {
+  const email = readResetFlow()?.email;
   return (
     <AuthLayout>
       <div className="w-full max-w-2xl">
@@ -35,11 +37,8 @@ export const ResetPasswordPage = () => {
 
             <div className="min-w-0 text-right">
               <p className="text-xs text-auth-text-muted">الحساب المرتبط</p>
-              <p
-                dir="ltr"
-                className="truncate text-sm font-medium text-auth-navy"
-              >
-                admin-security@baytfolio.sa
+              <p className="truncate text-sm font-medium text-auth-navy">
+                {email ?? "—"}
               </p>
             </div>
           </div>

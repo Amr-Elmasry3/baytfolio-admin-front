@@ -3,3 +3,5 @@ export { LoginPage } from "./pages/login-page";
 export { ResetPasswordPage } from "./pages/reset-password-page";
 export { VerifyOtpPage } from "./pages/verify-otp-page";
 export { PasswordField } from "./atoms/password-field";
+export { RequireAuth } from "./components/require-auth";
+export { RequireGuest } from "./components/require-guest";

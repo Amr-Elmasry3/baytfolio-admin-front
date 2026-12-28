@@ -1,9 +1,13 @@
+import { useNavigate } from "react-router";
+
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuTrigger,
 } from "../../ui";
 import { BtnV2 } from "../../common";
+import { logoutRequest } from "@/shared/api/auth.api";
+import { useAuthStore } from "@/shared/store/auth-store";
 
 import type { HeaderUserData } from "../../../types/dashboard-header.types";
 
@@ -12,21 +16,35 @@ interface ProfileMenuProps {
 }
 
 export const ProfileMenu = ({ user }: ProfileMenuProps) => {
-  const isImage = false;
+  const navigate = useNavigate();
+  const session = useAuthStore((state) => state.session);
+  const clearSession = useAuthStore((state) => state.clearSession);
+  const avatar = session?.user.avatar ?? null;
+
+  const handleLogout = async () => {
+    const scope = session?.user.scope ?? "admin";
+    try {
+      await logoutRequest(scope);
+    } catch {
+      // Session is cleared locally even if the request fails.
+    }
+    clearSession();
+    navigate(`/login?role=${scope}`, { replace: true });
+  };
 
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <div className="flex items-center gap-3 cursor-pointer">
           <div className="user-image bg-primary overflow-hidden size-10 rounded-full flex items-center justify-center">
-            {isImage ? (
+            {avatar ? (
               <img
-                src="/"
+                src={avatar}
                 alt=""
                 width={32}
                 height={32}
                 loading="lazy"
-                className=""
+                className="size-full object-cover"
               />
             ) : (
               <span className="text-[14px] font-semibold text-primary-foreground">
@@ -47,8 +65,13 @@ export const ProfileMenu = ({ user }: ProfileMenuProps) => {
       </DropdownMenuTrigger>
 
       <DropdownMenuContent>
-        <BtnV2 type="button" variant={"destructive"} className="w-full">
-          Log out
+        <BtnV2
+          type="button"
+          variant={"destructive"}
+          className="w-full"
+          onClick={() => void handleLogout()}
+        >
+          تسجيل الخروج
         </BtnV2>
       </DropdownMenuContent>
     </DropdownMenu>
