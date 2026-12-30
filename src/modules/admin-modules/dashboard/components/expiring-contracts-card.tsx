@@ -24,6 +24,11 @@ export default function ExpiringContractsCard({
       onFooterAction={onShowAll}
     >
       <div className="flex-1 divide-y divide-border-divider">
+        {contracts.length === 0 && (
+          <p className="py-8 text-center text-sm text-text-muted">
+            لا يوجد حاليًا
+          </p>
+        )}
         {contracts.map((contract) => {
           const needsAttention = contract.remainingDays <= 13;
 

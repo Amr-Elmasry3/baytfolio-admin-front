@@ -7,12 +7,13 @@ import {
   TableCell,
 } from "@/shared/components/ui/table";
 import { usePriorityItems } from "../hooks/use-priority-items";
+import type { PriorityItem } from "../types/priority-items.types";
 import PriorityItemRow from "./priority-item-row";
 import PriorityItemsPagination from "./priority-items-pagination";
 import PriorityItemsToolbar from "./priority-items-toolbar";
 
-export default function PriorityItems() {
-  const state = usePriorityItems();
+export default function PriorityItems({ data }: { data: PriorityItem[] }) {
+  const state = usePriorityItems(data);
 
   return (
     <section aria-labelledby="priority-items-heading" className="space-y-4">

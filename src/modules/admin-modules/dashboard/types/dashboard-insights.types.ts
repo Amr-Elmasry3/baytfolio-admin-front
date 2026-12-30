@@ -3,6 +3,10 @@ export interface ExpiringContract {
   organization: string;
   expiryDate: string;
   remainingDays: number;
+  contractNumber?: string;
+  remainingText?: string;
+  statusLabel?: string;
+  badgeColor?: string;
 }
 
 export interface RecentActivity {
@@ -18,7 +22,9 @@ export interface ActiveShowroom {
   name: string;
   rooms: number;
   packages: number;
-  views: string;
-  interactions: string;
-  growth: number;
+  city?: string;
+  totalContent?: number;
+  views?: string;
+  interactions?: string;
+  growth?: number;
 }

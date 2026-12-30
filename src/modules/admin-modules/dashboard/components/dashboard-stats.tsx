@@ -1,8 +1,9 @@
 import { StatCard } from "@/shared/components/ui";
 import { useDashboardStats } from "../hooks/use-dashboard-stats";
+import type { DashboardMetric } from "../types/dashboard.types";
 
-export default function DashboardStats() {
-  const metrics = useDashboardStats();
+export default function DashboardStats({ data }: { data: DashboardMetric[] }) {
+  const metrics = useDashboardStats(data);
 
   return (
     <section

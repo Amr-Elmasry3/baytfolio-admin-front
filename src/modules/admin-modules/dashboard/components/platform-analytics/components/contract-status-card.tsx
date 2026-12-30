@@ -1,9 +1,11 @@
-import { usePlatformAnalytics } from "../hooks/use-platform-analytics";
+import type { AdminDashboardData } from "../../../types/dashboard-data.types";
 import AnalyticsCard from "./analytics-card";
 
-export default function ContractStatusCard() {
-  const { contractStatus } = usePlatformAnalytics();
-
+export default function ContractStatusCard({
+  data: contractStatus,
+}: {
+  data: NonNullable<AdminDashboardData["contractStatus"]>;
+}) {
   return (
     <AnalyticsCard
       title="حالة العقود"

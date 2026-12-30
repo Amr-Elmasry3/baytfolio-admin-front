@@ -7,7 +7,7 @@ import {
   type ChartConfig,
 } from "@/shared/components/ui/chart";
 
-import { usePlatformAnalytics } from "../hooks/use-platform-analytics";
+import type { AdminDashboardData } from "../../../types/dashboard-data.types";
 import AnalyticsCard from "./analytics-card";
 
 const chartConfig = {
@@ -21,9 +21,20 @@ const chartConfig = {
   },
 } satisfies ChartConfig;
 
-export default function ContentGrowthCard() {
-  const { contentGrowth } = usePlatformAnalytics();
+const SERIES = [
+  { key: "rooms", label: "الغرف", colorClassName: "text-brand-navy" },
+  {
+    key: "packages",
+    label: "الباقات",
+    colorClassName: "text-brand-gold-strong",
+  },
+] as const;
 
+export default function ContentGrowthCard({
+  data: contentGrowth,
+}: {
+  data: NonNullable<AdminDashboardData["contentGrowth"]>;
+}) {
   return (
     <AnalyticsCard
       title="نمو المحتوى"
@@ -34,7 +45,7 @@ export default function ContentGrowthCard() {
     >
       <div className="flex h-full flex-col">
         <div className="mb-3 flex items-center justify-end gap-4 text-xs text-users-text-muted">
-          {contentGrowth.series.map((series) => (
+          {SERIES.map((series) => (
             <span key={series.key} className="flex items-center gap-1.5">
               <span
                 className={`size-2 rounded-full bg-current ${series.colorClassName}`}

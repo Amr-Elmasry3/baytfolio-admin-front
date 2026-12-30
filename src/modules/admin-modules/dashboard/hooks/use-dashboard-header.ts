@@ -7,7 +7,10 @@ import {
 } from "../constants/dashboard-periods";
 import { getFormattedCurrentTime } from "../utils/format-dashboard-time";
 
-export function useDashboardHeader() {
+export function useDashboardHeader(
+  onRefreshExternal?: () => void,
+  isRefreshingExternal = false,
+) {
   const [filters, setFilters] = useQueryStates({
     period: parseAsStringEnum<DashboardPeriod>(
       DASHBOARD_PERIODS.map((period) => period.value),
@@ -41,7 +44,12 @@ export function useDashboardHeader() {
   }
 
   function handleRefresh() {
-    if (isRefreshing) return;
+    if (isRefreshing || isRefreshingExternal) return;
+    if (onRefreshExternal) {
+      onRefreshExternal();
+      setLastUpdated(getFormattedCurrentTime());
+      return;
+    }
     setIsRefreshing(true);
     setTimeout(() => {
       setLastUpdated(getFormattedCurrentTime());
@@ -56,7 +64,7 @@ export function useDashboardHeader() {
     isInvalidRange,
     showCustomPicker,
     lastUpdated,
-    isRefreshing,
+    isRefreshing: isRefreshing || isRefreshingExternal,
     onPeriodChange: handlePeriodChange,
     onStartDateChange: (value: string) =>
       void setFilters({ startDate: value || null }),

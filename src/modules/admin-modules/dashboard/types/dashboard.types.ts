@@ -1,12 +1,12 @@
 export type DashboardTrend = "up" | "down" | "neutral";
 
 export type DashboardMetricId =
-  | "active-showrooms"
-  | "registered-users"
+  | "new-users"
+  | "new-showrooms"
   | "published-rooms"
   | "published-packages"
-  | "active-promotions"
-  | "pending-reviews";
+  | "published-reviews"
+  | "started-promotions";
 
 export type DashboardMetricTone = "success" | "warning" | "danger" | "muted";
 

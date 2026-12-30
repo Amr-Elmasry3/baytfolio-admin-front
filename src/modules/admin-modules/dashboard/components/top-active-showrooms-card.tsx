@@ -23,6 +23,11 @@ export default function TopActiveShowroomsCard({
       onFooterAction={onShowAll}
     >
       <div className="flex-1 divide-y divide-border-divider">
+        {showrooms.length === 0 && (
+          <p className="py-8 text-center text-sm text-text-muted">
+            لا يوجد حاليًا
+          </p>
+        )}
         {showrooms.map((showroom, index) => (
           <div key={showroom.id} className="flex items-center gap-3 py-5">
             <span className="flex size-8 shrink-0 items-center justify-center rounded-full border border-border-warm bg-surface-admin text-sm font-bold text-text-primary">
@@ -34,20 +39,26 @@ export default function TopActiveShowroomsCard({
                 {showroom.name}
               </p>
               <p className="mt-1 text-xs leading-5 text-text-muted">
-                {showroom.rooms} غرفة | {showroom.packages} باقة |{" "}
-                {showroom.views} مشاهدة | {showroom.interactions} تفاعل
+                {showroom.rooms} غرفة | {showroom.packages} باقة
+                {showroom.city ? ` | ${showroom.city}` : ""}
+                {showroom.views ? ` | ${showroom.views} مشاهدة` : ""}
+                {showroom.interactions
+                  ? ` | ${showroom.interactions} تفاعل`
+                  : ""}
               </p>
             </div>
 
-            <span
-              className={`shrink-0 rounded-md border px-2.5 py-1 text-sm font-bold ${
-                showroom.growth >= 15
-                  ? "border-users-stat-success-fg/30 bg-users-stat-success-bg text-users-stat-success-fg"
-                  : "border-border-warm bg-surface-admin text-text-secondary-strong"
-              }`}
-            >
-              +{showroom.growth}%
-            </span>
+            {showroom.growth !== undefined && (
+              <span
+                className={`shrink-0 rounded-md border px-2.5 py-1 text-sm font-bold ${
+                  showroom.growth >= 15
+                    ? "border-users-stat-success-fg/30 bg-users-stat-success-bg text-users-stat-success-fg"
+                    : "border-border-warm bg-surface-admin text-text-secondary-strong"
+                }`}
+              >
+                +{showroom.growth}%
+              </span>
+            )}
           </div>
         ))}
       </div>

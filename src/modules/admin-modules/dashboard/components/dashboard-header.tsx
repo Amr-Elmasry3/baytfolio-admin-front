@@ -5,8 +5,14 @@ import { DASHBOARD_PERIODS } from "../constants/dashboard-periods";
 import { useDashboardHeader } from "../hooks/use-dashboard-header";
 import DashboardCustomRangePicker from "./dashboard-custom-range-picker";
 
-export default function DashboardHeader() {
-  const header = useDashboardHeader();
+export default function DashboardHeader({
+  onRefresh,
+  isRefreshing,
+}: {
+  onRefresh?: () => void;
+  isRefreshing?: boolean;
+}) {
+  const header = useDashboardHeader(onRefresh, isRefreshing);
 
   return (
     <section dir="rtl" className="space-y-4">

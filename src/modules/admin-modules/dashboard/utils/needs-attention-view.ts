@@ -1,14 +1,14 @@
 import { toast } from "@/shared/lib/toast";
 
-import { needsAttentionMock } from "../api/needs-attention.mock";
+import type { NeedsAttentionItem } from "../types/needs-attention.types";
 import {
   NEEDS_ATTENTION_DETAIL_CLASSES,
   NEEDS_ATTENTION_ICONS,
   NEEDS_ATTENTION_TONE_CLASSES,
 } from "../constants/needs-attention";
 
-export function getNeedsAttention() {
-  const items = needsAttentionMock.map((item) => ({
+export function getNeedsAttention(data: NeedsAttentionItem[]) {
+  const items = data.map((item) => ({
     ...item,
     iconComponent: NEEDS_ATTENTION_ICONS[item.icon],
     classes: NEEDS_ATTENTION_TONE_CLASSES[item.tone],

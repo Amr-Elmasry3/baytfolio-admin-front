@@ -1,8 +1,13 @@
+import type { NeedsAttentionItem } from "../types/needs-attention.types";
 import { getNeedsAttention } from "../utils/needs-attention-view";
 import NeedsAttentionCard from "./needs-attention-card";
 
-export default function NeedsAttention() {
-  const { items, onAction } = getNeedsAttention();
+export default function NeedsAttention({
+  data,
+}: {
+  data: NeedsAttentionItem[];
+}) {
+  const { items, onAction } = getNeedsAttention(data);
 
   return (
     <section aria-labelledby="needs-attention-heading" className="space-y-4">

@@ -7,7 +7,7 @@ import {
   type ChartConfig,
 } from "@/shared/components/ui";
 
-import { usePlatformAnalytics } from "../hooks/use-platform-analytics";
+import type { AdminDashboardData } from "../../../types/dashboard-data.types";
 import AnalyticsCard from "./analytics-card";
 
 const chartConfig = {
@@ -32,9 +32,11 @@ const chartConfig = {
   },
 } satisfies ChartConfig;
 
-export default function ShowroomStatusCard() {
-  const { showroomStatus } = usePlatformAnalytics();
-
+export default function ShowroomStatusCard({
+  data: showroomStatus,
+}: {
+  data: NonNullable<AdminDashboardData["showroomStatus"]>;
+}) {
   return (
     <AnalyticsCard
       title="حالة المعارض"

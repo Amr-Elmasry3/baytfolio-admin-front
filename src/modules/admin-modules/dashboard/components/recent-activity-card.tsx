@@ -27,6 +27,11 @@ export default function RecentActivityCard({
         <div className="absolute bottom-6 right-1.5 top-6 w-0.5 bg-border-warm" />
 
         <div className="space-y-5">
+          {activities.length === 0 && (
+            <p className="py-8 text-center text-sm text-text-muted">
+              لا يوجد حاليًا
+            </p>
+          )}
           {activities.map((activity) => (
             <div key={activity.id} className="relative flex gap-3">
               <span

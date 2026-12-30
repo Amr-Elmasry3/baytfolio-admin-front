@@ -2,7 +2,6 @@ import { useState } from "react";
 import { useNavigate } from "react-router";
 import { toast } from "@/shared/lib/toast";
 
-import { priorityItemsMock } from "../api/priority-items.mock";
 import { PRIORITY_ITEMS_PAGE_SIZE } from "../constants/priority-items";
 import type {
   PriorityItem,
@@ -10,7 +9,7 @@ import type {
 } from "../types/priority-items.types";
 import { filterPriorityItems } from "../utils/filter-priority-items";
 
-export function usePriorityItems() {
+export function usePriorityItems(data: PriorityItem[]) {
   const navigate = useNavigate();
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState<PriorityItemStatus | "all">(
@@ -20,11 +19,7 @@ export function usePriorityItems() {
   const [currentPage, setCurrentPage] = useState(1);
   const [completedIds, setCompletedIds] = useState<string[]>([]);
 
-  const filteredItems = filterPriorityItems(
-    priorityItemsMock,
-    search,
-    statusFilter,
-  );
+  const filteredItems = filterPriorityItems(data, search, statusFilter);
   const totalPages = Math.ceil(filteredItems.length / PRIORITY_ITEMS_PAGE_SIZE);
   const safePage = Math.min(currentPage, Math.max(totalPages, 1));
   const visibleItems = filteredItems.slice(
