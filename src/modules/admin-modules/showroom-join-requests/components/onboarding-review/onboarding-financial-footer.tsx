@@ -52,7 +52,7 @@ export default function OnboardingFinancialFooter({
 
       <div className="mt-5 flex items-center gap-2 text-[11px] text-text-muted">
         <ShieldCheck size={14} className="shrink-0" />
-        <span>عملية الإنشاء الفعلية تحتاج إلى Backend API معتمد.</span>
+        <span>سيتم إنشاء المعرض عند تأكيد البيانات في الخطوة الأخيرة.</span>
       </div>
     </>
   );

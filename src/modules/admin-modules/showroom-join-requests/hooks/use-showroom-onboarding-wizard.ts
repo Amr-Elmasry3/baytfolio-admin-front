@@ -104,12 +104,11 @@ export function useShowroomOnboardingWizard(requestId?: string) {
     ownerForm,
     ownerData,
     handleOwnerSubmit: ownerForm.handleSubmit(() => void setCurrentStep("3")),
-    handleSaveDraft: () =>
-      toast.info("حفظ المسودة غير مدعوم من الـ backend حاليًا."),
+    handleSaveDraft: () => toast.info("حفظ المسودة غير متاح حاليًا"),
     handleCreate: () => {
       if (!request || setupMutation.isPending) return;
       if (!isApiConfigured) {
-        toast.info("إنشاء المعرض الفعلي يحتاج إلى ربط Backend API.");
+        toast.info("إنشاء المعرض غير متاح حاليًا، حاول مرة أخرى لاحقًا");
         return;
       }
       setupMutation.mutate();

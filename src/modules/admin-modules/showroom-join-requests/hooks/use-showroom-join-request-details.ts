@@ -75,7 +75,7 @@ export function useShowroomJoinRequestDetails(requestId?: string) {
       return;
     }
     if (!isApiConfigured) {
-      toast.info("الاتصال بالـ backend غير مهيأ حاليًا");
+      toast.info("الخدمة غير متاحة حاليًا، حاول مرة أخرى لاحقًا");
       return;
     }
     mutation.mutate();

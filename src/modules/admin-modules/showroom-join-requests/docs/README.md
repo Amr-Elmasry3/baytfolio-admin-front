@@ -56,7 +56,8 @@ data with mock rows or values, and never fake success:
 - Location/legal information shows only returned values (absent stays
   absent); owner-account and legal/special-terms wizard fields are
   UI-only and are not sent in the setup payload; save-draft shows a
-  not-supported toast.
+  user-friendly «حفظ المسودة غير متاح حاليًا» toast. User-facing copy
+  never mentions the backend; unavailable features say «غير متاح حاليًا».
 
 ## Empty states
 

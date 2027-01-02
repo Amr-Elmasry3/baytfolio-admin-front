@@ -50,7 +50,7 @@ export default function ContractStepFooter({
 
       <div className="mt-4 flex items-center gap-2 text-xs text-text-muted">
         <LockKeyhole size={14} />
-        <span>بيانات العقد والحدود المعروضة حاليًا نموذج أولي محلي.</span>
+        <span>راجع بيانات العقد والحدود قبل المتابعة.</span>
       </div>
     </>
   );
