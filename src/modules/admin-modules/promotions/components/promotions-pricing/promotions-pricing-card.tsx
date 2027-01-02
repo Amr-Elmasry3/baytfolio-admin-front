@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { Megaphone, Save } from "lucide-react";
+import { Loader2, Megaphone, Save } from "lucide-react";
 import { toast } from "sonner";
 import { parseApiError } from "@/shared/api/api-error";
 import {
@@ -20,6 +20,7 @@ import {
 } from "@/shared/components/ui";
 import { BtnV2 } from "@/shared/components/common";
 
+import { promotionPricingDescriptionKeys } from "../../constants/promotions.constants";
 import { promotionsPricingData } from "../../data/promotions-pricing.data";
 import {
   promotionsPricingFieldNames,
@@ -30,9 +31,7 @@ import {
 
 import { PromotionsPricingRow } from "./promotions-pricing-row";
 
-interface Props {
-  pricing?: PromotionPricingResult | null;
-}
+type Props = { pricing?: PromotionPricingResult | null };
 
 export const PromotionsPricingCard = ({ pricing }: Props) => {
   const defaultValues: PromotionsPricingFormInput = {
@@ -75,12 +74,15 @@ export const PromotionsPricingCard = ({ pricing }: Props) => {
         packagePrice: values.packageDailyPrice,
         bannerPrice: values.bannerDailyPrice,
       });
+      form.reset(values);
       toast.success("تم حفظ أسعار الترويج بنجاح");
     } catch (error) {
       toast.error(parseApiError(error).message);
     }
   };
 
+  const { isDirty, isSubmitting } = form.formState;
+  const SaveButtonIcon = isSubmitting ? Loader2 : Save;
   return (
     <Card className="gap-0 rounded-xl py-0 shadow-none">
       <CardHeader className="border-b border-border/60 p-5">
@@ -114,11 +116,7 @@ export const PromotionsPricingCard = ({ pricing }: Props) => {
                 ...item,
                 description:
                   pricing?.descriptions[
-                    item.type === "غرفة"
-                      ? "room"
-                      : item.type === "باقة"
-                        ? "package"
-                        : "banner"
+                    promotionPricingDescriptionKeys[item.type]
                   ] || item.description,
               }}
               fieldName={promotionsPricingFieldNames[item.type]}
@@ -137,10 +135,14 @@ export const PromotionsPricingCard = ({ pricing }: Props) => {
           type="submit"
           form={"promotions-pricing-form"}
           size="lg"
-          className="gap-1.5"
+          disabled={!isDirty || isSubmitting}
+          className={`gap-1.5 ${isDirty ? "opacity-100" : "opacity-50"}`}
         >
-          <Save className="size-4" />
-          حفظ الأسعار
+          <SaveButtonIcon
+            aria-hidden="true"
+            className={`size-4 ${isSubmitting ? "animate-spin" : ""}`}
+          />
+          {isSubmitting ? "جاري حفظ التعديلات..." : "حفظ الأسعار"}
         </BtnV2>
       </CardFooter>
     </Card>

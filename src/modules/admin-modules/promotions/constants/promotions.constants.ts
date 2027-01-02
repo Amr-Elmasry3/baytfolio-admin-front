@@ -24,6 +24,12 @@ export const promotionTypeIcons = {
   Banner: PanelsTopLeft,
 } as const;
 
+export const promotionPricingDescriptionKeys: Record<PromotionType, string> = {
+  غرفة: "room",
+  باقة: "package",
+  Banner: "banner",
+};
+
 export const promotionStatusStyles: Record<string, string> = {
   نشط: "bg-status-active-bg text-status-active-fg",
   "بانتظار المراجعة": "bg-status-pending-bg text-status-pending-fg",

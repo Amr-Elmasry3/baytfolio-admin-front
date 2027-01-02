@@ -28,7 +28,10 @@
 - Request dialog from details; approve/reject with reject-reason
   input, toasts, refetch; current-status action hidden.
 - Pricing tab prices/descriptions/last-updated/protection/channels
-  from the response; save updates prices.
+  from the response; save updates prices. The save button stays
+  disabled at reduced opacity until any of the three prices changes,
+  then enables at full opacity; while saving it is disabled and shows
+  «جاري حفظ التعديلات...» with a spinner.
 - Empty returned list shows «لا يوجد حاليًا»; absent values «—».
 
 ## UI only
