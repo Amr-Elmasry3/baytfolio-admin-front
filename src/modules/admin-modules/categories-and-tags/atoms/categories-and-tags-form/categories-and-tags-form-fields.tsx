@@ -1,6 +1,6 @@
 import { Field, FieldError, FieldLabel, Input } from "@/shared/components/ui";
 
-import { ImagePlus } from "lucide-react";
+import { Image as ImageIcon, ImagePlus } from "lucide-react";
 
 import {
   Controller,
@@ -47,8 +47,11 @@ export const CategoriesAndTagsFormFields = ({
                   className="h-14 w-20 rounded-lg border border-border object-cover"
                 />
               ) : (
-                <span className="flex h-14 w-20 items-center justify-center rounded-lg border border-border text-sm">
-                  —
+                <span className="flex h-14 w-20 items-center justify-center rounded-lg border border-border">
+                  <ImageIcon
+                    className="size-6 text-text-muted"
+                    aria-hidden="true"
+                  />
                 </span>
               )}
 

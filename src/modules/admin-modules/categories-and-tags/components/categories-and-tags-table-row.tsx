@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Pencil, Power } from "lucide-react";
+import { Image as ImageIcon, Pencil, Power } from "lucide-react";
 
 import { BtnV2, TableCell, TableRow } from "@/shared/components/common";
 import { Badge, Dialog, DialogTrigger } from "@/shared/components/ui";
@@ -34,8 +34,8 @@ export const CategoriesAndTagsTableRow = ({
             className="h-12 w-16 min-w-16 rounded-lg border border-border object-cover"
           />
         ) : (
-          <span className="flex h-12 w-16 items-center justify-center rounded-lg border border-border text-sm">
-            —
+          <span className="flex h-12 w-16 min-w-16 items-center justify-center rounded-lg border border-border">
+            <ImageIcon className="size-5 text-text-muted" aria-hidden="true" />
           </span>
         )}
       </TableCell>
