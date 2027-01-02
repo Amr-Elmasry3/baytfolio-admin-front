@@ -15,11 +15,11 @@ export interface BusinessAccountPlan {
 }
 
 export interface BusinessAccount {
-  id: string;
+  id: number | string;
   reference: string;
   name: string;
   avatarLetter: string;
-  status: "active";
+  statusLabel: string;
   verified: boolean;
   plan: BusinessAccountPlan;
 }
@@ -27,8 +27,8 @@ export interface BusinessAccount {
 export interface UsageLimitData {
   key: UsageLimitKey;
   title: string;
-  used: number;
-  total: number;
+  used: number | null;
+  total: number | null;
   unit?: string;
   decimals?: number;
   remaining: string;

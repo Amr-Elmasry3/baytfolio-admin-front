@@ -37,7 +37,7 @@ export const BusinessAccountHeader = ({
           <div className="mt-3 flex flex-wrap items-center max-sm:justify-center gap-2">
             <Badge className={businessAccountClassNames.activeBadge}>
               <span className="size-1.5 rounded-full bg-success" />
-              {businessAccountsCopy.activeStatus}
+              {account.statusLabel}
             </Badge>
 
             {account.verified && (

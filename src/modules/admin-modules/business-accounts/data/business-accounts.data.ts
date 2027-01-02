@@ -8,7 +8,7 @@ export const businessAccount: BusinessAccount = {
   reference: "SHW-2026-0814",
   name: "معرض الأثاث الحديث",
   avatarLetter: "م",
-  status: "active",
+  statusLabel: "نشط",
   verified: true,
   plan: {
     name: "باقة النخبة السنوية",

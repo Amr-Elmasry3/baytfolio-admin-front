@@ -31,6 +31,7 @@ export function formatUsageValue({
   unit,
   decimals,
 }: Pick<UsageLimitData, "used" | "total" | "unit" | "decimals">): string {
+  if (used === null || total === null) return "—";
   const format = (value: number) =>
     decimals === undefined ? String(value) : value.toFixed(decimals);
 
@@ -46,13 +47,19 @@ export function getConsumptionLabel(percentage: number): string {
 }
 
 export function toUsageLimitView(limit: UsageLimitData): UsageLimitView {
-  const percentage = getUsagePercentage(limit.used, limit.total);
+  const percentage =
+    limit.used === null || limit.total === null
+      ? 0
+      : getUsagePercentage(limit.used, limit.total);
 
   return {
     ...limit,
     percentage,
     displayValue: formatUsageValue(limit),
-    consumptionLabel: getConsumptionLabel(percentage),
+    consumptionLabel:
+      limit.used === null || limit.total === null
+        ? "—"
+        : getConsumptionLabel(percentage),
     icon: limitIcons[limit.key],
     toneStyle: limitToneStyles[limitToneByKey[limit.key]],
   };
