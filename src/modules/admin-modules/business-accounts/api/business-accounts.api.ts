@@ -102,10 +102,11 @@ export const fetchCommercialAccounts = async (query: {
   contractStatus: string;
   limitStatus: string;
   page: number;
+  perPage?: number;
 }): Promise<CommercialAccountsResult> => {
   const params: Record<string, string | number> = {
     page: query.page,
-    perPage: 10,
+    perPage: query.perPage ?? 10,
   };
   if (query.search.trim()) params.search = query.search.trim();
   if (query.contractStatus && query.contractStatus !== "all")

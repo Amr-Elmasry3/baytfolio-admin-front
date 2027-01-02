@@ -1,7 +1,12 @@
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useQueryStates } from "nuqs";
-import { fetchCommercialAccounts } from "../api/business-accounts.api";
+import { useParams } from "react-router";
+import { fetchCommercialAccountById } from "../api/business-account-details.api";
+import {
+  fetchCommercialAccounts,
+  type CommercialAccount,
+} from "../api/business-accounts.api";
 import {
   adminUsageLimits,
   businessAccount,
@@ -13,8 +18,16 @@ import { toUsageLimitView } from "../utils/business-accounts-view";
 export const isApiConfigured =
   Boolean(import.meta.env.VITE_API_URL) && import.meta.env.MODE !== "test";
 
+const mockAccount: CommercialAccount = {
+  ...businessAccount,
+  maxRooms: 50,
+  maxPackages: 10,
+  adminLimits: adminUsageLimits,
+  vendorLimits: vendorUsageLimits,
+};
+
 export const useBusinessAccounts = () => {
-  const [{ search, contractStatus, limitStatus, page, accountId }, setParams] =
+  const [{ search, contractStatus, limitStatus, page }, setParams] =
     useQueryStates(businessAccountsParams);
   const query = useQuery({
     queryKey: [
@@ -28,42 +41,43 @@ export const useBusinessAccounts = () => {
       fetchCommercialAccounts({ search, contractStatus, limitStatus, page }),
     enabled: isApiConfigured,
   });
-  const items = query.data?.items ?? [];
-  const selected =
-    items.find((item) => String(item.id) === accountId) ?? items[0] ?? null;
-  const account = isApiConfigured ? selected : businessAccount;
-  const adminLimits = useMemo(
-    () =>
-      (isApiConfigured ? (selected?.adminLimits ?? []) : adminUsageLimits).map(
-        toUsageLimitView,
-      ),
-    [selected],
-  );
-  const vendorLimits = useMemo(
-    () =>
-      (isApiConfigured
-        ? (selected?.vendorLimits ?? [])
-        : vendorUsageLimits
-      ).map(toUsageLimitView),
-    [selected],
-  );
   return {
     search,
     contractStatus,
     limitStatus,
     page,
-    accountId,
     setParams,
-    items,
-    account,
-    selected,
-    adminLimits,
-    vendorLimits,
+    items: isApiConfigured ? (query.data?.items ?? []) : [mockAccount],
     total: isApiConfigured ? (query.data?.total ?? 0) : 1,
     contractStatuses: query.data?.contractStatuses ?? [],
     isLoading: isApiConfigured && query.isLoading,
     isError: isApiConfigured && query.isError,
     isApiConfigured,
-    refetch: query.refetch,
+  };
+};
+
+export const useBusinessAccountDetails = () => {
+  const { accountId = "" } = useParams();
+  const query = useQuery({
+    queryKey: ["admin-commercial-account", accountId],
+    queryFn: () => fetchCommercialAccountById(accountId),
+    enabled: isApiConfigured && Boolean(accountId),
+  });
+  const account = isApiConfigured ? (query.data ?? null) : mockAccount;
+  const adminLimits = useMemo(
+    () => (account?.adminLimits ?? []).map(toUsageLimitView),
+    [account],
+  );
+  const vendorLimits = useMemo(
+    () => (account?.vendorLimits ?? []).map(toUsageLimitView),
+    [account],
+  );
+  return {
+    account,
+    adminLimits,
+    vendorLimits,
+    isLoading: isApiConfigured && query.isLoading,
+    isError: isApiConfigured && query.isError,
+    isApiConfigured,
   };
 };

@@ -15,7 +15,10 @@ import { UserDetailsPage, UsersPage } from "@/modules/admin-modules/users";
 import { CategoriesAndTagsPage } from "@/modules/admin-modules/categories-and-tags";
 import { ReviewsPage } from "@/modules/admin-modules/reviews";
 import { PromotionsPage } from "@/modules/admin-modules/promotions";
-import { BusinessAccountsPage } from "@/modules/admin-modules/business-accounts";
+import {
+  BusinessAccountDetailsPage,
+  BusinessAccountsPage,
+} from "@/modules/admin-modules/business-accounts";
 import { AnalyticsPage } from "@/modules/admin-modules/analytics";
 import {
   CMSPage,
@@ -83,7 +86,10 @@ export const adminRoutes = [
           },
           {
             path: "business-accounts",
-            Component: BusinessAccountsPage,
+            children: [
+              { index: true, Component: BusinessAccountsPage },
+              { path: ":accountId", Component: BusinessAccountDetailsPage },
+            ],
           },
           { path: "analytics", Component: AnalyticsPage },
           {

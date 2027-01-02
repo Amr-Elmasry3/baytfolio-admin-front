@@ -7,5 +7,4 @@ export const businessAccountsParams = {
   search: parseAsString.withDefault(""),
   contractStatus: parseAsString.withDefault(""),
   limitStatus: parseAsString.withDefault(""),
-  accountId: parseAsString.withDefault(""),
 };

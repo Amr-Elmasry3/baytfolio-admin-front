@@ -17,9 +17,6 @@ export const BusinessAccountsFilters = () => {
     search,
     contractStatus,
     limitStatus,
-    accountId,
-    items,
-    selected,
     total,
     contractStatuses,
     setParams,
@@ -31,30 +28,15 @@ export const BusinessAccountsFilters = () => {
           className="min-w-0 flex-1"
           value={search}
           onChange={(event) =>
-            setParams({ search: event.target.value, page: 1, accountId: "" })
+            setParams({ search: event.target.value, page: 1 })
           }
           placeholder="ابحث باسم الحساب التجاري..."
         />
         <div className="flex flex-col min-[540px]:flex-row flex-wrap min-[540px]:items-center gap-3">
           <Select
-            value={accountId || (selected ? String(selected.id) : "")}
-            onValueChange={(value) => setParams({ accountId: value })}
-          >
-            <SelectTrigger selectLabel="الحساب:">
-              <SelectValue placeholder="اختر الحساب" />
-            </SelectTrigger>
-            <SelectContent>
-              {items.map((item) => (
-                <SelectItem key={item.id} value={String(item.id)}>
-                  {item.name}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-          <Select
             value={contractStatus}
             onValueChange={(value) =>
-              setParams({ contractStatus: value, page: 1, accountId: "" })
+              setParams({ contractStatus: value, page: 1 })
             }
           >
             <SelectTrigger selectLabel="حالة العقد:">
@@ -72,7 +54,7 @@ export const BusinessAccountsFilters = () => {
           <Select
             value={limitStatus}
             onValueChange={(value) =>
-              setParams({ limitStatus: value, page: 1, accountId: "" })
+              setParams({ limitStatus: value, page: 1 })
             }
           >
             <SelectTrigger selectLabel="حالة الحدود:">
@@ -94,7 +76,6 @@ export const BusinessAccountsFilters = () => {
                 contractStatus: "",
                 limitStatus: "",
                 page: 1,
-                accountId: "",
               })
             }
             className="rounded-md"

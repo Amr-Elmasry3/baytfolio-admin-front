@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { Loader2, Save } from "lucide-react";
 import { toast } from "sonner";
 import { parseApiError } from "@/shared/api/api-error";
@@ -9,14 +10,13 @@ import {
   updateCommercialAccountLimits,
   type CommercialAccount,
 } from "../api/business-accounts.api";
-import { useBusinessAccounts } from "../hooks/use-business-accounts";
 
 export const BusinessLimitsEditor = ({
   account,
 }: {
   account: CommercialAccount;
 }) => {
-  const { refetch } = useBusinessAccounts();
+  const queryClient = useQueryClient();
   const [maxRooms, setMaxRooms] = useState(String(account.maxRooms));
   const [maxPackages, setMaxPackages] = useState(String(account.maxPackages));
   const [saving, setSaving] = useState(false);
@@ -38,7 +38,12 @@ export const BusinessLimitsEditor = ({
         maxRooms: Number(maxRooms),
         maxPackages: Number(maxPackages),
       });
-      await refetch();
+      await queryClient.invalidateQueries({
+        queryKey: ["admin-commercial-account", String(account.id)],
+      });
+      await queryClient.invalidateQueries({
+        queryKey: ["admin-commercial-accounts"],
+      });
       toast.success("تم حفظ حدود الحساب بنجاح");
     } catch (error) {
       toast.error(parseApiError(error).message);

@@ -15,10 +15,15 @@
 
 ## Wired
 
-- Search, contract-status filter (all + every returned status),
-  limit-status filter (all/near limit/exceeded), account selector from
-  the returned page, results count, and server pagination (10/page).
-- Selected account header (name, contract number, contract status,
+- Accounts table (account, contract number/status, verification,
+  rooms/packages usage, contract end, details action) with search,
+  contract-status filter (all + every returned status), limit-status
+  filter (all/near limit/exceeded), results count, and server
+  pagination (10/page). Clicking a row opens the account details page
+  at `/admin/business-accounts/{id}`.
+- No documented details endpoint exists, so the details page resolves
+  the account from the commercial-accounts list response by id.
+- Details header (name, contract number, contract status,
   verified badge when verification status is approved), rooms/packages
   usage cards, and the vendor preview with contract end date and days
   remaining.
