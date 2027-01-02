@@ -2,8 +2,12 @@
 
 ## Endpoints
 
-- `GET /v1/admin/vendor-registrations?search&status&page&perPage` — list
-  (status numeric 0–7). Response: `items` + `pagination`, no `kpis`.
+- `GET /v1/admin/vendor-registrations?search&status&businessTypeId&dateFrom&page&perPage`
+  — list (status numeric 0–7; date filter sends `dateFrom` for
+  last 7/30 days). Response: `kpis` (total/new/underReview/contacted/
+  qualified/awaitingAgreement/approved/rejected/closed), `filters`
+  (`statuses` with label+count, `businessTypes` id+name), `items`,
+  `pagination`.
 - `GET /v1/admin/vendor-registrations/{id}` — details incl. `businessType`,
   `rejectionReason`, `timeline`.
 - `PATCH /v1/admin/vendor-registrations/{id}/status` — only `0` (new) and
@@ -16,19 +20,23 @@
 
 ## Wired
 
-- Table, search, status filter, pagination, total count, refresh, CSV of
-  the current page.
+- Stats counters from `kpis`; table, search, status filter (options and
+  counts from `filters.statuses`), business-type filter (options from
+  `filters.businessTypes`, sent as `businessTypeId`), date filter
+  (`dateFrom`), pagination, total count, refresh, CSV of current page.
+- Table rows have no actions (3-dots) menu; opening a request is the
+  row action.
 - Details: showroom/contact/business-type data, timeline history,
-  rejection reason, decision banner, quick status save
+  rejection reason, decision banner, copy-reference button (clipboard
+  write with fallback, success toast «تم نسخ الطلب بنجاح»), quick status save
   (new/under-review/approve/reject).
 - Setup wizard: request data prefill and final create via setup endpoint
   (contract dates/amount/limits, verification months when enabled).
 
 ## Still mock (no returned data)
 
-- Stats counters (list response has no `kpis`).
-- Date, business-type and sort filters: choosing one shows the designed
-  list on mock data (no backend params).
+- Sort oldest: backend accepts it but the effect is unconfirmed, so
+  choosing it shows the designed list on mock data.
 - Contacted/qualified/pending-agreement/closed status changes
   (backend accepts only 0/1 via status endpoint).
 - Location/legal information (not returned), owner-account fields and
@@ -42,6 +50,6 @@ never mock data.
 
 ## Backend missing
 
-- Stats `kpis`, date/business-type/sort params, location and legal
-  fields, status transitions beyond 0/1 (except approve/reject),
-  owner/legal fields in setup, draft saving.
+- Confirmed sort effect, location and legal fields, status transitions
+  beyond 0/1 (except approve/reject), owner/legal fields in setup,
+  draft saving.

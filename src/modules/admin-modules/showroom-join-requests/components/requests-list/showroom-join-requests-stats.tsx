@@ -1,17 +1,22 @@
 import { CheckCircle2, Handshake, RefreshCw, Store } from "lucide-react";
 
-import type { ShowroomJoinRequest } from "../../types/showroom-join-requests.types";
+import type {
+  JoinRequestsKpis,
+  ShowroomJoinRequest,
+} from "../../types/showroom-join-requests.types";
 
 type Props = {
   requests: ShowroomJoinRequest[];
+  kpis?: JoinRequestsKpis | null;
 };
 
-export default function ShowroomJoinRequestsStats({ requests }: Props) {
+export default function ShowroomJoinRequestsStats({ requests, kpis }: Props) {
   const stats = [
     {
       id: "new",
       title: "طلبات جديدة",
-      value: requests.filter((item) => item.status === "new").length,
+      value:
+        kpis?.new ?? requests.filter((item) => item.status === "new").length,
       description: "جديدة بانتظار المراجعة",
       badge: "جديد",
       icon: Store,
@@ -22,7 +27,9 @@ export default function ShowroomJoinRequestsStats({ requests }: Props) {
     {
       id: "under_review",
       title: "قيد المراجعة",
-      value: requests.filter((item) => item.status === "under_review").length,
+      value:
+        kpis?.underReview ??
+        requests.filter((item) => item.status === "under_review").length,
       description: "خاضعة للتقييم الأولي",
       badge: "تحت الدراسة",
       icon: RefreshCw,
@@ -33,8 +40,9 @@ export default function ShowroomJoinRequestsStats({ requests }: Props) {
     {
       id: "pending_agreement",
       title: "بانتظار الاتفاق",
-      value: requests.filter((item) => item.status === "pending_agreement")
-        .length,
+      value:
+        kpis?.awaitingAgreement ??
+        requests.filter((item) => item.status === "pending_agreement").length,
       description: "صياغة مسودة الشروط والتأهيل",
       badge: "مفاوضة",
       icon: Handshake,
@@ -45,7 +53,9 @@ export default function ShowroomJoinRequestsStats({ requests }: Props) {
     {
       id: "approved",
       title: "معتمدة لبدء التجهيز",
-      value: requests.filter((item) => item.status === "approved").length,
+      value:
+        kpis?.approved ??
+        requests.filter((item) => item.status === "approved").length,
       description: "جاهزة للتهيئة وتوقيع العقد",
       badge: "معتمد",
       icon: CheckCircle2,

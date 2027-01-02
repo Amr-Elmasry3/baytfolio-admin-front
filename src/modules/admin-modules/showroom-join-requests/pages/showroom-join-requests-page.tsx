@@ -52,7 +52,10 @@ export const ShowroomJoinRequestsPage = () => {
         </div>
       </header>
 
-      <ShowroomJoinRequestsStats requests={mockShowroomJoinRequests} />
+      <ShowroomJoinRequestsStats
+        requests={mockShowroomJoinRequests}
+        kpis={state.kpis}
+      />
       <ShowroomJoinRequestsFilters
         search={state.search}
         onSearchChange={(value) =>
@@ -75,6 +78,8 @@ export const ShowroomJoinRequestsPage = () => {
           state.setSearchParams({ sortOrder: value, page: 1 })
         }
         onReset={state.handleReset}
+        businessTypes={state.businessTypes}
+        backendStatuses={state.statusOptions}
       />
 
       {state.isLoading ? (

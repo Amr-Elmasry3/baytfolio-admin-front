@@ -3,7 +3,8 @@ import { Search } from "lucide-react";
 import { Input } from "@/shared/components/ui";
 
 import type {
-  ShowroomActivityType,
+  JoinRequestBusinessTypeOption,
+  JoinRequestStatusOption,
   ShowroomJoinRequestStatus,
 } from "../../types/showroom-join-requests.types";
 import ShowroomJoinRequestsFilterSelects from "./showroom-join-requests-filter-selects";
@@ -14,12 +15,14 @@ type Props = {
   status: string;
   onStatusChange: (value: ShowroomJoinRequestStatus | "all") => void;
   activityType: string;
-  onActivityTypeChange: (value: ShowroomActivityType | "all") => void;
+  onActivityTypeChange: (value: string) => void;
   date: string;
   onDateChange: (value: string) => void;
   sortOrder: "newest" | "oldest";
   onSortOrderChange: (value: "newest" | "oldest") => void;
   onReset: () => void;
+  businessTypes?: JoinRequestBusinessTypeOption[];
+  backendStatuses?: JoinRequestStatusOption[];
 };
 
 export default function ShowroomJoinRequestsFilters({

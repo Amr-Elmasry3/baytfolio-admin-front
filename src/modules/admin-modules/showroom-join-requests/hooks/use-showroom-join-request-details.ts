@@ -5,6 +5,8 @@ import { useNavigate } from "react-router";
 import { parseApiError } from "@/shared/api/api-error";
 import { toast } from "@/shared/lib/toast";
 
+import { copyRequestReference } from "../utils/copy-reference";
+
 import {
   fetchJoinRequest,
   updateJoinRequestStatus,
@@ -128,12 +130,7 @@ export function useShowroomJoinRequestDetails(requestId?: string) {
     historyEvents,
     rejectionEvent: historyEvents.find((e) => e.status === "rejected"),
     selectedStatusEvent: historyEvents.find((e) => e.status === selectedStatus),
-    copyReference: () => {
-      if (request)
-        return navigator.clipboard
-          ?.writeText(request.reference)
-          .catch(() => {});
-    },
+    copyReference: () => request && copyRequestReference(request.reference),
     printRequest: () => window.print(),
     goBack: () => navigate("/admin/showroom-join-requests"),
     goToSetup: () =>

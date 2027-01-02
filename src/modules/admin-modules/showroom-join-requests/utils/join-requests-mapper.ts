@@ -7,7 +7,7 @@ type RecordValue = Record<string, unknown>;
 export const record = (v: unknown): RecordValue =>
   typeof v === "object" && v !== null ? (v as RecordValue) : {};
 const text = (v: unknown): string => (typeof v === "string" ? v : "");
-const STATUS_BY_VALUE: Record<number, ShowroomJoinRequestStatus> = {
+export const STATUS_BY_VALUE: Record<number, ShowroomJoinRequestStatus> = {
   0: "new",
   1: "under_review",
   2: "approved",

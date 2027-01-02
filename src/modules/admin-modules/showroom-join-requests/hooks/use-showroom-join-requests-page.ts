@@ -16,18 +16,18 @@ export function useShowroomJoinRequestsPage() {
   const [params, setSearchParams] = useQueryStates(
     showroomJoinRequestsSearchParams,
   );
-  // Date, business-type and sort filters have no backend params yet;
-  // choosing one keeps the designed list on mock data, like the
-  // unsupported overview periods. Search/status/pagination are real.
-  const isMockFilter =
-    params.activityType !== "all" ||
-    params.date !== "all" ||
-    params.sortOrder !== "newest";
+  // Sort oldest is accepted by the backend but its effect is
+  // unconfirmed, so it stays on mock data. Search, status,
+  // business type, date and pagination are real.
+  const isMockFilter = params.sortOrder !== "newest";
+  const dateFrom = params.date;
   const query = useQuery({
     queryKey: [
       "showroom-join-requests",
       params.search,
       params.status,
+      params.activityType,
+      dateFrom,
       params.page,
       params.pageSize,
     ],
@@ -35,10 +35,12 @@ export function useShowroomJoinRequestsPage() {
       fetchJoinRequests({
         search: params.search,
         status: params.status,
+        businessTypeId: params.activityType,
+        dateFrom,
         page: params.page,
         pageSize: params.pageSize,
       }),
-    enabled: isApiConfigured && !isMockFilter,
+    enabled: isApiConfigured,
   });
 
   const mockFiltered = useMemo(
@@ -70,7 +72,10 @@ export function useShowroomJoinRequestsPage() {
     setSearchParams,
     totalCount: useMock
       ? mockShowroomJoinRequests.length
-      : (query.data?.total ?? 0),
+      : (query.data?.kpis?.total ?? query.data?.total ?? 0),
+    kpis: useMock ? null : (query.data?.kpis ?? null),
+    businessTypes: query.data?.businessTypes ?? [],
+    statusOptions: query.data?.statusOptions ?? [],
     filteredCount: useMock ? mockFiltered.length : (query.data?.total ?? 0),
     totalPages,
     safePage,

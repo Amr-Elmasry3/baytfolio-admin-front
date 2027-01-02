@@ -1,6 +1,9 @@
 import { httpClient } from "@/shared/api/http-client";
 
 import type {
+  JoinRequestBusinessTypeOption,
+  JoinRequestsKpis,
+  JoinRequestStatusOption,
   OnboardingContractData,
   ShowroomJoinRequest,
   ShowroomJoinRequestStatus,
@@ -10,16 +13,22 @@ import {
   record,
   STATUS_VALUE,
 } from "../utils/join-requests-mapper";
+import { mapJoinRequestsMeta } from "../utils/join-requests-list-mapper";
 
 export interface JoinRequestsListResult {
   items: ShowroomJoinRequest[];
   total: number;
   lastPage: number;
+  kpis: JoinRequestsKpis | null;
+  businessTypes: JoinRequestBusinessTypeOption[];
+  statusOptions: JoinRequestStatusOption[];
 }
 
 export const fetchJoinRequests = async (query: {
   search: string;
   status: string;
+  businessTypeId: string;
+  dateFrom: string;
   page: number;
   pageSize: number;
 }): Promise<JoinRequestsListResult> => {
@@ -32,6 +41,16 @@ export const fetchJoinRequests = async (query: {
     params.status =
       STATUS_VALUE[query.status as ShowroomJoinRequestStatus] ?? query.status;
   }
+  if (query.businessTypeId !== "all") {
+    params.businessTypeId = query.businessTypeId;
+  }
+  if (query.dateFrom === "last7" || query.dateFrom === "last30") {
+    params.dateFrom = new Date(
+      Date.now() - (query.dateFrom === "last7" ? 7 : 30) * 864e5,
+    )
+      .toISOString()
+      .slice(0, 10);
+  }
   const { data } = await httpClient.get("/v1/admin/vendor-registrations", {
     params,
   });
@@ -42,6 +61,7 @@ export const fetchJoinRequests = async (query: {
     items: items.map(mapJoinRequest),
     total: Number(pagination.total ?? items.length),
     lastPage: Number(pagination.lastPage ?? 1),
+    ...mapJoinRequestsMeta(payload),
   };
 };
 

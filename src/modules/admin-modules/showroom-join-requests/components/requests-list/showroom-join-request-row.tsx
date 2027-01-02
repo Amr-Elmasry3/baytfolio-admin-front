@@ -1,5 +1,4 @@
 import { TableRow, TableCell } from "@/shared/components/ui/table";
-import { MoreVertical } from "lucide-react";
 
 import { Badge, Button } from "@/shared/components/ui";
 
@@ -79,15 +78,6 @@ export default function ShowroomJoinRequestRow({
             onClick={() => onOpen(request.id)}
           >
             فتح الطلب
-          </Button>
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon"
-            aria-label={`المزيد من الإجراءات للطلب ${request.reference}`}
-            className="text-text-muted"
-          >
-            <MoreVertical size={17} />
           </Button>
         </div>
       </TableCell>

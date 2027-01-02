@@ -46,6 +46,24 @@ export type ShowroomJoinRequest = {
   legalInformation?: ShowroomJoinRequestLegalInformation;
 };
 
+export type JoinRequestsKpis = {
+  total: number;
+  new: number;
+  underReview: number;
+  contacted: number;
+  qualified: number;
+  awaitingAgreement: number;
+  approved: number;
+  rejected: number;
+  closed: number;
+};
+export type JoinRequestBusinessTypeOption = { id: string; name: string };
+export type JoinRequestStatusOption = {
+  value: ShowroomJoinRequestStatus;
+  label: string;
+  count: number;
+};
+
 export type OnboardingOwnerData = {
   name: string;
   email: string;

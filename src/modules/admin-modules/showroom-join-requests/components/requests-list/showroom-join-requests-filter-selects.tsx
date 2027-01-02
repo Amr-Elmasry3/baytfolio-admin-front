@@ -4,7 +4,8 @@ import { Button } from "@/shared/components/ui";
 
 import { useJoinRequestFilterOptions } from "../../hooks/use-join-request-filter-options";
 import type {
-  ShowroomActivityType,
+  JoinRequestBusinessTypeOption,
+  JoinRequestStatusOption,
   ShowroomJoinRequestStatus,
 } from "../../types/showroom-join-requests.types";
 import JoinRequestFilterSelect from "./join-request-filter-select";
@@ -13,12 +14,14 @@ interface FilterSelectsProps {
   status: string;
   onStatusChange: (value: ShowroomJoinRequestStatus | "all") => void;
   activityType: string;
-  onActivityTypeChange: (value: ShowroomActivityType | "all") => void;
+  onActivityTypeChange: (value: string) => void;
   date: string;
   onDateChange: (value: string) => void;
   sortOrder: "newest" | "oldest";
   onSortOrderChange: (value: "newest" | "oldest") => void;
   onReset: () => void;
+  businessTypes?: JoinRequestBusinessTypeOption[];
+  backendStatuses?: JoinRequestStatusOption[];
 }
 
 export default function ShowroomJoinRequestsFilterSelects({
@@ -31,9 +34,11 @@ export default function ShowroomJoinRequestsFilterSelects({
   sortOrder,
   onSortOrderChange,
   onReset,
+  businessTypes,
+  backendStatuses,
 }: FilterSelectsProps) {
   const { statusOptions, activityOptions, dateOptions, sortOptions } =
-    useJoinRequestFilterOptions();
+    useJoinRequestFilterOptions(businessTypes, backendStatuses);
 
   return (
     <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 xl:flex xl:flex-1">
@@ -50,9 +55,7 @@ export default function ShowroomJoinRequestsFilterSelects({
         ariaLabel="نوع النشاط"
         value={activityType}
         options={activityOptions}
-        onChange={(value) =>
-          onActivityTypeChange(value as ShowroomActivityType | "all")
-        }
+        onChange={(value) => onActivityTypeChange(value)}
       />
 
       <JoinRequestFilterSelect
