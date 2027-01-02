@@ -19,18 +19,10 @@ export function useUsersList() {
     setUsersSearchParams,
   ] = useQueryStates(usersSearchParams);
 
-  // Sort oldest, Apple, pending-deletion and deleted are UI-only:
-  // live-tested values are ignored or undocumented, so they never
-  // replace the real list with mock data.
+  // Sort oldest is UI-only: live-tested values are ignored, so
+  // it never replaces the real list with mock data.
   const query = useQuery({
-    queryKey: [
-      "admin-users",
-      search,
-      status === "active" || status === "suspended" ? status : "all",
-      loginMethod === "apple" ? "all" : loginMethod,
-      page,
-      pageSize,
-    ],
+    queryKey: ["admin-users", search, status, loginMethod, page, pageSize],
     queryFn: () => fetchUsers({ search, status, loginMethod, page, pageSize }),
     enabled: isApiConfigured,
   });
@@ -102,7 +94,7 @@ export function useUsersList() {
         loginMethod: "all",
         sortOrder: "newest",
         page: 1,
-        pageSize: 20,
+        pageSize: 10,
       }),
     onExportCsv: () => exportUsersCsv(paginatedUsers),
   };

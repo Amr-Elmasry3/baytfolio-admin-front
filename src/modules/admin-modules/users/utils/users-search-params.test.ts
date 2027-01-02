@@ -29,7 +29,7 @@ describe("usersSearchParams & clampUsersPage", () => {
   it("uses safe defaults for invalid values and clamps out-of-range pages", () => {
     expect(usersSearchParams.page.parseServerSide("0")).toBe(1);
     expect(usersSearchParams.page.parseServerSide("-1")).toBe(1);
-    expect(usersSearchParams.pageSize.parseServerSide("15")).toBe(20);
+    expect(usersSearchParams.pageSize.parseServerSide("15")).toBe(10);
     expect(clampUsersPage(999, 3)).toBe(3);
     expect(clampUsersPage(999, 0)).toBe(1);
   });

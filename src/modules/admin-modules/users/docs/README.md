@@ -3,7 +3,8 @@
 ## Endpoints (live-tested 2027-01-02)
 
 - `GET /v1/admin/users` — returns `kpis`, `items`, `pagination`.
-  Search, `page`/`perPage`, `status=1` (نشط), `status=3` (محظور),
+  Search, `page`/`perPage`, `status=0` (غير نشط), `status=1` (نشط),
+  `status=3` (محظور),
   and `authMethod=google|phone_password` filter correctly.
 - `GET /v1/admin/users/{id}` — account, auth method, and status with
   `label`, `description`, `isBlocked`, `canBlock`. Unknown id: 404.
@@ -16,8 +17,9 @@
 ## Wired
 
 - Stats cards from `kpis`: total, active (with computed percentage),
-  blocked. Deletion-request card shows «—» (no counter returned).
-- Table, search, status filter (نشط/محظور), login-method filter
+  blocked, and deletion requests from `kpis.inactive` (confirmed
+  meaning). Pagination defaults to 10 per page (10/20/50 selectable).
+- Table, search, status filter (نشط/غير نشط/محظور), login-method filter
   (الهاتف وكلمة المرور/Google), server pagination, CSV of the
   current page, row navigation to `/admin/users/{id}`.
 - Details page cards from the details response; block button sends
@@ -28,6 +30,3 @@
 ## UI only (detached from mock data, real list stays)
 
 - Sort oldest: sort values are ignored live.
-- Login method Apple: value is ignored live.
-- Status طلب حذف / محذوف: no documented status values.
-- Deletion-request stats counter: not returned in `kpis`.

@@ -32,19 +32,17 @@ export const usersSearchParams = {
   status: parseAsStringEnum([
     "all",
     "active",
+    "inactive",
     "suspended",
-    "pending_deletion",
-    "deleted",
   ]).withDefault("all"),
   loginMethod: parseAsStringEnum([
     "all",
     "phone_password",
     "google",
-    "apple",
   ]).withDefault("all"),
   sortOrder: parseAsStringEnum(["newest", "oldest"]).withDefault("newest"),
   page: parseAsPositiveInteger.withDefault(1),
-  pageSize: parseAsPageSize.withDefault(20),
+  pageSize: parseAsPageSize.withDefault(10),
 };
 
 export function clampUsersPage(page: number, totalPages: number): number {

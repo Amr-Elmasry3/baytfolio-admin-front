@@ -25,12 +25,11 @@ export const fetchUsers = async (query: {
     perPage: query.pageSize,
   };
   if (query.search.trim()) params.search = query.search.trim();
-  // Live-tested 2027-01-02: status 1=نشط, 3=محظور filter correctly.
-  // pending_deletion/deleted have no documented values: UI-only.
+  // Live-tested 2027-01-02: status 0=غير نشط, 1=نشط, 3=محظور.
+  if (query.status === "inactive") params.status = 0;
   if (query.status === "active") params.status = 1;
   if (query.status === "suspended") params.status = 3;
-  // Live-tested: authMethod google/phone_password filter correctly;
-  // apple is ignored, so it stays UI-only.
+  // Live-tested: authMethod google/phone_password filter correctly.
   if (query.loginMethod === "google" || query.loginMethod === "phone_password")
     params.authMethod = query.loginMethod;
 
@@ -48,8 +47,8 @@ export const fetchUsers = async (query: {
           totalUsers: num(kpis.total),
           activeUsers: num(kpis.active),
           suspendedUsers: num(kpis.blocked),
-          // No deletion-request counter is returned.
-          pendingDeletionUsers: null,
+          // kpis.inactive is the deletion-request counter (confirmed).
+          pendingDeletionUsers: num(kpis.inactive),
         }
       : null,
   };
