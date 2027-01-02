@@ -32,10 +32,13 @@
   disabled at reduced opacity until any of the three prices changes,
   then enables at full opacity; while saving it is disabled and shows
   «جاري حفظ التعديلات...» with a spinner.
+- Export-log button downloads the current page rows as a frontend CSV
+  file, for active promotions or promotion requests depending on the
+  open tab.
 - Empty returned list shows «لا يوجد حاليًا»; absent values «—».
 
 ## UI only
 
-- Export-log button and site-preview button show «غير متاح حاليًا»;
-  no documented endpoints for them.
+- Site-preview button shows «غير متاح حاليًا»; no preview link is
+  returned in the details response.
 - Status filter on the active tab (ignored live).
