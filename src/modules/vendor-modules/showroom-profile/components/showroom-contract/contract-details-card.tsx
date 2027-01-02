@@ -1,20 +1,58 @@
 import { SectionCard } from "../../atoms/section-card";
 
-import { FileText } from "lucide-react";
+import { Calendar, FileText, Hourglass, Wallet } from "lucide-react";
 
-import { contractData, contractStats } from "../../data/contract.data";
+import type { ShowroomContract } from "../../types/showroom-profile.types";
 
-export const ContractDetailsCard = () => {
+interface ContractDetailsCardProps {
+  contract: ShowroomContract;
+}
+
+export const ContractDetailsCard = ({ contract }: ContractDetailsCardProps) => {
+  const stats = [
+    {
+      key: "start",
+      label: "تاريخ بداية العقد",
+      value: contract.startDate,
+      icon: Calendar,
+    },
+    {
+      key: "end",
+      label: "تاريخ نهاية العقد",
+      value: contract.endDate,
+      icon: Calendar,
+    },
+    {
+      key: "remaining",
+      label: "المدة المتبقية",
+      value:
+        contract.remainingDays === null
+          ? "—"
+          : `متبقي ${contract.remainingDays} يومًا`,
+      icon: Hourglass,
+    },
+    {
+      key: "value",
+      label: "قيمة العقد",
+      value:
+        contract.value === null
+          ? "—"
+          : `${contract.value.toLocaleString("en-US")} ج.م`,
+      caption: "قيمة الاشتراك السنوي التعاقدي",
+      icon: Wallet,
+    },
+  ];
+
   return (
     <SectionCard
       icon={FileText}
       title="بيانات العقد"
       description="تفاصيل وبيانات العقد التجاري الساري مع منصة BaytFolio."
-      badge={contractData.stateLabel}
+      badge={contract.stateLabel}
       badgeClassName="bg-success/10 text-success"
     >
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        {contractStats.map((stat) => {
+        {stats.map((stat) => {
           const Icon = stat.icon;
 
           return (
@@ -31,7 +69,7 @@ export const ContractDetailsCard = () => {
                 {stat.value}
               </p>
 
-              {stat.caption && (
+              {"caption" in stat && stat.caption && (
                 <p className="mt-1 text-[11px] text-text-secondary">
                   {stat.caption}
                 </p>

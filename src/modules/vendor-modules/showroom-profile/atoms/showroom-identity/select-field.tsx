@@ -25,6 +25,7 @@ interface SelectFieldProps<TFieldValues extends FieldValues> {
   label: string;
   helper?: string;
   options: { value: string; label: string }[];
+  disabled?: boolean;
 }
 
 export const SelectField = <TFieldValues extends FieldValues>({
@@ -33,6 +34,7 @@ export const SelectField = <TFieldValues extends FieldValues>({
   label,
   helper,
   options,
+  disabled,
 }: SelectFieldProps<TFieldValues>) => {
   return (
     <Controller
@@ -45,7 +47,11 @@ export const SelectField = <TFieldValues extends FieldValues>({
             <span className="text-destructive">*</span>
           </FieldLabel>
 
-          <Select value={field.value} onValueChange={field.onChange}>
+          <Select
+            value={field.value}
+            onValueChange={field.onChange}
+            disabled={disabled}
+          >
             <SelectTrigger id={field.name} aria-invalid={fieldState.invalid}>
               <SelectValue />
             </SelectTrigger>

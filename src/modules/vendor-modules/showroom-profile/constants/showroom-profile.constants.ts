@@ -15,3 +15,5 @@ export const showroomTabs: ShowroomTab[] = [
 ];
 
 export const showroomIdentityFormId = "showroom-identity-form";
+
+export const aboutMaxLength = 500;

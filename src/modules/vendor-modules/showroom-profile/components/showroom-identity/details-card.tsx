@@ -7,18 +7,16 @@ import { Store } from "lucide-react";
 
 import type { Control } from "react-hook-form";
 
-import {
-  aboutMaxLength,
-  activityTypeOptions,
-} from "../../data/showroom-identity.data";
+import { aboutMaxLength } from "../../constants/showroom-profile.constants";
 
 import type { ShowroomIdentityValues } from "../../types/showroom-profile.types";
 
 interface DetailsCardProps {
   control: Control<ShowroomIdentityValues>;
+  activityLabel: string;
 }
 
-export const DetailsCard = ({ control }: DetailsCardProps) => {
+export const DetailsCard = ({ control, activityLabel }: DetailsCardProps) => {
   return (
     <SectionCard
       icon={Store}
@@ -32,7 +30,10 @@ export const DetailsCard = ({ control }: DetailsCardProps) => {
           control={control}
           name="activityType"
           label="نوع النشاط"
-          options={activityTypeOptions}
+          options={[
+            { value: activityLabel || "—", label: activityLabel || "—" },
+          ]}
+          disabled
         />
       </div>
 

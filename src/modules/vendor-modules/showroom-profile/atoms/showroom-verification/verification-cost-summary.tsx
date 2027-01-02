@@ -1,11 +1,12 @@
 interface VerificationCostSummaryProps {
-  monthlyPrice: number;
+  monthlyPrice: number | null;
   durationLabel: string;
   months: number;
-  total: number;
+  total: number | null;
 }
 
-const formatPrice = (value: number) => `${value.toLocaleString("en-US")} ج.م`;
+const formatPrice = (value: number | null) =>
+  value === null ? "—" : `${value.toLocaleString("en-US")} ج.م`;
 
 export const VerificationCostSummary = ({
   monthlyPrice,

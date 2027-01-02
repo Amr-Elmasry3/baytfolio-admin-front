@@ -2,12 +2,17 @@ import { SectionCard } from "../../atoms/section-card";
 
 import { BadgeCheck, Calendar, Wallet } from "lucide-react";
 
-import { verificationActive } from "../../data/verification.data";
+import type { ShowroomVerification } from "../../types/showroom-profile.types";
+
+interface VerifiedStatusProps {
+  verification: ShowroomVerification;
+}
 import { verificationStatusPresentation } from "../../constants/verification.constants";
 
-const formatPrice = (value: number) => `${value.toLocaleString("en-US")} ج.م`;
+const formatPrice = (value: number | null) =>
+  value === null ? "—" : `${value.toLocaleString("en-US")} ج.م`;
 
-export const VerifiedStatus = () => {
+export const VerifiedStatus = ({ verification }: VerifiedStatusProps) => {
   const presentation = verificationStatusPresentation.verified;
 
   return (
@@ -24,7 +29,7 @@ export const VerifiedStatus = () => {
             تاريخ بداية التوثيق
           </p>
           <p className="mt-1.5 text-base font-bold text-text-primary">
-            {verificationActive.startDate}
+            {verification.startDate}
           </p>
         </div>
 
@@ -34,7 +39,7 @@ export const VerifiedStatus = () => {
             تاريخ نهاية التوثيق
           </p>
           <p className="mt-1.5 text-base font-bold text-text-primary">
-            {verificationActive.endDate}
+            {verification.endDate}
           </p>
         </div>
 
@@ -44,7 +49,7 @@ export const VerifiedStatus = () => {
             المبلغ المدفوع
           </p>
           <p className="mt-1.5 text-base font-bold text-text-primary">
-            {formatPrice(verificationActive.paidAmount)}
+            {formatPrice(verification.paidAmount)}
           </p>
         </div>
       </div>

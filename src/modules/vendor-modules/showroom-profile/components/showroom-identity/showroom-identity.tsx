@@ -10,19 +10,32 @@ import type { ShowroomIdentityValues } from "../../types/showroom-profile.types"
 
 interface ShowroomIdentityProps {
   form: UseFormReturn<ShowroomIdentityValues>;
-  onSubmit: () => void;
+  onSubmit: (values: ShowroomIdentityValues) => void;
+  activityLabel: string;
+  logo: string | null;
+  coverImage: string | null;
 }
 
-export const ShowroomIdentity = ({ form, onSubmit }: ShowroomIdentityProps) => {
+export const ShowroomIdentity = ({
+  form,
+  onSubmit,
+  activityLabel,
+  logo,
+  coverImage,
+}: ShowroomIdentityProps) => {
   return (
     <form
       id={showroomIdentityFormId}
       onSubmit={form.handleSubmit(onSubmit)}
       className="flex flex-col gap-4"
     >
-      <MediaCard />
+      <MediaCard
+        logo={logo}
+        coverImage={coverImage}
+        showroomName={form.getValues("showroomName")}
+      />
 
-      <DetailsCard control={form.control} />
+      <DetailsCard control={form.control} activityLabel={activityLabel} />
 
       <ContactCard control={form.control} />
     </form>

@@ -4,24 +4,33 @@ import { SectionCard } from "../../atoms/section-card";
 import { VerificationCostSummary } from "../../atoms/showroom-verification/verification-cost-summary";
 import { VerificationPlanCard } from "../../atoms/showroom-verification/verification-plan-card";
 
-import { Info, ShieldCheck } from "lucide-react";
+import { Info, Loader2, ShieldCheck } from "lucide-react";
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, useForm } from "react-hook-form";
 
-import {
-  verificationMonthlyPrice,
-  verificationPlans,
-} from "../../data/verification.data";
+import { verificationPlans } from "../../constants/verification.constants";
 import { verificationStatusPresentation } from "../../constants/verification.constants";
 import {
   verificationRequestSchema,
   type VerificationRequestValues,
 } from "../../schemas/verification.schema";
 
+import type { ShowroomVerification } from "../../types/showroom-profile.types";
+
+interface UnverifiedStatusProps {
+  verification: ShowroomVerification;
+  isApplying: boolean;
+  onApply: (month: number) => void;
+}
+
 const verificationFormId = "verification-request-form";
 
-export const UnverifiedStatus = () => {
+export const UnverifiedStatus = ({
+  verification,
+  isApplying,
+  onApply,
+}: UnverifiedStatusProps) => {
   const form = useForm<VerificationRequestValues>({
     resolver: zodResolver(verificationRequestSchema),
     defaultValues: {
@@ -35,7 +44,8 @@ export const UnverifiedStatus = () => {
   const customMonths = form.watch("customMonths");
   const plan = verificationPlans.find((item) => item.key === selectedPlan);
   const months = plan?.months ?? customMonths;
-  const total = months * verificationMonthlyPrice;
+  const monthlyPrice = verification.monthlyPrice;
+  const total = monthlyPrice === null ? null : months * monthlyPrice;
 
   const durationLabel =
     plan?.key === "custom"
@@ -54,7 +64,10 @@ export const UnverifiedStatus = () => {
         <h3 className="text-sm font-bold text-text-primary">
           تحديد مدة التوثيق المطلوبة
         </h3>
-        <form id={verificationFormId} onSubmit={form.handleSubmit(() => {})}>
+        <form
+          id={verificationFormId}
+          onSubmit={form.handleSubmit(() => onApply(months))}
+        >
           <Controller
             control={form.control}
             name="plan"
@@ -73,6 +86,11 @@ export const UnverifiedStatus = () => {
                       plan={item}
                       selected={field.value === item.key}
                       customMonths={customMonths}
+                      price={
+                        monthlyPrice === null || item.months === null
+                          ? null
+                          : item.months * monthlyPrice
+                      }
                       onCustomMonthsChange={(months) =>
                         form.setValue("customMonths", months, {
                           shouldDirty: true,
@@ -92,15 +110,19 @@ export const UnverifiedStatus = () => {
 
       <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl bg-background p-4">
         <VerificationCostSummary
-          monthlyPrice={verificationMonthlyPrice}
+          monthlyPrice={monthlyPrice}
           durationLabel={durationLabel}
           months={months}
           total={total}
         />
 
-        <BtnV2 type="submit" form={verificationFormId}>
-          <ShieldCheck className="size-4" />
-          طلب توثيق الحساب
+        <BtnV2 type="submit" form={verificationFormId} disabled={isApplying}>
+          {isApplying ? (
+            <Loader2 className="size-4 animate-spin" />
+          ) : (
+            <ShieldCheck className="size-4" />
+          )}
+          {isApplying ? "جاري إرسال الطلب..." : "طلب توثيق الحساب"}
         </BtnV2>
       </div>
 

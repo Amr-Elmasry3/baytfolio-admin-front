@@ -1,12 +1,18 @@
 import { ContractDetailsCard } from "./contract-details-card";
 import { ContractUsageCard } from "./contract-usage-card";
 
-export const ShowroomContract = () => {
+import type { ShowroomContract as Contract } from "../../types/showroom-profile.types";
+
+interface ShowroomContractProps {
+  contract: Contract;
+}
+
+export const ShowroomContract = ({ contract }: ShowroomContractProps) => {
   return (
     <div className="flex flex-col gap-4">
-      <ContractDetailsCard />
+      <ContractDetailsCard contract={contract} />
 
-      <ContractUsageCard />
+      <ContractUsageCard usage={contract.usage} />
     </div>
   );
 };

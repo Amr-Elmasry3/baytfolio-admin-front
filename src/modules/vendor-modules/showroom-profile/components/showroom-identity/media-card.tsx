@@ -1,9 +1,21 @@
 import { BtnV2 } from "@/shared/components/common";
+import { toast } from "@/shared/lib/toast";
 import { SectionCard } from "../../atoms/section-card";
 
 import { Image, ImagePlus, Upload } from "lucide-react";
 
-export const MediaCard = () => {
+interface MediaCardProps {
+  logo: string | null;
+  coverImage: string | null;
+  showroomName: string;
+}
+
+export const MediaCard = ({
+  logo,
+  coverImage,
+  showroomName,
+}: MediaCardProps) => {
+  const unavailable = () => toast.error("تغيير الصورة غير متاح حاليًا");
   return (
     <SectionCard
       icon={Image}
@@ -20,22 +32,38 @@ export const MediaCard = () => {
             </p>
           </div>
 
-          <BtnV2 variant="white" size="sm">
+          <BtnV2 variant="white" size="sm" type="button" onClick={unavailable}>
             <Upload className="size-4" />
             تغيير صورة الغلاف
           </BtnV2>
         </div>
 
-        <div className="mt-3 flex min-h-52 items-center justify-center rounded-xl border border-border-divider bg-background">
-          <div className="flex flex-col items-center gap-2 text-text-secondary">
-            <ImagePlus className="size-8" />
-
-            <span className="text-xs">صورة الغلاف الحالية</span>
-          </div>
+        <div className="mt-3 flex min-h-52 items-center justify-center overflow-hidden rounded-xl border border-border-divider bg-background">
+          {coverImage ? (
+            <img
+              src={coverImage}
+              alt="صورة الغلاف الحالية"
+              className="h-52 w-full object-cover"
+            />
+          ) : (
+            <div className="flex flex-col items-center gap-2 text-text-secondary">
+              <ImagePlus className="size-8" />
+              <span className="text-xs">لا يوجد حاليًا</span>
+            </div>
+          )}
         </div>
 
         <div className="mt-3 flex justify-end">
-          <BtnV2 variant="white" size="sm">
+          <BtnV2
+            variant="white"
+            size="sm"
+            type="button"
+            onClick={() =>
+              coverImage
+                ? window.open(coverImage, "_blank", "noopener")
+                : toast.error("معاينة الغلاف غير متاحة حاليًا")
+            }
+          >
             معاينة الغلاف الحالي
           </BtnV2>
         </div>
@@ -51,17 +79,21 @@ export const MediaCard = () => {
 
         <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border-divider bg-background p-4">
           <div className="flex items-center gap-3">
-            <span className="flex size-14 min-w-14 flex-col items-center justify-center rounded-xl bg-brand-navy text-brand-gold">
-              <span className="text-base font-bold leading-4">TF</span>
-
-              <span className="text-[9px] font-semibold tracking-wider">
-                TRACK
+            {logo ? (
+              <img
+                src={logo}
+                alt="شعار المعرض"
+                className="size-14 min-w-14 rounded-xl object-cover"
+              />
+            ) : (
+              <span className="flex size-14 min-w-14 items-center justify-center rounded-xl bg-brand-navy text-brand-gold">
+                <ImagePlus className="size-6" />
               </span>
-            </span>
+            )}
 
             <div>
               <p className="text-sm font-bold text-text-primary">
-                شعار Track Furniture
+                شعار {showroomName || "المعرض"}
               </p>
 
               <p className="mt-0.5 text-xs text-text-secondary">
@@ -70,7 +102,7 @@ export const MediaCard = () => {
             </div>
           </div>
 
-          <BtnV2 variant="white" size="sm">
+          <BtnV2 variant="white" size="sm" type="button" onClick={unavailable}>
             <Upload className="size-4" />
             تغيير الشعار
           </BtnV2>

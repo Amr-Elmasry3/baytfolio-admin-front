@@ -2,15 +2,17 @@ import { SectionCard } from "../../atoms/section-card";
 
 import { BadgeCheck, Calendar, Info, Wallet } from "lucide-react";
 
-import {
-  verificationMonthlyPrice,
-  verificationRequest,
-} from "../../data/verification.data";
+import type { ShowroomVerification } from "../../types/showroom-profile.types";
+
+interface UnderReviewStatusProps {
+  verification: ShowroomVerification;
+}
 import { verificationStatusPresentation } from "../../constants/verification.constants";
 
-const formatPrice = (value: number) => `${value.toLocaleString("en-US")} ج.م`;
+const formatPrice = (value: number | null) =>
+  value === null ? "—" : `${value.toLocaleString("en-US")} ج.م`;
 
-export const UnderReviewStatus = () => {
+export const UnderReviewStatus = ({ verification }: UnderReviewStatusProps) => {
   const presentation = verificationStatusPresentation["under-review"];
 
   return (
@@ -28,10 +30,7 @@ export const UnderReviewStatus = () => {
             تاريخ تقديم الطلب
           </p>
           <p className="my-2 text-xl font-extrabold text-text-primary">
-            {verificationRequest.submittedDate}
-          </p>
-          <p className="text-[11px] text-text-secondary">
-            {verificationRequest.submittedDateShort}
+            {verification.submittedDate}
           </p>
         </div>
 
@@ -41,7 +40,7 @@ export const UnderReviewStatus = () => {
             سعر التوثيق الشهري
           </p>
           <p className="my-2 text-xl font-extrabold text-text-primary">
-            {formatPrice(verificationMonthlyPrice)}{" "}
+            {formatPrice(verification.monthlyPrice)}{" "}
             <span className="text-xs font-medium text-text-secondary">
               / شهريًا
             </span>
@@ -57,9 +56,7 @@ export const UnderReviewStatus = () => {
           <Info className="size-4 min-w-4" />
           سيتم تحديث حالة التوثيق بعد مراجعة الطلب.
         </p>
-        <span className="font-mono">
-          SEC-ID: #{verificationRequest.securityId}
-        </span>
+        <span className="font-mono">SEC-ID: #{verification.securityId}</span>
       </div>
     </SectionCard>
   );

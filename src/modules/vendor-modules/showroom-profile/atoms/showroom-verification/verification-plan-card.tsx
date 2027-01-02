@@ -3,12 +3,13 @@ import { BtnV2 } from "@/shared/components/common";
 
 import { Minus, Plus } from "lucide-react";
 
-import type { VerificationPlan } from "../../data/verification.data";
+import type { VerificationPlan } from "../../constants/verification.constants";
 
 interface VerificationPlanCardProps {
   plan: VerificationPlan;
   selected: boolean;
   customMonths: number;
+  price: number | null;
   onCustomMonthsChange: (months: number) => void;
 }
 
@@ -16,6 +17,7 @@ export const VerificationPlanCard = ({
   plan,
   selected,
   customMonths,
+  price,
   onCustomMonthsChange,
 }: VerificationPlanCardProps) => {
   const isCustom = plan.key === "custom";
@@ -80,14 +82,12 @@ export const VerificationPlanCard = ({
           </BtnV2>
         </span>
       ) : (
-        plan.price !== null && (
-          <span className="border-t border-border-divider pt-3">
-            <span className="text-xs text-text-secondary">المبلغ</span>
-            <span className="mt-0.5 block text-lg font-bold text-text-primary">
-              {plan.price.toLocaleString("en-US")} ج.م
-            </span>
+        <span className="border-t border-border-divider pt-3">
+          <span className="text-xs text-text-secondary">المبلغ</span>
+          <span className="mt-0.5 block text-lg font-bold text-text-primary">
+            {price === null ? "—" : `${price.toLocaleString("en-US")} ج.م`}
           </span>
-        )
+        </span>
       )}
     </label>
   );

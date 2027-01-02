@@ -2,16 +2,32 @@ import { UnderReviewStatus } from "./under-review-status";
 import { UnverifiedStatus } from "./unverified-status";
 import { VerifiedStatus } from "./verified-status";
 
-import { verificationStatus } from "../../data/verification.data";
+import type { ShowroomVerification } from "../../types/showroom-profile.types";
 
-export const VerificationStatusCard = () => {
-  if (verificationStatus === "under-review") {
-    return <UnderReviewStatus />;
+interface VerificationStatusCardProps {
+  verification: ShowroomVerification;
+  isApplying: boolean;
+  onApply: (month: number) => void;
+}
+
+export const VerificationStatusCard = ({
+  verification,
+  isApplying,
+  onApply,
+}: VerificationStatusCardProps) => {
+  if (verification.status === "under-review") {
+    return <UnderReviewStatus verification={verification} />;
   }
 
-  if (verificationStatus === "verified") {
-    return <VerifiedStatus />;
+  if (verification.status === "verified") {
+    return <VerifiedStatus verification={verification} />;
   }
 
-  return <UnverifiedStatus />;
+  return (
+    <UnverifiedStatus
+      verification={verification}
+      isApplying={isApplying}
+      onApply={onApply}
+    />
+  );
 };
