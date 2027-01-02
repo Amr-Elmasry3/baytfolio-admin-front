@@ -18,6 +18,7 @@ interface Props {
   steps: readonly WorkflowStepItem[];
   onSaveStatus: () => void;
   isSavingStatus: boolean;
+  isDecided: boolean;
 }
 
 export default function RequestWorkflowCard({
@@ -31,6 +32,7 @@ export default function RequestWorkflowCard({
   steps,
   onSaveStatus,
   isSavingStatus,
+  isDecided,
 }: Props) {
   const description = isRejected
     ? "تم إيقاف المعالجة"
@@ -59,6 +61,7 @@ export default function RequestWorkflowCard({
         onInternalNoteChange={onInternalNoteChange}
         onSave={onSaveStatus}
         isSaving={isSavingStatus}
+        isDecided={isDecided}
       />
     </section>
   );

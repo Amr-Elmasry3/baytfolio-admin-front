@@ -76,6 +76,7 @@ export const ShowroomJoinRequestDetailsPage = () => {
             steps={state.progressSteps}
             onSaveStatus={state.saveStatus}
             isSavingStatus={state.isSavingStatus}
+            isDecided={state.isDecided}
           />
           <RequestHistoryCard events={state.historyEvents} />
         </aside>

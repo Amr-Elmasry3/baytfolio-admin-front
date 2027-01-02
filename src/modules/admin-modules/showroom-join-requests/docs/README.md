@@ -36,6 +36,11 @@
   write with fallback, success toast «تم نسخ الطلب بنجاح»), quick status save for every status
   (new/under-review/contacted/qualified/pending-agreement/closed via
   the status endpoint, approve/reject via their dedicated endpoints).
+  Once a request is decided (approved or rejected), the backend
+  refuses further status changes («لا يمكن عمل تعديل لطلب تم حسمه
+  مسبقًا»), so the status selector, note and save button are disabled
+  with an explanatory note and no request is sent; any backend error
+  message is still shown as a toast.
 - Approved-request owner account and created showroom shown in the
   details info card; owner step email prefills from `vendorAccount`.
 - Setup wizard: request data prefill and final create via setup endpoint

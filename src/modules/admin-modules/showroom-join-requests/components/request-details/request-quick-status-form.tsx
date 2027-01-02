@@ -23,6 +23,7 @@ interface Props {
   onInternalNoteChange: (note: string) => void;
   onSave: () => void;
   isSaving: boolean;
+  isDecided: boolean;
 }
 
 export default function RequestQuickStatusForm({
@@ -32,6 +33,7 @@ export default function RequestQuickStatusForm({
   onInternalNoteChange,
   onSave,
   isSaving,
+  isDecided,
 }: Props) {
   return (
     <div className="rounded-lg border border-border-subtle bg-background p-3">
@@ -39,6 +41,7 @@ export default function RequestQuickStatusForm({
         تحديث حالة الطلب السريع
       </h3>
       <Select
+        disabled={isDecided}
         value={selectedStatus}
         onValueChange={(value) =>
           onStatusChange(value as ShowroomJoinRequestStatus)
@@ -56,6 +59,7 @@ export default function RequestQuickStatusForm({
         </SelectContent>
       </Select>
       <Textarea
+        disabled={isDecided}
         value={internalNote}
         onChange={(e) => onInternalNoteChange(e.target.value)}
         rows={3}
@@ -64,13 +68,18 @@ export default function RequestQuickStatusForm({
       />
       <Button
         type="button"
-        disabled={isSaving}
+        disabled={isSaving || isDecided}
         onClick={onSave}
         className="mt-3 h-10 w-full gap-2 bg-primary text-primary-foreground"
       >
         <RefreshCw size={15} />
         {isSaving ? "جاري الحفظ..." : "حفظ تحديث الحالة"}
       </Button>
+      {isDecided ? (
+        <p className="mt-3 text-xs leading-5 text-text-secondary">
+          تم حسم هذا الطلب مسبقًا، ولا يمكن تعديل حالته.
+        </p>
+      ) : null}
     </div>
   );
 }

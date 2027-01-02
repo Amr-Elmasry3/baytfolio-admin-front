@@ -42,7 +42,11 @@ export function useShowroomJoinRequestDetails(requestId?: string) {
     retry: false,
   });
 
-  const selectedStatus = statusOverride ?? request?.status ?? "new";
+  const isDecided =
+    request?.status === "approved" || request?.status === "rejected";
+  const selectedStatus = isDecided
+    ? request.status
+    : (statusOverride ?? request?.status ?? "new");
 
   const mutation = useMutation({
     mutationFn: () => {
@@ -66,6 +70,10 @@ export function useShowroomJoinRequestDetails(requestId?: string) {
 
   const saveStatus = () => {
     if (!request || mutation.isPending) return;
+    if (isDecided) {
+      toast.info("لا يمكن تعديل حالة طلب تم حسمه مسبقًا");
+      return;
+    }
     if (!isApiConfigured) {
       toast.info("الاتصال بالـ backend غير مهيأ حاليًا");
       return;
@@ -98,6 +106,7 @@ export function useShowroomJoinRequestDetails(requestId?: string) {
     internalNote,
     setInternalNote,
     saveStatus,
+    isDecided,
     isSavingStatus: mutation.isPending,
     isRejected,
     isApproved,
