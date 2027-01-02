@@ -28,7 +28,10 @@ export const useRooms = () => {
     queryFn: fetchRoomCategories,
   });
   const invalidate = () =>
-    void queryClient.invalidateQueries({ queryKey: ["vendor-rooms"] });
+    void queryClient.invalidateQueries({
+      queryKey: ["vendor-rooms"],
+      refetchType: "all",
+    });
   const statusMutation = useMutation({
     mutationFn: ({ id, published }: { id: string; published: boolean }) =>
       setRoomStatus(id, published),

@@ -56,14 +56,18 @@ export const PriceRoomStep = ({
             helper="هذا هو السعر الأساسي الذي سيدفعه المشتري عبر منصة بيت فوليو شامل الضريبة."
           />
           <DiscountTypeField control={form.control} />
-          <TextField
-            control={form.control}
-            name="discountValue"
-            label="قيمة الخصم"
-            required
-            numeric
-            endAddon={<span className="text-xs text-text-secondary">ج.م</span>}
-          />
+          {values.discountType !== "none" && (
+            <TextField
+              control={form.control}
+              name="discountValue"
+              label="قيمة الخصم"
+              required
+              numeric
+              endAddon={
+                <span className="text-xs text-text-secondary">ج.م</span>
+              }
+            />
+          )}
           <p className="flex flex-wrap items-center gap-2 rounded-xl bg-background px-4 py-3 text-sm text-text-secondary">
             <Tag className="size-4 text-brand-gold" />
             السعر قبل الخصم:

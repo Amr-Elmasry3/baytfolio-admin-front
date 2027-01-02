@@ -30,7 +30,14 @@ export const RoomImagesCard = ({
         </span>
       }
     >
-      <label className="flex cursor-pointer flex-col items-center rounded-xl border border-dashed border-border bg-background/60 px-5 py-8 text-center">
+      <label
+        className="flex cursor-pointer flex-col items-center rounded-xl border border-dashed border-border bg-background/60 px-5 py-8 text-center"
+        onDragOver={(event) => event.preventDefault()}
+        onDrop={(event) => {
+          event.preventDefault();
+          onAdd(event.dataTransfer.files);
+        }}
+      >
         <input
           type="file"
           accept="image/*"

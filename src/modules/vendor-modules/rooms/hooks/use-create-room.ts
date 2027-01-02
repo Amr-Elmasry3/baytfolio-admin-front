@@ -104,7 +104,10 @@ export const useCreateRoom = () => {
         if (id) await createComponent(id, c, i);
       if (publish && id) await setRoomStatus(id, true);
       toast.success(publish ? "تم نشر الغرفة بنجاح" : "تم حفظ الغرفة بنجاح");
-      void queryClient.invalidateQueries({ queryKey: ["vendor-rooms"] });
+      void queryClient.invalidateQueries({
+        queryKey: ["vendor-rooms"],
+        refetchType: "all",
+      });
       navigate("/vendor/rooms");
     } catch (e) {
       toast.error(parseApiError(e).message);

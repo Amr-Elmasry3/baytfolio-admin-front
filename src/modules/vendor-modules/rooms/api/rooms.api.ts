@@ -88,9 +88,9 @@ export const fetchRoom = async (id: string): Promise<RoomDetails> => {
       about: text(pick(room, ["description", "about"])),
       price: num(room.price) ?? 0,
       discountType:
-        discountType === 2
+        discountType === 1
           ? "percentage"
-          : discountType === 1
+          : discountType === 2
             ? "fixed"
             : "none",
       discountValue: num(pick(room, ["discountValue", "discount_value"])) ?? 0,
@@ -115,9 +115,15 @@ const roomBody = (v: CreateRoomValues) => ({
   warranty: v.warranty,
   description: v.about,
   price: v.price,
-  discountType:
-    v.discountType === "percentage" ? 2 : v.discountType === "fixed" ? 1 : 0,
-  discountValue: v.discountType === "none" ? 0 : v.discountValue,
+  // No discount: omit both fields; documented body only shows a real
+  // discount (type 1 = percentage, value 10) and 0/0 is rejected.
+  ...(v.discountType === "none"
+    ? {}
+    : {
+        discountType: v.discountType === "percentage" ? 1 : 2,
+        discountValue: v.discountValue,
+        discount_value: v.discountValue,
+      }),
   availabilityStatus: v.availability === "available" ? 1 : 0,
   preparationDays: v.preparationDays,
 });
@@ -142,5 +148,5 @@ export const setRoomStatus = async (id: string, published: boolean) => {
 };
 
 export const deleteRoom = async (id: string) => {
-  await httpClient.post(`/v1/vendor/rooms/delete/${id}`);
+  await httpClient.post(`/v1/vendor/rooms/delete/${id}`, {});
 };

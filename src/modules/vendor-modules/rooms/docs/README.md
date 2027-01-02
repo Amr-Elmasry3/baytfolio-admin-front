@@ -40,3 +40,7 @@
   params and values are undocumented.
 - Capacity card shows «—» when quota is absent from the list response.
 - Empty lists show «لا يوجد حاليًا»; absent values show «—».
+
+- No discount: discount fields are omitted from create/update bodies;
+  documented discount is type 1 (percentage). Delete sends an empty
+  JSON body; publish/delete refetch the rooms list.

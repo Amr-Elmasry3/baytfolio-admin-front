@@ -60,7 +60,14 @@ export const mapRoom = (o: Rec): RoomListItem => {
   const primary =
     images.find((i) => pick(rec(i), ["isPrimary", "is_primary"])) ?? images[0];
   const category = rec(o.category);
-  const status = num(pick(o, ["status", "publishStatus"]));
+  const rawStatus = pick(o, ["status", "publishStatus", "isPublished"]);
+  const status =
+    num(rawStatus) ??
+    num(rec(rawStatus).value) ??
+    (rawStatus === true ||
+    /published|منشور/i.test(text(rec(rawStatus).label ?? rawStatus))
+      ? 1
+      : null);
   const availability = num(
     pick(o, ["availabilityStatus", "availability_status", "availability"]),
   );
