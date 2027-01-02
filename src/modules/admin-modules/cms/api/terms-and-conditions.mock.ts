@@ -2,7 +2,11 @@ import type { TermsAndConditions } from "../types/terms-and-conditions";
 
 export const initialTermsAndConditions: TermsAndConditions = {
   documentId: "TERMS-2025-V3",
+  titleAr: "الشروط والأحكام",
+  titleEn: "Terms & Conditions",
   status: "published",
+  statusValue: 1,
+  statusLabel: "منشورة ونشطة",
   lastUpdated: "2025/05/18",
   sections: [
     {

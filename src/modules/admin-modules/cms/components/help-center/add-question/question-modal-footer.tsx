@@ -1,13 +1,20 @@
-import { Info, PlusCircle } from "lucide-react";
+import { Info, Loader2, PlusCircle } from "lucide-react";
 
 import { Button } from "@/shared/components/ui";
 
 interface Props {
   isEditing: boolean;
   onClose: () => void;
+  isSaving?: boolean;
+  isDirty?: boolean;
 }
 
-export default function QuestionModalFooter({ isEditing, onClose }: Props) {
+export default function QuestionModalFooter({
+  isEditing,
+  onClose,
+  isSaving = false,
+  isDirty = true,
+}: Props) {
   return (
     <footer className="flex shrink-0 flex-col gap-3 border-t border-users-panel-divider px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
       <p className="flex items-center gap-1.5 text-xs text-users-text-muted">
@@ -18,10 +25,22 @@ export default function QuestionModalFooter({ isEditing, onClose }: Props) {
       <div className="flex items-center gap-2">
         <Button
           type="submit"
-          className="h-10 gap-2 rounded-md bg-brand-navy px-5 text-primary-foreground hover:bg-brand-navy/90"
+          disabled={isSaving || (isEditing && !isDirty)}
+          className={`h-10 gap-2 rounded-md bg-brand-navy px-5 text-primary-foreground hover:bg-brand-navy/90 ${
+            isEditing && !isDirty ? "opacity-50" : "opacity-100"
+          }`}
         >
-          {isEditing ? "حفظ التعديلات" : "إضافة السؤال"}
-          <PlusCircle size={17} />
+          {isSaving ? (
+            <>
+              <Loader2 size={17} className="animate-spin" />
+              جاري حفظ التعديلات...
+            </>
+          ) : (
+            <>
+              {isEditing ? "حفظ التعديلات" : "إضافة السؤال"}
+              <PlusCircle size={17} />
+            </>
+          )}
         </Button>
 
         <Button

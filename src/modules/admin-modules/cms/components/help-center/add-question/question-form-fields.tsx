@@ -1,7 +1,10 @@
 import QuestionMetadataFields from "./question-metadata-fields";
 import QuestionTextFields from "./question-text-fields";
 
+import type { HelpCenterCategory } from "../../../types/help-center";
+
 interface Props {
+  categories: HelpCenterCategory[];
   category: string;
   setCategory: (value: string) => void;
   status: "active" | "draft";
@@ -28,6 +31,7 @@ export default function QuestionFormFields(props: Props) {
         setCategory={props.setCategory}
         status={props.status}
         setStatus={props.setStatus}
+        categories={props.categories}
       />
 
       <QuestionTextFields {...props} />

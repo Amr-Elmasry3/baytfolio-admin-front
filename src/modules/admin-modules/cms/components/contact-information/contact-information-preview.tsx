@@ -1,6 +1,9 @@
 import { Mail, MessageSquare, Phone } from "lucide-react";
 
-import type { ContactInformation } from "../../types/contact-information";
+import type {
+  ContactInformation,
+  ContactInformationMeta,
+} from "../../types/contact-information";
 
 import { CONTACT_INFORMATION_PREVIEW as CONTENT } from "../../constants/contact-information-preview.constants";
 
@@ -18,10 +21,12 @@ import ContactInformationPreviewFooter from "./contact-information-preview-foote
 
 interface ContactInformationPreviewProps {
   settings: ContactInformation;
+  meta: ContactInformationMeta;
 }
 
 export default function ContactInformationPreview({
   settings,
+  meta,
 }: ContactInformationPreviewProps) {
   return (
     <section
@@ -39,7 +44,7 @@ export default function ContactInformationPreview({
           </div>
 
           <span className="truncate text-xs text-users-text-muted">
-            {CONTENT.pageUrl}
+            {meta.previewUrl}
           </span>
 
           <span className="rounded bg-users-surface px-2 py-1 text-[10px] text-users-text-secondary">
@@ -48,7 +53,10 @@ export default function ContactInformationPreview({
         </div>
 
         <div className="space-y-3 p-3 sm:p-4">
-          <ContactInformationPreviewHero />
+          <ContactInformationPreviewHero
+            title={meta.previewTitle}
+            subtitle={meta.previewSubtitle}
+          />
 
           <ContactInformationPreviewItem
             icon={<Phone size={18} />}
@@ -83,7 +91,7 @@ export default function ContactInformationPreview({
             serviceHours={settings.serviceHours}
           />
 
-          <ContactInformationPreviewFooter />
+          <ContactInformationPreviewFooter copyright={meta.copyright} />
         </div>
       </div>
     </section>

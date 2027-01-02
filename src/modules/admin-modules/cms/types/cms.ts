@@ -7,6 +7,7 @@ export interface CMSContactInfo {
 
 export interface CMSLegalContent {
   status: "published" | "draft";
+  statusLabel: string;
   lastUpdated: string;
   languages: string[];
   scope: string;

@@ -15,7 +15,11 @@ export interface TermsSection {
 
 export interface TermsAndConditions {
   documentId: string;
+  titleAr: string;
+  titleEn: string;
   status: "published" | "draft";
+  statusValue: number;
+  statusLabel: string;
   lastUpdated: string;
   sections: TermsSection[];
 }

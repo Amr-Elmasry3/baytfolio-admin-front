@@ -2,11 +2,17 @@ import { Copy } from "lucide-react";
 
 import { CONTACT_INFORMATION_PREVIEW as CONTENT } from "../../constants/contact-information-preview.constants";
 
-export default function ContactInformationPreviewFooter() {
+export default function ContactInformationPreviewFooter({
+  copyright,
+}: {
+  copyright?: string;
+}) {
   return (
     <>
       <div className="border-t border-users-panel-divider pt-4 text-center">
-        <p className="text-xs text-users-text-muted">{CONTENT.footer}</p>
+        <p className="text-xs text-users-text-muted">
+          {copyright ?? CONTENT.footer}
+        </p>
       </div>
 
       <div className="mt-4 flex items-start gap-2 rounded-lg bg-users-table-header p-3">

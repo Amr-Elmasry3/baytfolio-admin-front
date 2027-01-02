@@ -11,7 +11,11 @@ export interface PrivacyPolicySection {
 
 export interface PrivacyPolicy {
   documentId: string;
+  titleAr: string;
+  titleEn: string;
   status: "published" | "draft";
+  statusValue: number;
+  statusLabel: string;
   lastUpdated: string;
   sections: PrivacyPolicySection[];
 }

@@ -10,7 +10,7 @@ import {
   SelectValue,
 } from "@/shared/components/ui";
 
-import { helpCenterCategories } from "../../api/help-center.mock";
+import type { HelpCenterCategory } from "../../types/help-center";
 
 interface HelpCenterFiltersProps {
   search: string;
@@ -20,6 +20,7 @@ interface HelpCenterFiltersProps {
   status: string;
   onStatusChange: (value: string) => void;
   onReset: () => void;
+  categories: HelpCenterCategory[];
 }
 
 export default function HelpCenterFilters({
@@ -30,6 +31,7 @@ export default function HelpCenterFilters({
   status,
   onStatusChange,
   onReset,
+  categories,
 }: HelpCenterFiltersProps) {
   return (
     <section
@@ -67,9 +69,9 @@ export default function HelpCenterFilters({
           <SelectContent>
             <SelectItem value="all">كل التصنيفات</SelectItem>
 
-            {helpCenterCategories.map((item) => (
-              <SelectItem key={item} value={item}>
-                {item}
+            {categories.map((item) => (
+              <SelectItem key={item.id} value={item.slug}>
+                {item.name}
               </SelectItem>
             ))}
           </SelectContent>

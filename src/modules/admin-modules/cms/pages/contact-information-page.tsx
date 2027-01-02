@@ -24,7 +24,12 @@ export const ContactInformationPage = () => {
             </span>
             <span className="text-xs text-users-text-muted">•</span>
             <span className="text-xs text-users-text-muted">
-              آخر تحديث: {contact.isSaved ? "الآن" : "بيانات المعاينة"}
+              آخر تحديث:{" "}
+              {contact.isSaved
+                ? "الآن"
+                : contact.meta.updatedAt
+                  ? new Date(contact.meta.updatedAt).toLocaleDateString("ar-EG")
+                  : "—"}
             </span>
           </div>
 
@@ -49,7 +54,10 @@ export const ContactInformationPage = () => {
         </Button>
       </div>
 
-      <ContactSyncNotice />
+      <ContactSyncNotice
+        title={contact.meta.bannerTitle}
+        description={contact.meta.bannerDescription}
+      />
 
       <div className="grid min-w-0 grid-cols-1 items-start gap-5 xl:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
         <ContactInformationForm
@@ -59,11 +67,16 @@ export const ContactInformationPage = () => {
           onReset={contact.handleReset}
           isSaved={contact.isSaved}
           isValid={contact.isValid}
+          isDirty={contact.isDirty}
+          isSaving={contact.isSaving}
         />
 
         <aside className="min-w-0 space-y-5">
-          <ContactInformationPreview settings={contact.settings} />
-          <ContactInformationStats />
+          <ContactInformationPreview
+            settings={contact.settings}
+            meta={contact.meta}
+          />
+          <ContactInformationStats meta={contact.meta} />
         </aside>
       </div>
 

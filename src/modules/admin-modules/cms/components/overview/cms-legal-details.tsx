@@ -17,6 +17,7 @@ export default function CMSLegalDetails({ content }: CMSLegalDetailsProps) {
       <div className="flex items-center justify-between gap-3">
         <span className="text-text-muted">اللغات المنشورة</span>
         <div className="flex gap-2">
+          {content.languages.length === 0 && <span>—</span>}
           {content.languages.map((language) => (
             <span
               key={language}

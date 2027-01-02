@@ -12,6 +12,8 @@ export const TermsAndConditionsPage = () => {
     setLanguage,
     fields,
     isSaved,
+    isDirty,
+    isSaving,
     handleSectionChange,
     handleSave,
     handleReset,
@@ -21,6 +23,7 @@ export const TermsAndConditionsPage = () => {
     <div dir="rtl" className="space-y-5 pb-24">
       <TermsAndConditionsHeader
         documentId={terms.documentId}
+        statusLabel={terms.statusLabel}
         language={language}
         setLanguage={setLanguage}
       />
@@ -43,6 +46,8 @@ export const TermsAndConditionsPage = () => {
       <TermsAndConditionsActions
         language={language}
         isSaved={isSaved}
+        isDirty={isDirty}
+        isSaving={isSaving}
         onSave={handleSave}
         onReset={handleReset}
       />

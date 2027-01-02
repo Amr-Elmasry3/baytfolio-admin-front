@@ -1,10 +1,12 @@
-import { Languages, RotateCcw, Save } from "lucide-react";
+import { Languages, Loader2, RotateCcw, Save } from "lucide-react";
 
 import { Button } from "@/shared/components/ui";
 
 interface Props {
   isArabic: boolean;
   isSaved: boolean;
+  isDirty: boolean;
+  isSaving: boolean;
   onSave: () => void;
   onReset: () => void;
 }
@@ -12,6 +14,8 @@ interface Props {
 export default function PrivacyPolicyActions({
   isArabic,
   isSaved,
+  isDirty,
+  isSaving,
   onSave,
   onReset,
 }: Props) {
@@ -19,9 +23,24 @@ export default function PrivacyPolicyActions({
     <footer className="fixed bottom-0 left-0 right-0 z-30 border-t border-users-panel-divider bg-users-surface/95 px-4 py-3 backdrop-blur sm:px-8 xl:right-[280px]">
       <div className="mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <Button type="button" onClick={onSave} presentation="content-publish">
-            <Save size={16} />
-            {isArabic ? "حفظ التغييرات" : "Save Changes"}
+          <Button
+            type="button"
+            onClick={onSave}
+            presentation="content-publish"
+            disabled={!isDirty || isSaving}
+            className={!isDirty ? "opacity-50" : "opacity-100"}
+          >
+            {isSaving ? (
+              <>
+                <Loader2 size={16} className="animate-spin" />
+                {isArabic ? "جاري حفظ التعديلات..." : "Saving..."}
+              </>
+            ) : (
+              <>
+                <Save size={16} />
+                {isArabic ? "حفظ التغييرات" : "Save Changes"}
+              </>
+            )}
           </Button>
 
           <Button
@@ -39,8 +58,8 @@ export default function PrivacyPolicyActions({
           <Languages size={15} />
           {isSaved
             ? isArabic
-              ? "تم حفظ التغييرات محليًا"
-              : "Changes saved locally"
+              ? "تم حفظ التغييرات"
+              : "Changes saved"
             : isArabic
               ? "آخر تعديل للوثيقة"
               : "Document editing"}

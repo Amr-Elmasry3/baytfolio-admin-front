@@ -1,6 +1,11 @@
 import { Info, ShieldCheck } from "lucide-react";
 
-export function ContactSyncNotice() {
+interface NoticeProps {
+  title?: string;
+  description?: string;
+}
+
+export function ContactSyncNotice({ title, description }: NoticeProps) {
   return (
     <div className="flex flex-col gap-3 rounded-xl border border-users-panel-border bg-users-surface p-4 sm:flex-row sm:items-center sm:justify-between">
       <div className="flex items-start gap-3">
@@ -9,11 +14,11 @@ export function ContactSyncNotice() {
         </div>
         <div>
           <h2 className="text-sm font-semibold text-users-text-primary">
-            سجل إعدادات الاتصال المعتمد
+            {title || "سجل إعدادات الاتصال المعتمد"}
           </h2>
           <p className="mt-1 text-xs leading-6 text-users-text-muted">
-            هذا القسم مخصص حصريًا للمعلومات النصية المباشرة (الهاتف، واتساب،
-            البريد، ومواعيد العمل) دون خرائط جغرافية أو أنظمة تذاكر دعم.
+            {description ||
+              "هذا القسم مخصص حصريًا للمعلومات النصية المباشرة (الهاتف، واتساب، البريد، ومواعيد العمل) دون خرائط جغرافية أو أنظمة تذاكر دعم."}
           </p>
         </div>
       </div>
@@ -39,8 +44,8 @@ export function ContactSecurityNotice() {
         </h3>
         <p className="mt-1 text-xs leading-6 text-users-text-muted">
           يجب أن تخضع تعديلات بيانات الاتصال للمراجعة والصلاحيات الإدارية
-          المناسبة. عند ربط الـBackend، يجب تسجيل عمليات التعديل باسم المسؤول
-          وتاريخ التغيير، مع تحديث البيانات المنشورة وفق آلية الاعتماد المعتمدة.
+          المناسبة، مع تسجيل عمليات التعديل باسم المسؤول وتاريخ التغيير، وتحديث
+          البيانات المنشورة وفق آلية الاعتماد المعتمدة.
         </p>
       </div>
     </div>

@@ -1,10 +1,10 @@
 import { Info } from "lucide-react";
 
 import CMSOverviewGrid from "../components/overview/cms-overview-grid";
-import { getCmsOverview } from "../utils/cms-overview-view";
+import { useCmsOverview } from "../hooks/use-cms-overview";
 
 export const CMSPage = () => {
-  const overview = getCmsOverview();
+  const overview = useCmsOverview();
 
   return (
     <div dir="rtl" className="space-y-5">

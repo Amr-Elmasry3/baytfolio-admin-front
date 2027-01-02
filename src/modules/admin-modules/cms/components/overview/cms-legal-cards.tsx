@@ -20,7 +20,7 @@ export default function CMSLegalCards({
         title="سياسة الخصوصية"
         description="تعديل محتوى سياسة الخصوصية وتاريخ آخر تحديث."
         icon={Shield}
-        badge="الحالة: منشور"
+        badge={`الحالة: ${privacyPolicy.statusLabel}`}
         action={
           <Link
             to="/admin/cms/privacy-policy"
@@ -38,7 +38,7 @@ export default function CMSLegalCards({
         title="الشروط والأحكام"
         description="تعديل محتوى الشروط والأحكام وتاريخ آخر تحديث."
         icon={Gavel}
-        badge="الحالة: منشور"
+        badge={`الحالة: ${termsConditions.statusLabel}`}
         action={
           <Link
             to="/admin/cms/terms-and-conditions"

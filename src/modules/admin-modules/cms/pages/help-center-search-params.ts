@@ -13,9 +13,9 @@ export const helpCenterSearchParams = {
     parse: (value) => {
       const parsed = Number(value);
 
-      return [7, 10, 20].includes(parsed) ? parsed : null;
+      return [10, 20, 50].includes(parsed) ? parsed : null;
     },
 
     serialize: (value) => String(value),
-  }).withDefault(7),
+  }).withDefault(10),
 };

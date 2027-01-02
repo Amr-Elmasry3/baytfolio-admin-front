@@ -58,7 +58,7 @@ export default function HelpCenterTable({
             ) : (
               <TableRow>
                 <TableCell colSpan={5} presentation="empty">
-                  لا توجد أسئلة مطابقة لبحثك
+                  لا يوجد حاليًا
                 </TableCell>
               </TableRow>
             )}

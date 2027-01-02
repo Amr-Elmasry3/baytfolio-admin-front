@@ -2,7 +2,11 @@ import type { PrivacyPolicy } from "../types/privacy-policy";
 
 export const initialPrivacyPolicy: PrivacyPolicy = {
   documentId: "POL-PRIV-2025-V4",
+  titleAr: "سياسة الخصوصية",
+  titleEn: "Privacy Policy",
   status: "published",
+  statusValue: 1,
+  statusLabel: "منشورة ونشطة",
   lastUpdated: "18 مايو 2025",
   sections: [
     {

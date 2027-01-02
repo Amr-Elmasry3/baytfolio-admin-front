@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { toast } from "@/shared/lib/toast";
+import { parseApiError } from "@/shared/api/api-error";
 import type {
   HelpCenterQuestion,
   HelpCenterQuestionInput,
@@ -8,7 +10,8 @@ export function useHelpQuestionDialog(
   saveQuestion: (
     data: HelpCenterQuestionInput,
     selected: HelpCenterQuestion | null,
-  ) => void,
+  ) => Promise<boolean>,
+  loadDetails: (question: HelpCenterQuestion) => Promise<HelpCenterQuestion>,
 ) {
   const [selectedQuestion, setSelectedQuestion] =
     useState<HelpCenterQuestion | null>(null);
@@ -23,12 +26,17 @@ export function useHelpQuestionDialog(
     closeModal,
     openModal: () => setIsModalOpen(true),
     editQuestion: (question: HelpCenterQuestion) => {
-      setSelectedQuestion(question);
-      setIsModalOpen(true);
+      void loadDetails(question)
+        .then((details) => {
+          setSelectedQuestion(details);
+          setIsModalOpen(true);
+        })
+        .catch((error: unknown) => toast.error(parseApiError(error).message));
     },
     saveQuestion: (data: HelpCenterQuestionInput) => {
-      saveQuestion(data, selectedQuestion);
-      closeModal();
+      void saveQuestion(data, selectedQuestion).then((saved) => {
+        if (saved) closeModal();
+      });
     },
   };
 }

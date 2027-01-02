@@ -58,6 +58,17 @@ export function useAddQuestionForm(
     answerEn,
     setAnswerEn,
     validationError,
+    isDirty:
+      !question ||
+      JSON.stringify(formData) !==
+        JSON.stringify({
+          category: question.category,
+          status: question.status,
+          question: question.question,
+          questionEn: question.questionEn,
+          answer: question.answer,
+          answerEn: question.answerEn,
+        }),
     clearValidationError: () => setValidationError(""),
     handleSubmit,
     formData,

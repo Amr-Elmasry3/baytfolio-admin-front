@@ -1,75 +1,92 @@
 import { useState } from "react";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "@/shared/lib/toast";
+import { parseApiError } from "@/shared/api/api-error";
 
+import { fetchTerms, isCmsApiConfigured, saveTerms } from "../api/cms.api";
 import {
   initialTermsAndConditions,
   saveTermsAndConditionsMock,
 } from "../api/terms-and-conditions.mock";
 import { termsSectionFields } from "../constants/terms-and-conditions.constants";
-import type {
-  TermsAndConditions,
-  TermsLanguage,
-} from "../types/terms-and-conditions";
+import type { TermsLanguage } from "../types/terms-and-conditions";
 import { loadCmsStorage, saveCmsStorage } from "../utils/cms-storage";
 import { cloneTerms } from "../utils/terms-and-conditions.utils";
 
-type EditableField = "titleAr" | "titleEn" | "contentAr" | "contentEn";
 const STORAGE_KEY = "baytfolio:cms:terms-and-conditions";
 
 export function useTermsAndConditions() {
-  const [terms, setTerms] = useState<TermsAndConditions>(() =>
+  const queryClient = useQueryClient();
+  const query = useQuery({
+    queryKey: ["admin-cms-terms-and-conditions"],
+    queryFn: fetchTerms,
+    enabled: isCmsApiConfigured,
+  });
+  const [localSaved, setLocalSaved] = useState(() =>
     cloneTerms(loadCmsStorage(STORAGE_KEY, initialTermsAndConditions)),
   );
-  const [savedTerms, setSavedTerms] = useState<TermsAndConditions>(() =>
-    cloneTerms(loadCmsStorage(STORAGE_KEY, initialTermsAndConditions)),
-  );
+  const [draft, setDraft] = useState<typeof localSaved | null>(null);
   const [language, setLanguage] = useState<TermsLanguage>("ar");
   const [isSaved, setIsSaved] = useState(false);
+  const saved = query.data ?? localSaved;
+  const terms = draft ?? saved;
 
-  const isArabic = language === "ar";
-  const fields = termsSectionFields[language];
-
-  const handleSectionChange = (
-    sectionId: number,
-    field: EditableField,
-    value: string,
-  ) => {
-    setTerms((previous) => ({
-      ...previous,
-      sections: previous.sections.map((section) =>
-        section.id === sectionId ? { ...section, [field]: value } : section,
-      ),
-    }));
-    setIsSaved(false);
-  };
+  const saveMutation = useMutation({
+    mutationFn: saveTerms,
+    onSuccess: () => {
+      setDraft(null);
+      setIsSaved(true);
+      toast.success("تم حفظ ونشر الشروط والأحكام بنجاح");
+      void queryClient.invalidateQueries({
+        queryKey: ["admin-cms-terms-and-conditions"],
+      });
+      void queryClient.invalidateQueries({ queryKey: ["admin-cms-overview"] });
+    },
+    onError: (error) => toast.error(parseApiError(error).message),
+  });
 
   const handleSave = () => {
+    if (isCmsApiConfigured) {
+      saveMutation.mutate(terms);
+      return;
+    }
     const savedData = saveTermsAndConditionsMock(terms);
-    const persisted = saveCmsStorage(STORAGE_KEY, savedData);
-    if (!persisted) {
+    if (!saveCmsStorage(STORAGE_KEY, savedData)) {
       toast.error("تعذر حفظ الشروط والأحكام في التخزين المحلي");
       return;
     }
-    setTerms(cloneTerms(savedData));
-    setSavedTerms(cloneTerms(savedData));
+    setLocalSaved(cloneTerms(savedData));
+    setDraft(null);
     setIsSaved(true);
     toast.success("تم حفظ ونشر الشروط والأحكام بنجاح");
-  };
-
-  const handleReset = () => {
-    setTerms(cloneTerms(savedTerms));
-    setIsSaved(false);
   };
 
   return {
     terms,
     language,
     setLanguage,
-    isArabic,
-    fields,
+    isArabic: language === "ar",
+    fields: termsSectionFields[language],
     isSaved,
-    handleSectionChange,
+    isDirty: JSON.stringify(terms) !== JSON.stringify(saved),
+    isSaving: saveMutation.isPending,
+    handleSectionChange: (
+      sectionId: number,
+      field: "titleAr" | "titleEn" | "contentAr" | "contentEn",
+      value: string,
+    ) => {
+      setDraft({
+        ...terms,
+        sections: terms.sections.map((section) =>
+          section.id === sectionId ? { ...section, [field]: value } : section,
+        ),
+      });
+      setIsSaved(false);
+    },
     handleSave,
-    handleReset,
+    handleReset: () => {
+      setDraft(null);
+      setIsSaved(false);
+    },
   };
 }

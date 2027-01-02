@@ -33,7 +33,7 @@ export default function CMSGeneralCards({
         <div className="flex items-center justify-between gap-3">
           <span className="text-xs text-text-muted">التصنيفات المعتمدة</span>
           <span className="font-semibold text-text-primary">
-            {helpCenter.categories.length} Categories
+            {helpCenter.categories.length} تصنيف
           </span>
         </div>
         <div className="mt-3 flex flex-wrap gap-2">

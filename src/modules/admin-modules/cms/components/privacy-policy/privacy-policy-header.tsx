@@ -6,12 +6,14 @@ import type { PrivacyPolicyLanguage } from "../../types/privacy-policy";
 
 interface Props {
   documentId: string;
+  statusLabel: string;
   language: PrivacyPolicyLanguage;
   setLanguage: (language: PrivacyPolicyLanguage) => void;
 }
 
 export default function PrivacyPolicyHeader({
   documentId,
+  statusLabel,
   language,
   setLanguage,
 }: Props) {
@@ -48,7 +50,7 @@ export default function PrivacyPolicyHeader({
 
               <span className="inline-flex items-center gap-1 rounded-md bg-status-active-bg px-2 py-1 text-xs font-medium text-status-active-fg">
                 <span className="size-1.5 rounded-full bg-status-active-fg" />
-                حالة الوثيقة: منشورة ونشطة
+                حالة الوثيقة: {statusLabel}
               </span>
             </div>
 

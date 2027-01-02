@@ -21,12 +21,14 @@ export const cmsOverviewMock: CMSOverviewData = {
   },
   privacyPolicy: {
     status: "published",
+    statusLabel: "منشورة ونشطة",
     lastUpdated: "01/10/2026",
     languages: ["العربية", "English"],
     scope: "نظام حماية البيانات الشخصية (PDPL)",
   },
   termsConditions: {
     status: "published",
+    statusLabel: "منشورة ونشطة",
     lastUpdated: "01/10/2026",
     languages: ["العربية", "English"],
     scope: "بوابة المستثمرين والمنصة العامة",

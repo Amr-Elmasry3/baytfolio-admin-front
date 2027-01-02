@@ -6,12 +6,14 @@ import type { TermsLanguage } from "../../types/terms-and-conditions";
 
 interface Props {
   documentId: string;
+  statusLabel: string;
   language: TermsLanguage;
   setLanguage: (language: TermsLanguage) => void;
 }
 
 export default function TermsAndConditionsHeader({
   documentId,
+  statusLabel,
   language,
   setLanguage,
 }: Props) {
@@ -53,7 +55,7 @@ export default function TermsAndConditionsHeader({
 
               <span className="inline-flex items-center gap-1 rounded-md bg-status-active-bg px-2 py-1 text-xs font-medium text-status-active-fg">
                 <span className="size-1.5 rounded-full bg-status-active-fg" />
-                {isArabic ? "منشورة ونشطة" : "Published and Active"}
+                {statusLabel}
               </span>
             </div>
 

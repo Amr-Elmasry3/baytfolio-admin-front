@@ -13,7 +13,10 @@ export const HelpCenterPage = () => {
   const navigate = useNavigate();
   const data = useHelpCenter();
 
-  const dialog = useHelpQuestionDialog(data.handleSaveQuestion);
+  const dialog = useHelpQuestionDialog(
+    data.handleSaveQuestion,
+    data.loadQuestionDetails,
+  );
 
   return (
     <div dir="rtl" className="space-y-6">
@@ -35,13 +38,14 @@ export const HelpCenterPage = () => {
         onStatusChange={(value) =>
           void data.setSearchParams({ status: value, page: 1 })
         }
+        categories={data.categories}
         onReset={() =>
           void data.setSearchParams({
             search: "",
             category: "all",
             status: "all",
             page: 1,
-            pageSize: 7,
+            pageSize: 10,
           })
         }
       />
@@ -71,6 +75,8 @@ export const HelpCenterPage = () => {
           question={dialog.selectedQuestion ?? undefined}
           onClose={dialog.closeModal}
           onSubmit={dialog.saveQuestion}
+          categories={data.categories}
+          isSaving={data.isSaving}
         />
       )}
     </div>

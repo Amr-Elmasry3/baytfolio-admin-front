@@ -7,13 +7,14 @@ import {
   SelectValue,
 } from "@/shared/components/ui";
 
-import { helpCenterCategories } from "../../../api/help-center.mock";
+import type { HelpCenterCategory } from "../../../types/help-center";
 
 interface Props {
   category: string;
   setCategory: (value: string) => void;
   status: "active" | "draft";
   setStatus: (value: "active" | "draft") => void;
+  categories: HelpCenterCategory[];
 }
 
 export default function QuestionMetadataFields({
@@ -21,6 +22,7 @@ export default function QuestionMetadataFields({
   setCategory,
   status,
   setStatus,
+  categories,
 }: Props) {
   return (
     <div className="grid grid-cols-1 gap-3 sm:grid-cols-[1fr_180px]">
@@ -33,9 +35,9 @@ export default function QuestionMetadataFields({
           </SelectTrigger>
 
           <SelectContent>
-            {helpCenterCategories.map((item) => (
-              <SelectItem key={item} value={item}>
-                {item}
+            {categories.map((item) => (
+              <SelectItem key={item.id} value={item.slug}>
+                {item.name}
               </SelectItem>
             ))}
           </SelectContent>

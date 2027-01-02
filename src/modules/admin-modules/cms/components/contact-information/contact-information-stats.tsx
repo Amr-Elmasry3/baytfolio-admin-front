@@ -1,6 +1,12 @@
 import { MessageSquare, Phone, TrendingUp } from "lucide-react";
 
-export default function ContactSettingsStats() {
+import type { ContactInformationMeta } from "../../types/contact-information";
+
+interface Props {
+  meta: ContactInformationMeta;
+}
+
+export default function ContactSettingsStats({ meta }: Props) {
   return (
     <section
       dir="rtl"
@@ -17,18 +23,18 @@ export default function ContactSettingsStats() {
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <div className="rounded-lg bg-users-table-header p-4">
           <div className="flex items-center justify-between gap-2">
-            <p className="text-xs text-users-text-muted">
-              نقرات WhatsApp اليومية
-            </p>
+            <p className="text-xs text-users-text-muted">محادثات WhatsApp</p>
 
             <MessageSquare size={18} className="text-users-text-muted" />
           </div>
 
           <p className="mt-2 text-3xl font-bold tabular-nums text-users-text-primary">
-            142
+            {meta.whatsappChats.count ?? "—"}
           </p>
 
-          <p className="mt-2 text-xs text-status-active-fg">بيانات توضيحية</p>
+          <p className="mt-2 text-xs text-status-active-fg">
+            {meta.whatsappChats.trend}
+          </p>
         </div>
 
         <div className="rounded-lg bg-users-table-header p-4">
@@ -39,11 +45,11 @@ export default function ContactSettingsStats() {
           </div>
 
           <p className="mt-2 text-3xl font-bold tabular-nums text-users-text-primary">
-            48
+            {meta.phoneCalls.count ?? "—"}
           </p>
 
           <p className="mt-2 text-xs text-users-text-secondary">
-            بيانات توضيحية
+            {meta.phoneCalls.trend}
           </p>
         </div>
       </div>

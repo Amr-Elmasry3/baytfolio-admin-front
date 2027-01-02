@@ -65,9 +65,9 @@ export default function HelpCenterPagination({
               </SelectTrigger>
 
               <SelectContent>
-                <SelectItem value="7">7 في الصفحة</SelectItem>
                 <SelectItem value="10">10 في الصفحة</SelectItem>
                 <SelectItem value="20">20 في الصفحة</SelectItem>
+                <SelectItem value="50">50 في الصفحة</SelectItem>
               </SelectContent>
             </Select>
           </div>

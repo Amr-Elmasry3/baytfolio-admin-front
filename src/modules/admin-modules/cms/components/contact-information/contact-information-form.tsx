@@ -1,4 +1,4 @@
-import { Phone, RotateCcw, Save } from "lucide-react";
+import { Loader2, Phone, RotateCcw, Save } from "lucide-react";
 
 import { Button } from "@/shared/components/ui";
 
@@ -16,6 +16,8 @@ interface ContactInformationFormProps {
   onReset: () => void;
   isSaved: boolean;
   isValid: boolean;
+  isDirty: boolean;
+  isSaving: boolean;
 }
 
 export default function ContactInformationForm({
@@ -25,6 +27,8 @@ export default function ContactInformationForm({
   onReset,
   isSaved,
   isValid,
+  isDirty,
+  isSaving,
 }: ContactInformationFormProps) {
   return (
     <section
@@ -81,11 +85,22 @@ export default function ContactInformationForm({
           <Button
             type="button"
             onClick={onSave}
-            disabled={!isValid}
-            className="h-10 gap-2 bg-brand-navy px-5 text-surface-white hover:bg-brand-navy/90"
+            disabled={!isValid || !isDirty || isSaving}
+            className={`h-10 gap-2 bg-brand-navy px-5 text-surface-white hover:bg-brand-navy/90 ${
+              !isDirty ? "opacity-50" : "opacity-100"
+            }`}
           >
-            <Save size={17} />
-            {isSaved ? "تم الحفظ" : "حفظ التغييرات"}
+            {isSaving ? (
+              <>
+                <Loader2 size={17} className="animate-spin" />
+                جاري حفظ التعديلات...
+              </>
+            ) : (
+              <>
+                <Save size={17} />
+                {isSaved ? "تم الحفظ" : "حفظ التغييرات"}
+              </>
+            )}
           </Button>
         </div>
       </div>

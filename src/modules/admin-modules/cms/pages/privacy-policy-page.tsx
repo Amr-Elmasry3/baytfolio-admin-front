@@ -13,6 +13,8 @@ export const PrivacyPolicyPage = () => {
     isArabic,
     fields,
     isSaved,
+    isDirty,
+    isSaving,
     handleSectionChange,
     handleSave,
     handleReset,
@@ -22,6 +24,7 @@ export const PrivacyPolicyPage = () => {
     <div dir="rtl" className="space-y-5 pb-24">
       <PrivacyPolicyHeader
         documentId={policy.documentId}
+        statusLabel={policy.statusLabel}
         language={language}
         setLanguage={setLanguage}
       />
@@ -41,6 +44,8 @@ export const PrivacyPolicyPage = () => {
       <PrivacyPolicyActions
         isArabic={isArabic}
         isSaved={isSaved}
+        isDirty={isDirty}
+        isSaving={isSaving}
         onSave={handleSave}
         onReset={handleReset}
       />

@@ -24,7 +24,8 @@ export default function HelpCenterQuestionRow({
     <TableRow className="transition-colors hover:bg-users-surface-row-hover">
       {/* Order */}
       <TableCell presentation="muted">
-        #{String((currentPage - 1) * pageSize + index + 1).padStart(2, "0")}
+        {question.order ??
+          `#${String((currentPage - 1) * pageSize + index + 1).padStart(2, "0")}`}
       </TableCell>
 
       {/* Question */}
@@ -34,7 +35,7 @@ export default function HelpCenterQuestionRow({
         </p>
 
         <p dir="ltr" className="mt-1 text-left text-xs text-users-text-subtle">
-          {question.questionEn}
+          {question.questionEn || "—"}
         </p>
       </TableCell>
 
@@ -44,7 +45,7 @@ export default function HelpCenterQuestionRow({
           variant="outline"
           className="border-transparent bg-help-category-background px-3 py-1 text-xs font-medium text-help-category-foreground"
         >
-          {question.category}
+          {question.categoryName ?? question.category}
         </Badge>
       </TableCell>
 
