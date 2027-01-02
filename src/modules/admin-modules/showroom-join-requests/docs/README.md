@@ -45,6 +45,11 @@
   details info card; owner step email prefills from `vendorAccount`.
 - Setup wizard: request data prefill and final create via setup endpoint
   (contract dates/amount/limits, verification months when enabled).
+  Once the request already has a created showroom, the details banner
+  shows «تم إنشاء المعرض بالفعل» with the showroom name and no
+  start-setup button, and entering the wizard route shows the same
+  already-created state instead of the steps. Approved requests
+  without a created showroom keep the setup card.
 
 ## UI-only (backend-unsupported, detached from mock data)
 

@@ -62,6 +62,7 @@ export const ShowroomJoinRequestDetailsPage = () => {
             rejectionTimestamp={rejectionEvent?.timestamp}
             rejectionReason={request.rejectionReason}
             onStartSetup={state.goToSetup}
+            createdShowroomName={request.createdShowroom?.name}
           />
         </div>
         <aside className="min-w-0 space-y-4">

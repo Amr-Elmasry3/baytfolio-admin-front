@@ -14,6 +14,7 @@ interface Props {
   rejectionTimestamp?: string;
   rejectionReason?: string;
   onStartSetup: () => void;
+  createdShowroomName?: string;
 }
 
 export default function RequestDecisionBanner({
@@ -22,6 +23,7 @@ export default function RequestDecisionBanner({
   rejectionTimestamp,
   rejectionReason,
   onStartSetup,
+  createdShowroomName,
 }: Props) {
   if (isRejected) {
     return (
@@ -62,22 +64,26 @@ export default function RequestDecisionBanner({
             </span>
           </div>
           <h2 className="text-xl font-bold leading-relaxed">
-            معتمد لبدء التجهيز والانضمام
+            {createdShowroomName
+              ? "تم إنشاء المعرض بالفعل"
+              : "معتمد لبدء التجهيز والانضمام"}
           </h2>
           <p className="max-w-3xl text-sm leading-7 text-primary-foreground/80">
-            عند اكتمال كافة متطلبات التحقق والموافقة على الطلب، يتم إنشاء ملف
-            المعرض والمصنع مباشرة في منظومة BaytFolio وتوليد حساب المالك
-            التشغيلي تلقائياً.
+            {createdShowroomName
+              ? `تم إنشاء معرض «${createdShowroomName}» من هذا الطلب، ولا يمكن إنشاؤه مرة أخرى.`
+              : "عند اكتمال كافة متطلبات التحقق والموافقة على الطلب، يتم إنشاء ملف المعرض والمصنع مباشرة في منظومة BaytFolio وتوليد حساب المالك التشغيلي تلقائياً."}
           </p>
         </div>
-        <Button
-          type="button"
-          onClick={onStartSetup}
-          className="h-auto min-h-14 shrink-0 gap-2 whitespace-nowrap rounded-lg bg-success px-5 py-4 text-sm font-semibold text-success-foreground shadow-none hover:bg-success/90"
-        >
-          <Store size={19} />
-          إنشاء المعرض وبدء التجهيز
-        </Button>
+        {!createdShowroomName && (
+          <Button
+            type="button"
+            onClick={onStartSetup}
+            className="h-auto min-h-14 shrink-0 gap-2 whitespace-nowrap rounded-lg bg-success px-5 py-4 text-sm font-semibold text-success-foreground shadow-none hover:bg-success/90"
+          >
+            <Store size={19} />
+            إنشاء المعرض وبدء التجهيز
+          </Button>
+        )}
       </div>
     </section>
   );

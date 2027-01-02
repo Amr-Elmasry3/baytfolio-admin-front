@@ -94,6 +94,7 @@ export function useShowroomOnboardingWizard(requestId?: string) {
 
   return {
     request,
+    isAlreadyCreated: Boolean(request?.createdShowroom),
     isLoading,
     isError,
     currentStep,

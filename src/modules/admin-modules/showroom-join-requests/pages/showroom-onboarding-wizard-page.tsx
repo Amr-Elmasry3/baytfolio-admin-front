@@ -44,6 +44,30 @@ export const ShowroomOnboardingWizardPage = () => {
     );
   }
 
+  if (w.isAlreadyCreated) {
+    return (
+      <div className="rounded-xl border border-border-subtle bg-card p-10 text-center">
+        <Building2 className="mx-auto mb-3 text-text-muted" size={32} />
+        <h2 className="font-semibold text-text-primary">
+          تم إنشاء المعرض بالفعل
+        </h2>
+        <p className="mt-2 text-sm text-text-muted">
+          تم إنشاء معرض «{w.request.createdShowroom?.name}» من هذا الطلب، ولا
+          يمكن إنشاؤه مرة أخرى.
+        </p>
+        <Button
+          type="button"
+          variant="outline"
+          className="mt-5 gap-2"
+          onClick={() => w.goToRequestDetails(w.request!.id)}
+        >
+          <ArrowRight size={16} />
+          العودة إلى تفاصيل الطلب
+        </Button>
+      </div>
+    );
+  }
+
   return (
     <main dir="rtl" className="space-y-6 pb-4">
       <WizardHeader
