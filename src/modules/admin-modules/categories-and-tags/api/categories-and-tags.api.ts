@@ -43,18 +43,18 @@ export interface CateAndTagsPayload {
   imageFile?: File | null;
 }
 
-const formData = (v: CateAndTagsPayload, tag: boolean) => {
+const formData = (v: CateAndTagsPayload) => {
   const fd = new FormData();
   fd.append("name[ar]", v.nameAr);
   fd.append("name[en]", v.nameEn);
-  fd.append(tag ? "sort_order" : "sortOrder", String(v.order));
-  fd.append(tag ? "is_active" : "isActive", v.status === "نشط" ? "1" : "0");
+  fd.append("sortOrder", String(v.order));
+  fd.append("isActive", v.status === "نشط" ? "1" : "0");
   if (v.imageFile) fd.append("image", v.imageFile);
   return fd;
 };
 
 export const createTag = async (v: CateAndTagsPayload) => {
-  const fd = formData(v, true);
+  const fd = formData(v);
   fd.append(
     "slug",
     v.nameEn
@@ -73,15 +73,12 @@ export const updateCateAndTag = async (
   if (type === "tags") {
     await httpClient.put(`/v1/admin/tags/update/${id}`, {
       name: { ar: v.nameAr, en: v.nameEn },
-      sort_order: v.order,
-      is_active: v.status === "نشط",
+      sortOrder: v.order,
+      isActive: v.status === "نشط",
     });
     return;
   }
-  await httpClient.post(
-    `/v1/admin/${type}/update/${id}`,
-    formData(v, false),
-  );
+  await httpClient.post(`/v1/admin/${type}/update/${id}`, formData(v));
 };
 
 export const toggleCateAndTag = async (
