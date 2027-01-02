@@ -1,13 +1,19 @@
 import { useState } from "react";
-import { useQuery } from "@tanstack/react-query";
-import { parseAsStringEnum, useQueryState } from "nuqs";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "react-router";
 
+import { parseApiError } from "@/shared/api/api-error";
+import { toast } from "@/shared/lib/toast";
+
+import {
+  fetchJoinRequest,
+  updateJoinRequestStatus,
+} from "../api/join-requests.api";
 import { mockShowroomJoinRequests } from "../api/showroom-join-requests.mock";
 import {
+  DEFAULT_REJECTION_REASON,
   REQUEST_DETAILS_ACTIVITY_CONFIG,
   REQUEST_DETAILS_STATUS_CONFIG,
-  REQUEST_STATUSES,
 } from "../constants/showroom-join-request-details.constants";
 import type { ShowroomJoinRequestStatus } from "../types/showroom-join-requests.types";
 import {
@@ -16,12 +22,19 @@ import {
   getStatusDescription,
 } from "../utils/showroom-join-request-details.utils";
 
+const isApiConfigured = Boolean(import.meta.env.VITE_API_URL);
+const MOCK_ONLY: ShowroomJoinRequestStatus[] = [
+  "contacted",
+  "qualified",
+  "pending_agreement",
+  "closed",
+];
+
 export function useShowroomJoinRequestDetails(requestId?: string) {
   const navigate = useNavigate();
-  const [statusOverride, setStatusOverride] = useQueryState(
-    "status",
-    parseAsStringEnum([...REQUEST_STATUSES]),
-  );
+  const queryClient = useQueryClient();
+  const [statusOverride, setStatusOverride] =
+    useState<ShowroomJoinRequestStatus | null>(null);
   const [internalNote, setInternalNote] = useState("");
 
   const {
@@ -30,7 +43,8 @@ export function useShowroomJoinRequestDetails(requestId?: string) {
     isError,
   } = useQuery({
     queryKey: ["showroom-join-request", requestId],
-    queryFn: () => {
+    queryFn: async () => {
+      if (isApiConfigured) return fetchJoinRequest(requestId!);
       const found = mockShowroomJoinRequests.find(
         (item) => item.id === requestId || item.reference === requestId,
       );
@@ -39,14 +53,41 @@ export function useShowroomJoinRequestDetails(requestId?: string) {
     },
     enabled: Boolean(requestId),
     retry: false,
-    staleTime: Infinity,
   });
 
-  const selectedStatus: ShowroomJoinRequestStatus =
-    statusOverride ?? request?.status ?? "new";
+  const selectedStatus = statusOverride ?? request?.status ?? "new";
+
+  const mutation = useMutation({
+    mutationFn: () => {
+      const note =
+        selectedStatus === "rejected" && !internalNote.trim()
+          ? DEFAULT_REJECTION_REASON
+          : internalNote.trim();
+      return updateJoinRequestStatus(request!.id, selectedStatus, note);
+    },
+    onSuccess: async () => {
+      toast.success("تم تحديث حالة الطلب بنجاح");
+      await queryClient.invalidateQueries({
+        queryKey: ["showroom-join-request", requestId],
+      });
+      await queryClient.invalidateQueries({
+        queryKey: ["showroom-join-requests"],
+      });
+    },
+    onError: (error) => toast.error(parseApiError(error).message),
+  });
+
+  const saveStatus = () => {
+    if (!request || mutation.isPending) return;
+    if (!isApiConfigured || MOCK_ONLY.includes(selectedStatus)) {
+      toast.info("هذه الحالة غير مدعومة من الـ backend حاليًا");
+      return;
+    }
+    mutation.mutate();
+  };
+
   const isRejected = selectedStatus === "rejected";
   const isApproved = selectedStatus === "approved";
-
   const historyEvents = request ? buildSortedHistoryEvents(request) : [];
   const progressSteps = [
     { title: "طلب جديد", description: "تم استلامه عبر بوابة الانضمام" },
@@ -69,11 +110,18 @@ export function useShowroomJoinRequestDetails(requestId?: string) {
     setStatusOverride,
     internalNote,
     setInternalNote,
+    saveStatus,
+    isSavingStatus: mutation.isPending,
     isRejected,
     isApproved,
     statusConfig: REQUEST_DETAILS_STATUS_CONFIG[selectedStatus],
     activityConfig: request
-      ? REQUEST_DETAILS_ACTIVITY_CONFIG[request.activityType]
+      ? {
+          ...REQUEST_DETAILS_ACTIVITY_CONFIG[request.activityType],
+          label:
+            request.activityLabel ??
+            REQUEST_DETAILS_ACTIVITY_CONFIG[request.activityType].label,
+        }
       : undefined,
     progressIndex: getProgressIndex(selectedStatus),
     progressSteps,

@@ -77,7 +77,25 @@ export const ShowroomJoinRequestsPage = () => {
         onReset={state.handleReset}
       />
 
-      <ShowroomJoinRequestsTable requests={state.paginatedRequests} />
+      {state.isLoading ? (
+        <p className="py-12 text-center text-sm text-text-muted">
+          جاري تحميل الطلبات...
+        </p>
+      ) : state.isError ? (
+        <div className="py-12 text-center">
+          <p className="text-sm text-destructive">تعذر تحميل الطلبات</p>
+          <Button
+            type="button"
+            variant="outline"
+            className="mt-4"
+            onClick={state.handleRefresh}
+          >
+            إعادة المحاولة
+          </Button>
+        </div>
+      ) : (
+        <ShowroomJoinRequestsTable requests={state.paginatedRequests} />
+      )}
 
       <ShowroomJoinRequestsPagination
         currentPage={state.safePage}

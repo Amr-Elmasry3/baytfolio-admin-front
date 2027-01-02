@@ -60,13 +60,15 @@ export default function RequestInfoCard({
               dir="ltr"
             />
           </div>
-          <div className="sm:col-span-2">
-            <DetailItem
-              label="موقع المعرض / المصنع"
-              value={request.location}
-              icon={Building2}
-            />
-          </div>
+          {request.location && (
+            <div className="sm:col-span-2">
+              <DetailItem
+                label="موقع المعرض / المصنع"
+                value={request.location}
+                icon={Building2}
+              />
+            </div>
+          )}
         </div>
       </section>
 

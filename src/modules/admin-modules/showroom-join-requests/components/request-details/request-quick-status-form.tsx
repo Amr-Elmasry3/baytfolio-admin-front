@@ -21,6 +21,8 @@ interface Props {
   onStatusChange: (status: ShowroomJoinRequestStatus) => void;
   internalNote: string;
   onInternalNoteChange: (note: string) => void;
+  onSave: () => void;
+  isSaving: boolean;
 }
 
 export default function RequestQuickStatusForm({
@@ -28,6 +30,8 @@ export default function RequestQuickStatusForm({
   onStatusChange,
   internalNote,
   onInternalNoteChange,
+  onSave,
+  isSaving,
 }: Props) {
   return (
     <div className="rounded-lg border border-border-subtle bg-background p-3">
@@ -60,11 +64,12 @@ export default function RequestQuickStatusForm({
       />
       <Button
         type="button"
-        disabled
+        disabled={isSaving}
+        onClick={onSave}
         className="mt-3 h-10 w-full gap-2 bg-primary text-primary-foreground"
       >
         <RefreshCw size={15} />
-        حفظ تحديث الحالة
+        {isSaving ? "جاري الحفظ..." : "حفظ تحديث الحالة"}
       </Button>
     </div>
   );

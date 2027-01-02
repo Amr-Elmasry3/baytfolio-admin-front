@@ -23,9 +23,7 @@ export default function ShowroomJoinRequestsTable({ requests }: Props) {
     return (
       <div className="rounded-lg border border-border-subtle bg-card px-4 py-12 text-center">
         <Store className="mx-auto mb-3 text-text-muted" size={28} />
-        <p className="text-sm font-medium text-text-primary">
-          لا توجد طلبات مطابقة
-        </p>
+        <p className="text-sm font-medium text-text-primary">لا يوجد حاليًا</p>
         <p className="mt-1 text-xs text-text-muted">
           جرّب تغيير كلمات البحث أو الفلاتر.
         </p>
@@ -55,7 +53,7 @@ export default function ShowroomJoinRequestsTable({ requests }: Props) {
               <ShowroomJoinRequestRow
                 key={request.id}
                 request={request}
-                onOpen={(id) => navigate(`/showroom-join-requests/${id}`)}
+                onOpen={(id) => navigate(`/admin/showroom-join-requests/${id}`)}
               />
             ))}
           </TableBody>

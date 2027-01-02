@@ -35,6 +35,7 @@ export type ShowroomJoinRequest = {
   location: string;
   description?: string;
   activityType: ShowroomActivityType;
+  activityLabel?: string;
   contactPerson: string;
   phone: string;
   email: string;

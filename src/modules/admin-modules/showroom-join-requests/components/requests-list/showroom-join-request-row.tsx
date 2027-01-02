@@ -34,7 +34,9 @@ export default function ShowroomJoinRequestRow({
         <p className="max-w-[230px] font-semibold text-text-primary">
           {request.showroomName}
         </p>
-        <p className="mt-1 text-xs text-text-muted">{request.location}</p>
+        {request.location && (
+          <p className="mt-1 text-xs text-text-muted">{request.location}</p>
+        )}
       </TableCell>
       <TableCell presentation="request">
         <Badge
@@ -42,7 +44,7 @@ export default function ShowroomJoinRequestRow({
           className="gap-1.5 border-transparent bg-muted text-xs font-normal text-text-secondary"
         >
           <ActivityIcon size={13} />
-          {activity.label}
+          {request.activityLabel ?? activity.label}
         </Badge>
       </TableCell>
       <TableCell className="whitespace-nowrap px-4 py-4 text-sm text-text-primary">

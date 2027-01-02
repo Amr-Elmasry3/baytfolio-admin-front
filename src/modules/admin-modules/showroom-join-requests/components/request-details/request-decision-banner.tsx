@@ -12,6 +12,7 @@ interface Props {
   isRejected: boolean;
   isApproved: boolean;
   rejectionTimestamp?: string;
+  rejectionReason?: string;
   onStartSetup: () => void;
 }
 
@@ -19,6 +20,7 @@ export default function RequestDecisionBanner({
   isRejected,
   isApproved,
   rejectionTimestamp,
+  rejectionReason,
   onStartSetup,
 }: Props) {
   if (isRejected) {
@@ -38,7 +40,7 @@ export default function RequestDecisionBanner({
         <div className="p-5">
           <p className="mb-2 text-xs text-text-muted">سبب الرفض:</p>
           <div className="rounded-lg bg-destructive/5 px-4 py-4 text-sm leading-7 text-destructive">
-            {DEFAULT_REJECTION_REASON}
+            {rejectionReason ?? DEFAULT_REJECTION_REASON}
           </div>
         </div>
       </section>

@@ -1,11 +1,14 @@
 import { useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { parseAsStringEnum, useQueryState } from "nuqs";
 import { useNavigate } from "react-router";
 import { toast } from "@/shared/lib/toast";
 
+import { parseApiError } from "@/shared/api/api-error";
+
+import { fetchJoinRequest, setupJoinRequest } from "../api/join-requests.api";
 import { mockShowroomJoinRequests } from "../api/showroom-join-requests.mock";
 import { INITIAL_ONBOARDING_CONTRACT_DATA } from "../constants/showroom-onboarding-wizard.constants";
 import {
@@ -17,8 +20,11 @@ import type {
   OnboardingOwnerData,
 } from "../types/showroom-join-requests.types";
 
+const isApiConfigured = Boolean(import.meta.env.VITE_API_URL);
+
 export function useShowroomOnboardingWizard(requestId?: string) {
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
   const [currentStep, setCurrentStep] = useQueryState(
     "step",
     parseAsStringEnum(["1", "2", "3", "4"]).withDefault("1"),
@@ -34,7 +40,10 @@ export function useShowroomOnboardingWizard(requestId?: string) {
   } = useQuery({
     queryKey: ["showroom-join-request", requestId],
     queryFn: async () =>
-      mockShowroomJoinRequests.find((item) => item.id === requestId) ?? null,
+      isApiConfigured
+        ? fetchJoinRequest(requestId!)
+        : (mockShowroomJoinRequests.find((item) => item.id === requestId) ??
+          null),
     enabled: Boolean(requestId),
   });
 
@@ -76,6 +85,18 @@ export function useShowroomOnboardingWizard(requestId?: string) {
       }
     : contractData;
 
+  const setupMutation = useMutation({
+    mutationFn: () => setupJoinRequest(request!, reviewContractData),
+    onSuccess: async () => {
+      toast.success("تم إنشاء المعرض وبدء التجهيز بنجاح");
+      await queryClient.invalidateQueries({
+        queryKey: ["showroom-join-requests"],
+      });
+      navigate("/admin/showroom-join-requests");
+    },
+    onError: (error) => toast.error(parseApiError(error).message),
+  });
+
   return {
     request,
     isLoading,
@@ -89,9 +110,15 @@ export function useShowroomOnboardingWizard(requestId?: string) {
     ownerData,
     handleOwnerSubmit: ownerForm.handleSubmit(() => void setCurrentStep("3")),
     handleSaveDraft: () =>
-      toast.info("حفظ المسودة سيتم تفعيله عند ربط Backend."),
-    handleCreate: () =>
-      toast.info("إنشاء المعرض الفعلي يحتاج إلى ربط Backend API."),
+      toast.info("حفظ المسودة غير مدعوم من الـ backend حاليًا."),
+    handleCreate: () => {
+      if (!request || setupMutation.isPending) return;
+      if (!isApiConfigured) {
+        toast.info("إنشاء المعرض الفعلي يحتاج إلى ربط Backend API.");
+        return;
+      }
+      setupMutation.mutate();
+    },
     goToRequests: () => navigate("/admin/showroom-join-requests"),
     goToRequestDetails: (id: string) =>
       navigate(`/admin/showroom-join-requests/${id}`),

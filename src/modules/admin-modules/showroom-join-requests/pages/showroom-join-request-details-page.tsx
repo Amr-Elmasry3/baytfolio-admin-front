@@ -60,6 +60,7 @@ export const ShowroomJoinRequestDetailsPage = () => {
             isRejected={state.isRejected}
             isApproved={state.isApproved}
             rejectionTimestamp={rejectionEvent?.timestamp}
+            rejectionReason={request.rejectionReason}
             onStartSetup={state.goToSetup}
           />
         </div>
@@ -73,6 +74,8 @@ export const ShowroomJoinRequestDetailsPage = () => {
             isApproved={state.isApproved}
             progressIndex={state.progressIndex}
             steps={state.progressSteps}
+            onSaveStatus={state.saveStatus}
+            isSavingStatus={state.isSavingStatus}
           />
           <RequestHistoryCard events={state.historyEvents} />
         </aside>
