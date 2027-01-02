@@ -1,55 +1,29 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { useQueryStates } from "nuqs";
 
+import { fetchActivityLogs } from "../api/activity-log.api";
 import { activityLogPageSize } from "../constants/activity-log.constants";
-import { activityLogEntries } from "../data/activity-log.data";
-
 import { exportActivityLogsCsv } from "../utils/activity-log-export";
 import { activityLogParams } from "../utils/activity-log-params";
-import {
-  filterActivityLogs,
-  getActionOptions,
-  getAdminOptions,
-  getModuleOptions,
-} from "../utils/activity-log-view";
 
 import type { AuditLogEntry } from "../types/activity-log.types";
 
-export function useActivityLog() {
-  const [{ page, search, module, action, admin }, setParams] =
+export const useActivityLog = () => {
+  const [{ page, search, module, action, admin, date }, setParams] =
     useQueryStates(activityLogParams);
-
-  const [selectedLogId, setSelectedLogId] = useState<string>(
-    activityLogEntries[0]?.id ?? "",
-  );
+  const [selectedLogId, setSelectedLogId] = useState("");
   const [dialogLog, setDialogLog] = useState<AuditLogEntry | null>(null);
 
-  const moduleOptions = useMemo(() => getModuleOptions(activityLogEntries), []);
-  const actionOptions = useMemo(() => getActionOptions(activityLogEntries), []);
-  const adminOptions = useMemo(() => getAdminOptions(activityLogEntries), []);
-
-  const filteredLogs = useMemo(
-    () =>
-      filterActivityLogs(activityLogEntries, {
-        search,
-        module,
-        action,
-        admin,
-      }),
-    [search, module, action, admin],
-  );
-
-  const totalPages = Math.ceil(filteredLogs.length / activityLogPageSize);
-  const currentPage = page;
-  const paginatedLogs = filteredLogs.slice(
-    (currentPage - 1) * activityLogPageSize,
-    currentPage * activityLogPageSize,
-  );
-
+  const query = useQuery({
+    queryKey: ["admin-activity-log", search, module, action, admin, date, page],
+    queryFn: () =>
+      fetchActivityLogs({ search, module, action, admin, date, page }),
+  });
+  const logs = query.data?.items ?? [];
+  const totalItems = query.data?.total ?? 0;
   const selectedLog =
-    filteredLogs.find((log) => log.id === selectedLogId) ??
-    filteredLogs[0] ??
-    activityLogEntries[0];
+    logs.find((log) => log.id === selectedLogId) ?? logs[0] ?? null;
 
   const resetFilters = () => {
     void setParams({
@@ -57,9 +31,10 @@ export function useActivityLog() {
       module: "all",
       action: "all",
       admin: "all",
+      date: "",
       page: 1,
     });
-    setSelectedLogId(activityLogEntries[0]?.id ?? "");
+    setSelectedLogId("");
   };
 
   return {
@@ -67,14 +42,16 @@ export function useActivityLog() {
     module,
     action,
     admin,
-    moduleOptions,
-    actionOptions,
-    adminOptions,
-    currentPage,
-    totalPages,
-    totalItems: filteredLogs.length,
+    date,
+    kpis: query.data?.kpis ?? null,
+    moduleOptions: query.data?.moduleOptions ?? [],
+    actionOptions: query.data?.actionOptions ?? [],
+    adminOptions: query.data?.adminOptions ?? [],
+    currentPage: page,
+    totalPages: Math.ceil(totalItems / activityLogPageSize),
+    totalItems,
     pageSize: activityLogPageSize,
-    paginatedLogs,
+    paginatedLogs: logs,
     selectedLog,
     dialogLog,
     onSearchChange: (value: string) =>
@@ -84,10 +61,11 @@ export function useActivityLog() {
     onActionChange: (value: string) =>
       void setParams({ action: value, page: 1 }),
     onAdminChange: (value: string) => void setParams({ admin: value, page: 1 }),
+    onDateChange: (value: string) => void setParams({ date: value, page: 1 }),
     onPageChange: (nextPage: number) => void setParams({ page: nextPage }),
     onResetFilters: resetFilters,
-    onRefresh: resetFilters,
-    onExportCsv: () => exportActivityLogsCsv(filteredLogs),
+    onRefresh: () => void query.refetch(),
+    onExportCsv: () => exportActivityLogsCsv(logs),
     onSelectLog: (log: AuditLogEntry) => setSelectedLogId(log.id),
     onOpenLogDetails: (log: AuditLogEntry) => {
       setSelectedLogId(log.id);
@@ -95,4 +73,4 @@ export function useActivityLog() {
     },
     onCloseLogDetails: () => setDialogLog(null),
   };
-}
+};

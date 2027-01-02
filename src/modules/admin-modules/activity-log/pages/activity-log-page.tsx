@@ -19,13 +19,14 @@ export const ActivityLogPage = () => {
         exportDisabled={activityLog.totalItems === 0}
       />
 
-      <ActivityLogStats />
+      <ActivityLogStats kpis={activityLog.kpis} />
 
       <ActivityLogFilters
         search={activityLog.search}
         module={activityLog.module}
         action={activityLog.action}
         admin={activityLog.admin}
+        date={activityLog.date}
         moduleOptions={activityLog.moduleOptions}
         actionOptions={activityLog.actionOptions}
         adminOptions={activityLog.adminOptions}
@@ -33,6 +34,7 @@ export const ActivityLogPage = () => {
         onModuleChange={activityLog.onModuleChange}
         onActionChange={activityLog.onActionChange}
         onAdminChange={activityLog.onAdminChange}
+        onDateChange={activityLog.onDateChange}
         onResetFilters={activityLog.onResetFilters}
       />
 

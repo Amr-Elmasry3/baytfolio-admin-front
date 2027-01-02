@@ -22,9 +22,7 @@ export const ActivityLogMetaTimestamp = ({
         {log.time}
       </p>
 
-      <p className="text-[11px] text-text-secondary">
-        {activityLogCopy.dialogDate}
-      </p>
+      <p className="text-[11px] text-text-secondary">{log.date}</p>
     </div>
   );
 };

@@ -8,7 +8,8 @@ type StatSyle = {
 };
 export type StatsStyles = Record<string, StatSyle>;
 
-export type AuditStateValue = string | number | boolean | string[];
+export type AuditStateValue =
+  string | number | boolean | null | string[] | Record<string, unknown>;
 
 export type AuditState = Record<string, AuditStateValue>;
 
@@ -21,6 +22,7 @@ export interface AuditAdmin {
 export interface AuditLogEntry {
   id: string;
   time: string;
+  date: string;
   relativeTime: string;
   admin: AuditAdmin;
   action: string;
@@ -48,7 +50,7 @@ export interface AuditLogEntry {
 export interface ActivityLogStat {
   key: string;
   title: string;
-  value: number;
+  value: number | null;
   badge?: string;
   subtitle?: string;
   footerStart: string;
@@ -62,4 +64,5 @@ export interface ActivityLogFilters {
   module: string;
   action: string;
   admin: string;
+  date: string;
 }

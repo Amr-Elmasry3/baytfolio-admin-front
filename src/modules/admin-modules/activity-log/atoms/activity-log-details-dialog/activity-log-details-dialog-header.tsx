@@ -1,4 +1,5 @@
 import { BtnV2 } from "@/shared/components/common";
+import { toast } from "@/shared/lib/toast";
 import { DialogTitle } from "@/shared/components/ui";
 
 import { Copy, FileText, Printer } from "lucide-react";
@@ -37,12 +38,38 @@ export const ActivityLogDetailsDialogHeader = ({
       </div>
 
       <div className="flex flex-wrap items-center gap-2">
-        <BtnV2 type="button" size={"lg"} variant={"white"}>
+        <BtnV2
+          type="button"
+          size={"lg"}
+          variant={"white"}
+          onClick={() => window.print()}
+        >
           <Printer className="size-3.5" />
           {activityLogCopy.printExport}
         </BtnV2>
 
-        <BtnV2 type="button" size={"lg"} variant={"white"}>
+        <BtnV2
+          type="button"
+          size={"lg"}
+          variant={"white"}
+          onClick={() => {
+            void navigator.clipboard
+              .writeText(
+                JSON.stringify(
+                  {
+                    previousState: log.previousState,
+                    newState: log.newState,
+                  },
+                  null,
+                  2,
+                ),
+              )
+              .then(() => toast.success(activityLogCopy.copiedToast))
+              .catch(() =>
+                toast.error("غير متاح حاليًا، حاول مرة أخرى لاحقًا"),
+              );
+          }}
+        >
           <Copy className="size-3.5" />
           {activityLogCopy.copyJson}
         </BtnV2>

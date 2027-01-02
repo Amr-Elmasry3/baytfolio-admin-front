@@ -1,9 +1,60 @@
 import { StatCardIcon, Progress } from "@/shared/components/ui";
 
-import { statsStyles } from "../constants/activity-log.constants";
-import { activityLogStats } from "../data/activity-log-stats.data";
+import { IdCard, ScrollText, ShieldAlert, ShieldCheck } from "lucide-react";
 
-export const ActivityLogStats = () => {
+import { statsStyles } from "../constants/activity-log.constants";
+
+import type { ActivityLogKpis } from "../api/activity-log.api";
+import type { ActivityLogStat } from "../types/activity-log.types";
+
+interface ActivityLogStatsProps {
+  kpis: ActivityLogKpis | null;
+}
+
+export const ActivityLogStats = ({ kpis }: ActivityLogStatsProps) => {
+  const activityLogStats: ActivityLogStat[] = [
+    {
+      key: "total",
+      title: "إجمالي العمليات اليوم",
+      value: kpis?.today ?? null,
+      footerStart: "معدل النشاط التخيلي",
+      footerEnd: "—",
+      progress: 68,
+      icon: ScrollText,
+    },
+    {
+      key: "critical",
+      title: "الإجراءات الحساسة / الحرجة",
+      value: kpis?.sensitiveCount ?? null,
+      badge: "تتطلب تدقيقًا",
+      footerStart: "صلاحيات، كاش، إيقافات",
+      footerEnd: "—",
+      progress: 40,
+      icon: ShieldAlert,
+    },
+    {
+      key: "admins",
+      title: "المشرفون المتفاعلون اليوم",
+      value: kpis?.uniqueAdmins ?? null,
+      subtitle:
+        kpis?.totalAdmins != null
+          ? `من أصل ${kpis.totalAdmins} مسؤول`
+          : undefined,
+      footerStart: "جلسات نشطة حاليًا",
+      footerEnd: "—",
+      progress: 58,
+      icon: IdCard,
+    },
+    {
+      key: "denied",
+      title: "محاولات الوصول المرفوضة",
+      value: kpis?.rejectedAttempts ?? null,
+      footerStart: "جدار الحماية الإداري (WAF)",
+      footerEnd: "—",
+      progress: 100,
+      icon: ShieldCheck,
+    },
+  ];
   return (
     <section className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
       {activityLogStats.map((stat) => (
@@ -41,7 +92,7 @@ export const ActivityLogStats = () => {
           </div>
 
           <p className="mt-3 text-3xl font-bold leading-none text-primary">
-            {stat.value}
+            {stat.value ?? "—"}
           </p>
 
           <div className="mt-3 flex items-center justify-between gap-2 text-[11px]">

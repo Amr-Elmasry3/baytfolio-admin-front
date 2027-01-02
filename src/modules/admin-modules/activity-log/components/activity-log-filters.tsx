@@ -19,6 +19,7 @@ interface ActivityLogFiltersProps {
   module: string;
   action: string;
   admin: string;
+  date: string;
   moduleOptions: FilterOption[];
   actionOptions: FilterOption[];
   adminOptions: FilterOption[];
@@ -26,6 +27,7 @@ interface ActivityLogFiltersProps {
   onModuleChange: (value: string) => void;
   onActionChange: (value: string) => void;
   onAdminChange: (value: string) => void;
+  onDateChange: (value: string) => void;
   onResetFilters: () => void;
 }
 
@@ -34,6 +36,7 @@ export const ActivityLogFilters = ({
   module,
   action,
   admin,
+  date,
   moduleOptions,
   actionOptions,
   adminOptions,
@@ -41,6 +44,7 @@ export const ActivityLogFilters = ({
   onModuleChange,
   onActionChange,
   onAdminChange,
+  onDateChange,
   onResetFilters,
 }: ActivityLogFiltersProps) => {
   return (
@@ -70,7 +74,7 @@ export const ActivityLogFilters = ({
         onChange={onAdminChange}
       />
 
-      <DateFilterInput />
+      <DateFilterInput value={date} onChange={onDateChange} />
 
       <BtnV2
         type="button"

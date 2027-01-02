@@ -55,11 +55,15 @@ export const DiffStateBox = ({
         </span>
       </div>
 
-      <DiffJsonLines
-        lines={buildDiffLines(state, compareTo)}
-        variant={variant}
-        showSigns={showSigns}
-      />
+      {Object.keys(state).length > 0 ? (
+        <DiffJsonLines
+          lines={buildDiffLines(state, compareTo)}
+          variant={variant}
+          showSigns={showSigns}
+        />
+      ) : (
+        <p className="p-3 text-xs text-text-secondary">لا يوجد حاليًا</p>
+      )}
     </div>
   );
 };

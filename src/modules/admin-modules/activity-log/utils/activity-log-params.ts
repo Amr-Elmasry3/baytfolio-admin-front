@@ -10,4 +10,5 @@ export const activityLogParams = {
   module: parseAsString.withDefault(allFilterValue),
   action: parseAsString.withDefault(allFilterValue),
   admin: parseAsString.withDefault(allFilterValue),
+  date: parseAsString.withDefault(""),
 };

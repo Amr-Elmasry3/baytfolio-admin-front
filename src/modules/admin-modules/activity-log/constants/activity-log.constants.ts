@@ -1,6 +1,6 @@
 import { type StatsStyles } from "../types/activity-log.types";
 
-export const activityLogPageSize = 6;
+export const activityLogPageSize = 10;
 
 export const allFilterValue = "all";
 
@@ -16,7 +16,7 @@ export const activityLogCopy = {
   allAdmins: "كافة المشرفين",
   resetFilters: "إعادة ضبط الفلاتر",
   tableTitle: "سجل التدقيق الزمني المباشر",
-  emptyState: "لا توجد سجلات مطابقة لمعايير البحث الحالية",
+  emptyState: "لا يوجد حاليًا",
   diffPanelTitle: "فحص التغيير (Diff) Payload",
   statesComparison: "مقارنة الحالات (قبل / بعد):",
   previousState: "الحالة السابقة (Previous State)",
