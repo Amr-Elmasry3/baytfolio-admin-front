@@ -19,6 +19,8 @@ const LOGIN_METHOD_LABELS: Record<UserLoginMethod, string> = {
 
 const STATUS_LABELS: Record<UserStatus, string> = {
   active: "Active",
+  inactive: "Inactive",
+  pending_password: "Pending Password",
   suspended: "Suspended",
   pending_deletion: "Pending Deletion",
   deleted: "Deleted",

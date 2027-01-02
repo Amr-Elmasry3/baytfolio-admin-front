@@ -12,8 +12,22 @@ export default function UserDetailsPage() {
     currentStatus,
     statusLabel,
     loginMethodLabel,
+    canBlock,
+    isBlocking,
+    isLoading,
     handleBlockUser,
   } = useUserDetails();
+
+  if (isLoading) {
+    return (
+      <div
+        dir="rtl"
+        className="rounded-lg border border-border-subtle bg-card p-8 text-center"
+      >
+        جاري التحميل...
+      </div>
+    );
+  }
 
   if (!user) {
     return (
@@ -68,7 +82,7 @@ export default function UserDetailsPage() {
                 dir="ltr"
                 className="mr-2 inline-block rounded bg-background px-2 py-1 text-users-text-secondary"
               >
-                #{user.id}-EG
+                {user.userRef ?? `#${user.id}-EG`}
               </span>
             </p>
           </div>
@@ -87,6 +101,10 @@ export default function UserDetailsPage() {
         <UserDetailsCard user={user} />
         <UserAccountStatusCard
           status={currentStatus}
+          statusLabel={user.statusLabel}
+          statusDescription={user.statusDescription}
+          canBlock={canBlock}
+          isBlocking={isBlocking}
           onBlock={handleBlockUser}
         />
       </div>

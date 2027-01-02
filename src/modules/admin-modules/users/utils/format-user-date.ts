@@ -1,9 +1,13 @@
 export function formatUserDate(date: string) {
-  return new Intl.DateTimeFormat("en-GB").format(new Date(date));
+  const parsed = new Date(date);
+  return Number.isNaN(parsed.getTime())
+    ? date
+    : new Intl.DateTimeFormat("en-GB").format(parsed);
 }
 
 export function formatUserLastLogin(date: string) {
   const loginDate = new Date(date);
+  if (Number.isNaN(loginDate.getTime())) return date;
   const today = new Date();
   const yesterday = new Date(today);
   yesterday.setDate(today.getDate() - 1);

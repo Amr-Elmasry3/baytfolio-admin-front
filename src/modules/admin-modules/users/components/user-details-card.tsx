@@ -15,9 +15,12 @@ export default function UserDetailsCard({ user }: UserDetailsCardProps) {
     { label: "البريد الإلكتروني", value: user.email },
     {
       label: "طريقة تسجيل الدخول",
-      value: LOGIN_METHOD_LABELS[user.loginMethod],
+      value: user.loginMethodLabel ?? LOGIN_METHOD_LABELS[user.loginMethod],
     },
-    { label: "تاريخ إنشاء الحساب", value: formatUserDate(user.createdAt) },
+    {
+      label: "تاريخ إنشاء الحساب",
+      value: user.createdAt ? formatUserDate(user.createdAt) : "—",
+    },
   ];
 
   return (

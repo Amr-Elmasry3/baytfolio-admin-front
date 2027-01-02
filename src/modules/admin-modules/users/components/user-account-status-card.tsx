@@ -6,11 +6,19 @@ import type { UserStatus } from "../types/user";
 
 interface UserAccountStatusCardProps {
   status: UserStatus;
+  statusLabel?: string;
+  statusDescription?: string;
+  canBlock?: boolean;
+  isBlocking?: boolean;
   onBlock: () => void;
 }
 
 export default function UserAccountStatusCard({
   status,
+  statusLabel,
+  statusDescription,
+  canBlock = status === "active",
+  isBlocking = false,
   onBlock,
 }: UserAccountStatusCardProps) {
   const config = USER_STATUS_CONFIG[status];
@@ -30,23 +38,24 @@ export default function UserAccountStatusCard({
           className={`mb-3 flex items-center gap-2 font-semibold ${config.color}`}
         >
           <span className={`size-2 rounded-full ${config.dot}`} />
-          {config.label}
+          {statusLabel ?? config.label}
         </div>
         <p className="text-xs leading-6 text-users-text-secondary">
-          {config.description}
+          {statusDescription ?? config.description}
         </p>
       </div>
 
       <div className="mt-auto border-t border-users-panel-divider pt-5">
-        {status === "active" && (
+        {canBlock && (
           <Button
             unstyled
             type="button"
             onClick={onBlock}
+            disabled={isBlocking}
             className="flex h-9 cursor-pointer items-center gap-2 rounded-md border border-users-action-border px-3 text-xs font-medium text-users-action-fg transition hover:bg-users-action-hover"
           >
             <Ban size={14} />
-            حظر المستخدم
+            {isBlocking ? "جاري الحظر..." : "حظر المستخدم"}
           </Button>
         )}
       </div>

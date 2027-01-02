@@ -1,8 +1,13 @@
 import { StatCard } from "@/shared/components/ui";
 import { getUsersStats } from "../utils/users-stats-view";
+import type { UsersStats as UsersStatsData } from "../types/user";
 
-export default function UsersStats() {
-  const statsItems = getUsersStats();
+export default function UsersStats({
+  stats,
+}: {
+  stats?: UsersStatsData | null;
+}) {
+  const statsItems = getUsersStats(stats);
 
   return (
     <section

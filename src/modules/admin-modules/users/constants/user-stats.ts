@@ -31,7 +31,6 @@ export const USER_STATS_CONFIG: UserStatConfig[] = [
   {
     key: "activeUsers",
     title: "المستخدمون النشطون",
-    percentage: "96.5%",
     description: "حسابات مكتملة دون قيود أمنية",
     icon: UserRoundCheck,
     iconColor: "text-users-stat-success-fg",

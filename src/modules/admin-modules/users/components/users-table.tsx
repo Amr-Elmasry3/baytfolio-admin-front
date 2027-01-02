@@ -45,7 +45,7 @@ export default function UsersTable({ users }: UsersTableProps) {
             ) : (
               <TableRow>
                 <TableCell colSpan={8} presentation="empty">
-                  لا توجد نتائج مطابقة لبحثك
+                  لا يوجد حاليًا
                 </TableCell>
               </TableRow>
             )}

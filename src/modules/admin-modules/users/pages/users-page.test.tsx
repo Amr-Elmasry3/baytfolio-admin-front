@@ -1,3 +1,4 @@
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { render } from "@testing-library/react";
 import { NuqsTestingAdapter } from "nuqs/adapters/testing";
 import { MemoryRouter, Route, Routes, useLocation } from "react-router";
@@ -20,25 +21,27 @@ function renderUsersAt(search: string) {
   let latestSearch = "";
 
   render(
-    <NuqsTestingAdapter searchParams={search}>
-      <MemoryRouter initialEntries={[`/users${search}`]}>
-        <Routes>
-          <Route
-            path="/users"
-            element={
-              <>
-                <UsersPage />
-                <LocationTracker
-                  onLocationChange={(nextSearch) => {
-                    latestSearch = nextSearch;
-                  }}
-                />
-              </>
-            }
-          />
-        </Routes>
-      </MemoryRouter>
-    </NuqsTestingAdapter>,
+    <QueryClientProvider client={new QueryClient()}>
+      <NuqsTestingAdapter searchParams={search}>
+        <MemoryRouter initialEntries={[`/users${search}`]}>
+          <Routes>
+            <Route
+              path="/users"
+              element={
+                <>
+                  <UsersPage />
+                  <LocationTracker
+                    onLocationChange={(nextSearch) => {
+                      latestSearch = nextSearch;
+                    }}
+                  />
+                </>
+              }
+            />
+          </Routes>
+        </MemoryRouter>
+      </NuqsTestingAdapter>
+    </QueryClientProvider>,
   );
 
   return latestSearch;

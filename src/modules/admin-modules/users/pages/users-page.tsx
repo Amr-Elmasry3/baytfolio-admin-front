@@ -22,6 +22,7 @@ export default function UsersPage() {
     totalPages,
     totalItems,
     paginatedUsers,
+    stats,
     onSearchChange,
     onStatusChange,
     onLoginMethodChange,
@@ -68,7 +69,7 @@ export default function UsersPage() {
         </Button>
       </div>
 
-      <UsersStats />
+      <UsersStats stats={stats} />
 
       <UsersFilters
         search={search}

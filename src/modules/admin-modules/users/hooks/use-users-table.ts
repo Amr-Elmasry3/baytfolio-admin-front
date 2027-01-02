@@ -29,15 +29,18 @@ export function useUsersTable(users: User[]) {
     phone: user.phone,
     email: user.email,
     avatarInitial: user.avatarInitial,
-    loginMethodLabel: TABLE_LOGIN_METHOD_LABELS[user.loginMethod],
-    createdAtFormatted: formatUserDate(user.createdAt),
-    lastLoginFormatted: formatUserLastLogin(user.lastLogin),
-    statusLabel: USER_STATUS_CONFIG[user.status].tableLabel,
+    loginMethodLabel:
+      user.loginMethodLabel ?? TABLE_LOGIN_METHOD_LABELS[user.loginMethod],
+    createdAtFormatted: user.createdAt ? formatUserDate(user.createdAt) : "—",
+    lastLoginFormatted: user.lastLogin
+      ? formatUserLastLogin(user.lastLogin)
+      : "—",
+    statusLabel: user.statusLabel ?? USER_STATUS_CONFIG[user.status].tableLabel,
     statusBadgeClass: USER_STATUS_CONFIG[user.status].badgeClass,
   }));
 
   return {
     rows,
-    onRowClick: (userId: string) => navigate(`/users/${userId}`),
+    onRowClick: (userId: string) => navigate(`/admin/users/${userId}`),
   };
 }
