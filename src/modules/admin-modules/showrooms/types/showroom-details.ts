@@ -2,6 +2,7 @@ import type { Showroom } from "./showroom";
 
 export type ShowroomDetails = Showroom & {
   email: string;
+  joinRequestReference?: string;
   description: string;
 
   contract: {
@@ -23,6 +24,7 @@ export type ShowroomDetails = Showroom & {
   owner: {
     name: string;
     email: string;
+    joinRequestReference?: string;
     accountEmail: string;
   };
 };

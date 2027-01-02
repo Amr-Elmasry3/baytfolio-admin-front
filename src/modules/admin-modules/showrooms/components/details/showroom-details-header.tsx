@@ -2,6 +2,8 @@ import { Button } from "@/shared/components/ui/button";
 import { ArrowRight, Clock3, FileText } from "lucide-react";
 import { useNavigate } from "react-router";
 
+import { toast } from "@/shared/lib/toast";
+
 import type { ShowroomDetails } from "../../types/showroom-details";
 import ShowroomDetailsHeaderMeta from "./showroom-details-header-meta";
 import ShowroomDetailsTabs, {
@@ -56,15 +58,27 @@ export default function ShowroomDetailsHeader({
         <ShowroomDetailsHeaderMeta
           showroom={showroom}
           initials={initials}
-          activityLabel={activityLabels[showroom.activity]}
+          activityLabel={
+            showroom.activityLabel ?? activityLabels[showroom.activity]
+          }
         />
 
         <div className="flex shrink-0 flex-wrap justify-start gap-2.5 min-[1501px]:col-start-3 min-[1501px]:row-start-1 min-[1501px]:justify-self-start">
-          <Button unstyled type="button" presentation="showroom-header-action">
+          <Button
+            unstyled
+            type="button"
+            presentation="showroom-header-action"
+            onClick={() => toast.info("سجل النشاط غير متاح حاليًا")}
+          >
             <Clock3 size={18} />
             عرض سجل النشاط
           </Button>
-          <Button unstyled type="button" presentation="showroom-header-action">
+          <Button
+            unstyled
+            type="button"
+            presentation="showroom-header-action"
+            onClick={() => toast.info("فتح طلب الانضمام غير متاح حاليًا")}
+          >
             <FileText size={18} />
             فتح طلب الانضمام
           </Button>

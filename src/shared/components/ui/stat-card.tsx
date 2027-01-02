@@ -23,7 +23,7 @@ export function StatCardIcon({ icon: Icon, className }: StatCardIconProps) {
 
 type StatCardProps = {
   title: string;
-  value: number;
+  value: number | string;
   description: string;
   icon: LucideIcon;
   iconClassName?: string;
@@ -71,7 +71,9 @@ export function StatCard({
                 valueClassName,
               )}
             >
-              {value.toLocaleString("en-US")}
+              {typeof value === "number"
+                ? value.toLocaleString("en-US")
+                : value}
             </h3>
 
             {valueAdornment}

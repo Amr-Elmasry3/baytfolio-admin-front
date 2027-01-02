@@ -12,7 +12,7 @@ import ShowroomsFilterSelects from "./showrooms-filter-selects";
 export type ShowroomsFiltersState = {
   search: string;
   activity: "all" | ShowroomActivity;
-  showroomStatus: "all" | ShowroomStatus;
+  showroomStatus: "all" | Extract<ShowroomStatus, "active" | "suspended">;
   contractStatus: "all" | ContractStatus;
   sort: "latest" | "oldest" | "name";
 };

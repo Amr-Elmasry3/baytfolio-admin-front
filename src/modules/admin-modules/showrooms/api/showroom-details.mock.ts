@@ -48,6 +48,7 @@ export const getShowroomDetails = (
 
   return {
     ...showroom,
+    joinRequestReference: showroom.reference,
     email: details?.email ?? `manager${showroom.id}@example.com`,
     description:
       details?.description ?? "بيانات تجريبية خاصة بالمعرض أو المصنع.",

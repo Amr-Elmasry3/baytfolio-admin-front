@@ -4,8 +4,12 @@ interface ShowroomPromotionCardProps {
   showroom: ShowroomDetails;
 }
 
-const formatDate = (date: string) =>
-  new Intl.DateTimeFormat("en-GB").format(new Date(date));
+const formatDate = (date: string) => {
+  const parsed = new Date(date);
+  return date && !Number.isNaN(parsed.getTime())
+    ? new Intl.DateTimeFormat("en-GB").format(parsed)
+    : "—";
+};
 
 const statusLabels = {
   active: "نشط",
@@ -47,7 +51,7 @@ export default function ShowroomPromotionCard({
           ملاحظة
         </p>
         <p className="text-xs leading-6 text-users-text-secondary">
-          {promotion.notes}
+          {promotion.notes || "لا يوجد حاليًا"}
         </p>
       </div>
     </section>

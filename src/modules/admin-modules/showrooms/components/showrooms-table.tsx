@@ -13,6 +13,7 @@ import ShowroomTableRow from "./showroom-table-row";
 
 interface ShowroomsTableProps {
   showrooms: Showroom[];
+  emptyLabel?: string;
 }
 
 const tableHeadings = [
@@ -27,11 +28,14 @@ const tableHeadings = [
   "الإجراءات",
 ];
 
-export default function ShowroomsTable({ showrooms }: ShowroomsTableProps) {
+export default function ShowroomsTable({
+  showrooms,
+  emptyLabel = "لا يوجد حاليًا",
+}: ShowroomsTableProps) {
   const navigate = useNavigate();
 
   const handleShowroomClick = (showroomId: string) => {
-    navigate(`/showrooms/${showroomId}`);
+    navigate(showroomId);
   };
 
   return (
@@ -66,7 +70,7 @@ export default function ShowroomsTable({ showrooms }: ShowroomsTableProps) {
             ) : (
               <TableRow>
                 <TableCell colSpan={9} presentation="empty">
-                  لا توجد نتائج مطابقة لبحثك
+                  {emptyLabel}
                 </TableCell>
               </TableRow>
             )}

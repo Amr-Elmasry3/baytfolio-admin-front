@@ -13,7 +13,16 @@ import ShowroomDetailsNotFound from "../components/details/showroom-details-not-
 
 export default function ShowroomDetailsPage() {
   const { showroomId } = useParams<{ showroomId: string }>();
-  const { showroom, activeTab, setActiveTab } = useShowroomDetails(showroomId);
+  const { showroom, activeTab, setActiveTab, isLoading } =
+    useShowroomDetails(showroomId);
+
+  if (isLoading) {
+    return (
+      <p className="py-10 text-center text-sm text-text-muted">
+        جاري تحميل بيانات المعرض...
+      </p>
+    );
+  }
 
   if (!showroom) {
     return <ShowroomDetailsNotFound />;

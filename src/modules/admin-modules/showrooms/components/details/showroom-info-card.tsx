@@ -1,4 +1,6 @@
 import { Button } from "@/shared/components/ui/button";
+import { toast } from "@/shared/lib/toast";
+
 import type { ShowroomDetails } from "../../types/showroom-details";
 import ShowroomDetailField from "./showroom-detail-field";
 
@@ -32,6 +34,7 @@ export default function ShowroomInfoCard({ showroom }: ShowroomInfoCardProps) {
         <Button
           unstyled
           type="button"
+          onClick={() => toast.info("تعديل بيانات المعرض غير متاح حاليًا")}
           className="cursor-pointer rounded-lg border border-border-warm bg-users-stat-neutral-bg px-4 py-2.5 text-sm font-semibold text-users-text-primary transition-colors hover:bg-users-surface"
         >
           تعديل بيانات المعرض
@@ -42,7 +45,7 @@ export default function ShowroomInfoCard({ showroom }: ShowroomInfoCardProps) {
         <ShowroomDetailField label="اسم المعرض" value={showroom.name} />
         <ShowroomDetailField
           label="نوع النشاط"
-          value={activityLabels[showroom.activity]}
+          value={showroom.activityLabel ?? activityLabels[showroom.activity]}
         />
         <ShowroomDetailField label="اسم المسؤول" value={showroom.managerName} />
         <ShowroomDetailField

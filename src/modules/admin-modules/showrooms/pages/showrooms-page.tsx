@@ -15,6 +15,10 @@ export default function ShowroomsPage() {
     totalItems,
     pageSize,
     paginatedShowrooms,
+    kpis,
+    isLoading,
+    isError,
+    handleExportCsv,
     handleFiltersChange,
     handleReset,
     handlePageSizeChange,
@@ -23,14 +27,24 @@ export default function ShowroomsPage() {
 
   return (
     <div dir="rtl" className="space-y-5">
-      <ShowroomsHeader />
-      <ShowroomsStats />
+      <ShowroomsHeader onExportClick={handleExportCsv} />
+      <ShowroomsStats kpis={kpis} />
       <ShowroomsFilters
         filters={filters}
         onFiltersChange={handleFiltersChange}
         onReset={handleReset}
       />
-      <ShowroomsTable showrooms={paginatedShowrooms} />
+      {isLoading ? (
+        <p className="py-10 text-center text-sm text-text-muted">
+          جاري تحميل المعارض...
+        </p>
+      ) : isError ? (
+        <p className="py-10 text-center text-sm text-text-muted">
+          تعذر تحميل المعارض حاليًا، حاول مرة أخرى لاحقًا
+        </p>
+      ) : (
+        <ShowroomsTable showrooms={paginatedShowrooms} />
+      )}
       <ShowroomsPagination
         currentPage={displayPage}
         totalPages={totalPages}

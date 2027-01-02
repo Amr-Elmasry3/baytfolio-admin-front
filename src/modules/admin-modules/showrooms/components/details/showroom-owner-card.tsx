@@ -1,6 +1,8 @@
 import { Button } from "@/shared/components/ui/button";
 import { KeyRound } from "lucide-react";
 
+import { toast } from "@/shared/lib/toast";
+
 import type { ShowroomDetails } from "../../types/showroom-details";
 import ShowroomDetailField from "./showroom-detail-field";
 
@@ -45,6 +47,9 @@ export default function ShowroomOwnerCard({
         <Button
           unstyled
           type="button"
+          onClick={() =>
+            toast.info("إعادة إرسال رابط إعداد كلمة المرور غير متاح حاليًا")
+          }
           className="inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-xl border border-users-panel-border bg-users-surface px-4 py-3 text-sm font-semibold text-users-text-primary shadow-sm transition-colors hover:bg-users-stat-neutral-bg"
         >
           <KeyRound size={17} />

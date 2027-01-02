@@ -4,6 +4,7 @@ import type { ShowroomStatus } from "../types/showroom";
 
 interface ShowroomStatusBadgeProps {
   status: ShowroomStatus;
+  label?: string;
 }
 
 const statusConfig: Record<
@@ -18,10 +19,19 @@ const statusConfig: Record<
     label: "موقوف",
     className: "bg-status-suspended-bg text-status-suspended-fg",
   },
+  draft: {
+    label: "مسودة",
+    className: "bg-status-pending-bg text-status-pending-fg",
+  },
+  pending: {
+    label: "معلق",
+    className: "bg-status-pending-bg text-status-pending-fg",
+  },
 };
 
 export default function ShowroomStatusBadge({
   status,
+  label,
 }: ShowroomStatusBadgeProps) {
   const config = statusConfig[status];
 
@@ -30,7 +40,7 @@ export default function ShowroomStatusBadge({
       variant="outline"
       className={`whitespace-nowrap border-transparent px-3 py-1 text-xs font-medium ${config.className}`}
     >
-      {config.label}
+      {label ?? config.label}
     </Badge>
   );
 }

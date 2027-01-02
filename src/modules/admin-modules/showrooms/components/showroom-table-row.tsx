@@ -25,15 +25,21 @@ export default function ShowroomTableRow({
       <ShowroomTableRowIdentity showroom={showroom} />
 
       <TableCell presentation="secondary">
-        {activityLabels[showroom.activity]}
+        {showroom.activityLabel ?? activityLabels[showroom.activity]}
       </TableCell>
 
       <TableCell presentation="standard">
-        <ShowroomStatusBadge status={showroom.status} />
+        <ShowroomStatusBadge
+          status={showroom.status}
+          label={showroom.statusLabel}
+        />
       </TableCell>
 
       <TableCell presentation="standard">
-        <ContractStatusBadge status={showroom.contractStatus} />
+        <ContractStatusBadge
+          status={showroom.contractStatus}
+          label={showroom.contractStatusLabel}
+        />
       </TableCell>
 
       <TableCell presentation="secondary">

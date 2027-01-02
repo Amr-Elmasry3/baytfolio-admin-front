@@ -1,6 +1,7 @@
 import { Download, Plus } from "lucide-react";
 
 import { Button } from "@/shared/components/ui";
+import { toast } from "@/shared/lib/toast";
 
 type ShowroomsHeaderProps = {
   onAddClick?: () => void;
@@ -8,7 +9,7 @@ type ShowroomsHeaderProps = {
 };
 
 export default function ShowroomsHeader({
-  onAddClick,
+  onAddClick = () => toast.info("تسجيل جهة جديدة غير متاح حاليًا"),
   onExportClick,
 }: ShowroomsHeaderProps) {
   return (

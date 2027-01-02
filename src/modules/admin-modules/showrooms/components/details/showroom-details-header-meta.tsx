@@ -23,7 +23,10 @@ export default function ShowroomDetailsHeaderMeta({
           <h1 className="text-xl font-bold text-users-text-primary sm:text-2xl lg:text-3xl">
             {showroom.name}
           </h1>
-          <ShowroomStatusBadge status={showroom.status} />
+          <ShowroomStatusBadge
+            status={showroom.status}
+            label={showroom.statusLabel}
+          />
           <span className="rounded-lg border border-border-warm bg-users-stat-neutral-bg px-3 py-1.5 text-xs font-medium text-users-text-secondary sm:text-sm">
             {activityLabel}
           </span>
@@ -47,15 +50,17 @@ export default function ShowroomDetailsHeaderMeta({
           </span>
         </div>
 
-        <p className="text-sm text-users-text-muted">
-          طلب الانضمام المعتمد:{" "}
-          <span
-            dir="ltr"
-            className="inline-block font-semibold text-users-text-primary underline"
-          >
-            #APP-{showroom.reference}
-          </span>
-        </p>
+        {showroom.joinRequestReference && (
+          <p className="text-sm text-users-text-muted">
+            طلب الانضمام المعتمد:{" "}
+            <span
+              dir="ltr"
+              className="inline-block font-semibold text-users-text-primary underline"
+            >
+              #APP-{showroom.joinRequestReference}
+            </span>
+          </p>
+        )}
       </div>
     </div>
   );

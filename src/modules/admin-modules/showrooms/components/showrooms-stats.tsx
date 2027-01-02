@@ -2,6 +2,8 @@ import { Ban, BadgeCheck, CalendarClock, Store } from "lucide-react";
 
 import { StatCard } from "@/shared/components/ui";
 
+import type { ShowroomsKpis } from "../api/showrooms.api";
+
 const stats = [
   {
     title: "إجمالي المعارض والمصانع",
@@ -41,18 +43,31 @@ const stats = [
   },
 ];
 
-export default function ShowroomsStats() {
+export default function ShowroomsStats({
+  kpis,
+}: {
+  kpis?: ShowroomsKpis | null;
+}) {
+  const values =
+    kpis === undefined
+      ? stats.map((stat) => stat.value)
+      : [
+          kpis?.totalShowrooms ?? "—",
+          "—",
+          kpis?.suspendedOrInactive ?? "—",
+          kpis?.needingRenewal ?? "—",
+        ];
   return (
     <section
       dir="rtl"
       aria-label="إحصائيات المعارض والمصانع"
       className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4"
     >
-      {stats.map((stat) => (
+      {stats.map((stat, index) => (
         <StatCard
           key={stat.title}
           title={stat.title}
-          value={stat.value}
+          value={values[index]}
           description={stat.description}
           icon={stat.icon}
           iconClassName={stat.iconClassName}

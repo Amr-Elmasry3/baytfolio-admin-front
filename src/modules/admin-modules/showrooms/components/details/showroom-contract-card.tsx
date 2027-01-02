@@ -7,8 +7,12 @@ interface ShowroomContractCardProps {
   onNavigate?: () => void;
 }
 
-const formatDate = (date: string) =>
-  new Intl.DateTimeFormat("en-GB").format(new Date(date));
+const formatDate = (date: string) => {
+  const parsed = new Date(date);
+  return date && !Number.isNaN(parsed.getTime())
+    ? new Intl.DateTimeFormat("en-GB").format(parsed)
+    : "—";
+};
 
 export default function ShowroomContractCard({
   showroom,
