@@ -1,5 +1,6 @@
-import { Button } from "@/shared/components/ui/button";
+import { Link } from "react-router";
 import {
+  TableCell,
   Table,
   TableHeader,
   TableBody,
@@ -29,13 +30,12 @@ export default function ExpiringContractsTable({
           </p>
         </div>
 
-        <Button
-          unstyled
-          type="button"
+        <Link
+          to="/admin/showrooms"
           className="shrink-0 cursor-pointer text-sm font-medium text-text-primary transition-colors hover:text-text-secondary"
         >
           عرض الكل
-        </Button>
+        </Link>
       </div>
 
       <div className="overflow-x-auto">
@@ -53,6 +53,16 @@ export default function ExpiringContractsTable({
           </TableHeader>
 
           <TableBody>
+            {contracts.length === 0 && (
+              <TableRow>
+                <TableCell
+                  colSpan={5}
+                  className="py-10 text-center text-text-muted"
+                >
+                  لا يوجد حاليًا
+                </TableCell>
+              </TableRow>
+            )}
             {contracts.map((contract) => (
               <ExpiringContractRow key={contract.id} contract={contract} />
             ))}

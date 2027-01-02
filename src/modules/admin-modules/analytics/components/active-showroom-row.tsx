@@ -47,7 +47,7 @@ export default function ActiveShowroomRow({
 
       <TableCell presentation="analytics-center">
         <Link
-          to={`/showrooms/${showroom.id}`}
+          to={`/admin/showrooms/${showroom.id}`}
           aria-label={`فتح معرض ${showroom.name}`}
           className="inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-md border border-border-subtle bg-card px-3 py-2 text-sm font-medium text-text-primary transition-colors hover:border-brand-navy hover:bg-background"
         >

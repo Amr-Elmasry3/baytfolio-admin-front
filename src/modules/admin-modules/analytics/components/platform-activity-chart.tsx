@@ -1,21 +1,4 @@
-import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from "recharts";
-
-import {
-  ChartContainer,
-  ChartTooltip,
-  ChartTooltipContent,
-  type ChartConfig,
-} from "@/shared/components/ui";
-
-import { activityData } from "../api/analytics.mock";
 import { ACTIVITY_CHART_SERIES } from "../constants/platform-activity-chart";
-
-const chartConfig = Object.fromEntries(
-  ACTIVITY_CHART_SERIES.map((series) => [
-    series.key,
-    { label: series.label, color: series.color },
-  ]),
-) satisfies ChartConfig;
 
 export default function PlatformActivityChart() {
   return (
@@ -29,7 +12,7 @@ export default function PlatformActivityChart() {
             </h2>
           </div>
           <p className="mt-1 text-xs text-text-muted">
-            توزيع النشر، التسجيل، والحملات مقسمة على أسابيع شهر مايو الأربعة
+            توزيع النشر، التسجيل، والحملات خلال الفترة المختارة
           </p>
         </div>
 
@@ -49,49 +32,9 @@ export default function PlatformActivityChart() {
         </div>
       </div>
 
-      <div className="mt-4 w-full overflow-x-auto">
-        <ChartContainer
-          config={chartConfig}
-          dir="ltr"
-          className="aspect-auto h-87.75 w-full min-w-140"
-        >
-          <BarChart accessibilityLayer data={activityData}>
-            <CartesianGrid
-              vertical={false}
-              stroke="var(--color-border-divider)"
-              strokeDasharray="3 4"
-            />
-
-            <XAxis
-              dataKey="week"
-              tickLine={false}
-              axisLine={false}
-              tickMargin={8}
-              tick={{ fontSize: 12, fill: "var(--color-text-secondary)" }}
-            />
-
-            <YAxis
-              domain={[0, 60]}
-              ticks={[0, 15, 30, 45, 60]}
-              tickLine={false}
-              axisLine={false}
-              tickMargin={8}
-              tick={{ fontSize: 12, fill: "var(--color-text-muted)" }}
-            />
-
-            <ChartTooltip cursor={false} content={<ChartTooltipContent />} />
-
-            {ACTIVITY_CHART_SERIES.map((series) => (
-              <Bar
-                key={series.key}
-                dataKey={series.key}
-                fill={`var(--color-${series.key})`}
-                radius={[2, 2, 0, 0]}
-              />
-            ))}
-          </BarChart>
-        </ChartContainer>
-      </div>
+      <p className="mt-4 py-16 text-center text-sm text-text-muted">
+        لا يوجد حاليًا
+      </p>
     </section>
   );
 }

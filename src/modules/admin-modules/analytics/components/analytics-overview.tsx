@@ -2,8 +2,10 @@ import { TrendingUp } from "lucide-react";
 
 import { getAnalyticsOverview } from "../utils/analytics-overview-view";
 
-export default function AnalyticsOverview() {
-  const stats = getAnalyticsOverview();
+import type { AnalyticsData } from "../types/analytics.types";
+
+export default function AnalyticsOverview({ data }: { data?: AnalyticsData }) {
+  const stats = getAnalyticsOverview(data);
 
   return (
     <section className="space-y-4">
@@ -13,7 +15,7 @@ export default function AnalyticsOverview() {
           <h2 className="font-bold text-text-primary">ملخص الفترة</h2>
         </div>
 
-        <p className="text-xs text-text-muted">بيانات شهر مايو المعتمدة</p>
+        <p className="text-xs text-text-muted">بيانات الفترة المختارة</p>
       </div>
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -46,7 +48,7 @@ export default function AnalyticsOverview() {
                 </span>
 
                 <span className="flex shrink-0 items-center gap-1 text-xs font-semibold text-status-active-fg">
-                  {stat.change !== "مستقر" && <TrendingUp size={13} />}
+                  {stat.change !== "—" && <TrendingUp size={13} />}
                   {stat.change}
                 </span>
               </div>

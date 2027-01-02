@@ -1,7 +1,9 @@
 import { getCommercialOverview } from "../utils/commercial-overview-view";
 
-export default function CommercialOverview() {
-  const stats = getCommercialOverview();
+import type { AnalyticsData } from "../types/analytics.types";
+
+export default function CommercialOverview({ data }: { data?: AnalyticsData }) {
+  const stats = getCommercialOverview(data);
 
   return (
     <section className="space-y-4">

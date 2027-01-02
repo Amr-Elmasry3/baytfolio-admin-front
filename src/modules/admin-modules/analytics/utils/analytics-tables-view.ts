@@ -1,22 +1,20 @@
-import { activeShowrooms, expiringContracts } from "../api/analytics.mock";
+import type { AnalyticsData } from "../types/analytics.types";
 
-export function getAnalyticsTables() {
-  const formattedContracts = expiringContracts.map((contract) => {
-    const isExpired = contract.status === "بانتظار التجديد";
-
-    return {
-      ...contract,
-      statusColor: isExpired
-        ? "border-badge-error-fg/30 bg-badge-error-bg text-badge-error-fg"
-        : "border-badge-warning-fg/30 bg-badge-warning-bg text-badge-warning-fg",
-      dateDescriptionColor: isExpired
-        ? "text-badge-error-fg"
-        : "text-badge-warning-fg",
-    };
-  });
-
+export function getAnalyticsTables(data?: AnalyticsData) {
   return {
-    activeShowrooms,
-    expiringContracts: formattedContracts,
+    activeShowrooms: (data?.topShowrooms ?? []).map((showroom) => ({
+      ...showroom,
+      id: String(showroom.id),
+    })),
+    // No expiring-contracts list is returned by the analytics endpoint.
+    expiringContracts: [] as {
+      id: string;
+      name: string;
+      expiry: string;
+      remaining: string;
+      status: string;
+      statusColor: string;
+      dateDescriptionColor: string;
+    }[],
   };
 }

@@ -1,4 +1,5 @@
 import {
+  TableCell,
   Table,
   TableHeader,
   TableBody,
@@ -47,6 +48,16 @@ export default function ActiveShowroomsTable({
           </TableHeader>
 
           <TableBody>
+            {showrooms.length === 0 && (
+              <TableRow>
+                <TableCell
+                  colSpan={5}
+                  className="py-10 text-center text-text-muted"
+                >
+                  لا يوجد حاليًا
+                </TableCell>
+              </TableRow>
+            )}
             {showrooms.map((showroom, index) => (
               <ActiveShowroomRow
                 key={showroom.id}

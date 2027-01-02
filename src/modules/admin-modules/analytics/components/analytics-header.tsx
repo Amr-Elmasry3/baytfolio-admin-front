@@ -3,11 +3,20 @@ import { Button } from "@/shared/components/ui/button";
 import { CalendarDays, RefreshCw } from "lucide-react";
 
 import { ANALYTICS_PERIODS } from "../constants/analytics-overview";
-import { useAnalyticsHeader } from "../hooks/use-analytics-header";
+import type { AnalyticsPeriod } from "../constants/analytics-overview";
 
-export default function AnalyticsHeader() {
-  const header = useAnalyticsHeader();
+interface AnalyticsHeaderProps {
+  period: AnalyticsPeriod;
+  startDate: string;
+  endDate: string;
+  isRefreshing: boolean;
+  onPeriodChange: (period: AnalyticsPeriod) => void;
+  onStartDateChange: (value: string) => void;
+  onEndDateChange: (value: string) => void;
+  onRefresh: () => void;
+}
 
+export default function AnalyticsHeader(header: AnalyticsHeaderProps) {
   return (
     <header className="flex flex-col justify-between gap-4 xl:flex-row xl:items-center">
       <div className="flex items-center gap-3">
@@ -75,9 +84,7 @@ export default function AnalyticsHeader() {
         >
           <RefreshCw
             size={16}
-            className={
-              header.refreshed ? "rotate-180 transition-transform" : ""
-            }
+            className={header.isRefreshing ? "animate-spin" : ""}
           />
         </Button>
       </div>
