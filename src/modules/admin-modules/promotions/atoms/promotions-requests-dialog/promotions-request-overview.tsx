@@ -1,4 +1,5 @@
-import { ExternalLink, Eye } from "lucide-react";
+import { ExternalLink, Eye, Image as ImageIcon } from "lucide-react";
+import { toast } from "sonner";
 
 import { Badge } from "@/shared/components/ui";
 import { BtnV2 } from "@/shared/components/common";
@@ -27,17 +28,23 @@ export const PromotionsRequestOverview = ({
           variant="outline"
           className="border-transparent bg-badge-info-bg px-2.5 py-1 text-[11px] font-medium text-badge-info-fg"
         >
-          ترويج غرفة (Promoted Room)
+          {request.targetTypeLabel || `ترويج ${request.type}`}
         </Badge>
       </div>
 
       <div className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-wrap items-center gap-3">
-          <img
-            src={request.content.image}
-            alt={request.targetTitle}
-            className="h-16 w-24 shrink-0 rounded-lg border border-border object-cover"
-          />
+          {request.content.image ? (
+            <img
+              src={request.content.image}
+              alt={request.targetTitle}
+              className="h-16 w-24 shrink-0 rounded-lg border border-border object-cover"
+            />
+          ) : (
+            <span className="flex h-16 w-24 shrink-0 items-center justify-center rounded-lg border border-border bg-background text-text-secondary">
+              <ImageIcon className="size-5" />
+            </span>
+          )}
 
           <div>
             <p className="text-sm font-bold text-primary">
@@ -50,12 +57,17 @@ export const PromotionsRequestOverview = ({
             </p>
 
             <p className="mt-1 text-[11px] text-text-secondary">
-              المسح: {request.categoryPath}
+              {request.categoryPath}
             </p>
           </div>
         </div>
 
-        <BtnV2 variant="white" size="sm" className="shrink-0 px-3">
+        <BtnV2
+          variant="white"
+          size="sm"
+          className="shrink-0 px-3"
+          onClick={() => toast.info("معاينة الموقع غير متاحة حاليًا")}
+        >
           <ExternalLink className="size-3" />
           معاينة الموقع
         </BtnV2>

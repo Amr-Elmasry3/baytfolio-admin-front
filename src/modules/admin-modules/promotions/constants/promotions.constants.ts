@@ -29,21 +29,33 @@ export const promotionStatusStyles: Record<string, string> = {
   "بانتظار المراجعة": "bg-status-pending-bg text-status-pending-fg",
   مرفوض: "bg-status-suspended-bg text-status-suspended-fg",
   مخفي: "bg-status-deleted-bg text-status-deleted-fg",
+  منتهي: "bg-status-deleted-bg text-status-deleted-fg",
 };
 
-export const promotionTypeOptions = ["all", "غرفة", "باقة", "Banner"];
+export const promotionTypeOptions = [
+  { value: "all", label: "الكل" },
+  { value: "room", label: "غرفة" },
+  { value: "package", label: "باقة" },
+  { value: "banner", label: "Banner" },
+];
+
+export const promotionStatusOptions = [
+  { value: "all", label: "كل الحالات" },
+  { value: "pending", label: "بانتظار المراجعة" },
+  { value: "active", label: "نشط" },
+  { value: "expired", label: "منتهي" },
+  { value: "rejected", label: "مرفوض" },
+];
 
 export const promotionsTabs: PromotionsTabItem[] = [
   {
     value: "current",
     label: "الترويجات الحالية",
-    count: 8,
     icon: Megaphone,
   },
   {
     value: "requests",
     label: "طلبات الترويج",
-    count: 6,
     icon: ClipboardList,
   },
   {

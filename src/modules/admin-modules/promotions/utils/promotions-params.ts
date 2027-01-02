@@ -16,6 +16,6 @@ export const promotionsParams = {
     .withOptions(urlOptions),
   search: parseAsString.withDefault("").withOptions(urlOptions),
   type: parseAsString.withDefault("all").withOptions(urlOptions),
-  status: parseAsString.withDefault("نشط").withOptions(urlOptions),
+  status: parseAsString.withDefault("all").withOptions(urlOptions),
   page: parseAsInteger.withDefault(1).withOptions(urlOptions),
 };

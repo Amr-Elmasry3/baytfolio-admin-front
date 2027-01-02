@@ -12,13 +12,13 @@ import { PromotionsRequestsTableRow } from "./promotions-requests-table-row";
 
 import { useQueryStates } from "nuqs";
 import { promotionsParams } from "../../utils/promotions-params";
+import { usePromotions } from "../../hooks/use-promotions";
 
-import { promotionRequestsData } from "../../data/promotions-requests.data";
-
-const pageSize = 6;
+const pageSize = 10;
 
 export const PromotionsRequests = () => {
   const [{ page }, setParams] = useQueryStates(promotionsParams);
+  const { requests, requestsTotal, isLoading, isError } = usePromotions();
 
   return (
     <div className="promotions-requests">
@@ -48,14 +48,26 @@ export const PromotionsRequests = () => {
         </TableHeader>
 
         <TableBody>
-          {promotionRequestsData.length > 0 ? (
-            promotionRequestsData.map((request) => (
+          {isLoading ? (
+            <TableRow>
+              <TableCell colSpan={9} className="py-10 text-center text-sm">
+                جاري التحميل...
+              </TableCell>
+            </TableRow>
+          ) : isError ? (
+            <TableRow>
+              <TableCell colSpan={9} className="py-10 text-center text-sm">
+                تعذر تحميل البيانات حاليًا
+              </TableCell>
+            </TableRow>
+          ) : requests.length > 0 ? (
+            requests.map((request) => (
               <PromotionsRequestsTableRow key={request.id} request={request} />
             ))
           ) : (
             <TableRow>
               <TableCell colSpan={9} className="py-10 text-center text-sm">
-                لا توجد طلبات مطابقة
+                لا يوجد حاليًا
               </TableCell>
             </TableRow>
           )}
@@ -65,7 +77,7 @@ export const PromotionsRequests = () => {
       <SharedPagination
         paginationLabel="طلبات ترويج"
         currentPage={page}
-        totalItems={promotionRequestsData.length}
+        totalItems={requestsTotal}
         pageSize={pageSize}
         onPageChange={(newPage) => setParams({ page: newPage })}
         className="pt-3 pb-0"

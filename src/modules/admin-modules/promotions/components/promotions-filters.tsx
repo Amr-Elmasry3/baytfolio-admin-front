@@ -12,10 +12,16 @@ import {
 import { useQueryStates } from "nuqs";
 import { promotionsParams } from "../utils/promotions-params";
 
-import { promotionTypeOptions } from "../constants/promotions.constants";
+import {
+  promotionStatusOptions,
+  promotionTypeOptions,
+} from "../constants/promotions.constants";
+import { usePromotions } from "../hooks/use-promotions";
 
 export const PromotionsFilters = () => {
-  const [{ tab, search, type }, setParams] = useQueryStates(promotionsParams);
+  const [{ tab, search, type, status }, setParams] =
+    useQueryStates(promotionsParams);
+  const { activeCount, pendingCount } = usePromotions();
 
   const isCurrent = tab === "current";
 
@@ -39,8 +45,25 @@ export const PromotionsFilters = () => {
 
           <SelectContent>
             {promotionTypeOptions.map((option) => (
-              <SelectItem key={option} value={option}>
-                {option === "all" ? "الكل" : option}
+              <SelectItem key={option.value} value={option.value}>
+                {option.label}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+
+        <Select
+          value={status}
+          onValueChange={(value) => setParams({ status: value, page: 1 })}
+        >
+          <SelectTrigger selectLabel="الحالة:">
+            <SelectValue placeholder="كل الحالات" />
+          </SelectTrigger>
+
+          <SelectContent>
+            {promotionStatusOptions.map((option) => (
+              <SelectItem key={option.value} value={option.value}>
+                {option.label}
               </SelectItem>
             ))}
           </SelectContent>
@@ -55,8 +78,8 @@ export const PromotionsFilters = () => {
           />
 
           {isCurrent
-            ? "إجمالي الترويجات الجارية: 8 نشطة"
-            : "إجمالي الطلبات الواردة: 6 طلبات معلقة"}
+            ? `إجمالي الترويجات الجارية: ${activeCount ?? "—"} نشطة`
+            : `إجمالي الطلبات الواردة: ${pendingCount ?? "—"} طلبات معلقة`}
         </Badge>
       </div>
     </FiltersBox>

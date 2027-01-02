@@ -1,4 +1,12 @@
+import { useEffect } from "react";
 import { Megaphone, Save } from "lucide-react";
+import { toast } from "sonner";
+import { parseApiError } from "@/shared/api/api-error";
+import {
+  updatePromotionPricing,
+  type PromotionPricingResult,
+} from "../../api/promotions.api";
+import { isApiConfigured } from "../../hooks/use-promotions";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 
@@ -22,7 +30,11 @@ import {
 
 import { PromotionsPricingRow } from "./promotions-pricing-row";
 
-export const PromotionsPricingCard = () => {
+interface Props {
+  pricing?: PromotionPricingResult | null;
+}
+
+export const PromotionsPricingCard = ({ pricing }: Props) => {
   const defaultValues: PromotionsPricingFormInput = {
     roomDailyPrice: 0,
     packageDailyPrice: 0,
@@ -42,7 +54,32 @@ export const PromotionsPricingCard = () => {
     defaultValues,
   });
 
-  const onSubmit = () => {};
+  useEffect(() => {
+    if (!pricing) return;
+    form.reset({
+      roomDailyPrice: pricing.roomPrice,
+      packageDailyPrice: pricing.packagePrice,
+      bannerDailyPrice: pricing.bannerPrice,
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pricing]);
+
+  const onSubmit = async (values: PromotionsPricingFormValues) => {
+    if (!isApiConfigured) {
+      toast.info("حفظ الأسعار غير متاح حاليًا");
+      return;
+    }
+    try {
+      await updatePromotionPricing({
+        roomPrice: values.roomDailyPrice,
+        packagePrice: values.packageDailyPrice,
+        bannerPrice: values.bannerDailyPrice,
+      });
+      toast.success("تم حفظ أسعار الترويج بنجاح");
+    } catch (error) {
+      toast.error(parseApiError(error).message);
+    }
+  };
 
   return (
     <Card className="gap-0 rounded-xl py-0 shadow-none">
@@ -73,7 +110,17 @@ export const PromotionsPricingCard = () => {
           {promotionsPricingData.map((item) => (
             <PromotionsPricingRow
               key={item.type}
-              item={item}
+              item={{
+                ...item,
+                description:
+                  pricing?.descriptions[
+                    item.type === "غرفة"
+                      ? "room"
+                      : item.type === "باقة"
+                        ? "package"
+                        : "banner"
+                  ] || item.description,
+              }}
               fieldName={promotionsPricingFieldNames[item.type]}
               control={form.control}
             />
@@ -83,7 +130,7 @@ export const PromotionsPricingCard = () => {
 
       <CardFooter className="flex-wrap items-center justify-between gap-3 border-t border-border/60 p-5">
         <p className="text-[10px] leading-5 text-text-secondary">
-          آخر تحديث للأسعار: 01/10/2026 بواسطة عبد الرحمن الشهري
+          {pricing?.lastUpdated || "آخر تحديث للأسعار: —"}
         </p>
 
         <BtnV2

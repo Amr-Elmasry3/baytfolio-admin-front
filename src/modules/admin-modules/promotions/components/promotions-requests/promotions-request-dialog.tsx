@@ -1,4 +1,13 @@
+import { useState } from "react";
 import { Megaphone } from "lucide-react";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { toast } from "sonner";
+import { parseApiError } from "@/shared/api/api-error";
+import {
+  fetchPromotionDetails,
+  updatePromotionStatus,
+} from "../../api/promotions.api";
+import { isApiConfigured } from "../../hooks/use-promotions";
 
 import { BtnV2 } from "@/shared/components/common";
 import {
@@ -22,10 +31,38 @@ interface PromotionsRequestDialogProps {
 }
 
 export const PromotionsRequestDialog = ({
-  request,
+  request: row,
 }: PromotionsRequestDialogProps) => {
+  const [open, setOpen] = useState(false);
+  const queryClient = useQueryClient();
+  const detailsQuery = useQuery({
+    queryKey: ["admin-promotion", row.id],
+    queryFn: () => fetchPromotionDetails(row.id),
+    enabled: open && isApiConfigured,
+  });
+  const request = detailsQuery.data ?? row;
+  const mutation = useMutation({
+    mutationFn: (input: { status: number; reason?: string }) =>
+      updatePromotionStatus(row.id, input.status, input.reason),
+    onSuccess: () => {
+      toast.success("تم تحديث حالة طلب الترويج بنجاح");
+      queryClient.invalidateQueries({ queryKey: ["admin-promotions-active"] });
+      queryClient.invalidateQueries({
+        queryKey: ["admin-promotions-requests"],
+      });
+      queryClient.invalidateQueries({ queryKey: ["admin-promotion", row.id] });
+    },
+    onError: (error) => toast.error(parseApiError(error).message),
+  });
+  const act = (status: number, reason?: string) => {
+    if (!isApiConfigured) {
+      toast.info("تحديث حالة طلب الترويج غير متاح حاليًا");
+      return;
+    }
+    mutation.mutate({ status, reason });
+  };
   return (
-    <Dialog>
+    <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
         <BtnV2
           size={"lg"}
@@ -68,7 +105,12 @@ export const PromotionsRequestDialog = ({
           <PromotionsRequestRule request={request} />
         </div>
 
-        <PromotionsRequestFooter />
+        <PromotionsRequestFooter
+          statusValue={request.statusValue}
+          onApprove={() => act(2)}
+          onReject={(reason) => act(4, reason)}
+          isPending={mutation.isPending}
+        />
       </DialogContent>
     </Dialog>
   );

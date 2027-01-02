@@ -11,7 +11,8 @@ export interface PromotionsTabItem {
 
 export type PromotionType = "غرفة" | "باقة" | "Banner";
 
-export type PromotionStatus = "نشط" | "بانتظار المراجعة" | "مرفوض" | "مخفي";
+export type PromotionStatus =
+  "نشط" | "بانتظار المراجعة" | "مرفوض" | "مخفي" | "منتهي";
 
 export interface PromotionContent {
   title: string;
@@ -30,6 +31,7 @@ export interface Promotion {
   dailyPrice: number;
   totalValue: number;
   status: PromotionStatus;
+  statusValue?: number;
 }
 
 export interface PromotionRequest {
@@ -48,6 +50,9 @@ export interface PromotionRequest {
   requestDate: string;
   requestedAt: string;
   status: PromotionStatus;
+  statusValue?: number;
+  targetTypeLabel?: string;
+  ruleText?: string;
 }
 
 export interface PromotionPricing {

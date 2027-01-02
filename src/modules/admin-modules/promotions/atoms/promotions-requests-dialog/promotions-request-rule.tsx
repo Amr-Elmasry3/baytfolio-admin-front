@@ -25,9 +25,8 @@ export const PromotionsRequestRule = ({
         </p>
 
         <p className="mt-1 text-[11px] leading-6 text-text-secondary">
-          عند اعتماد الطلب، يبدأ الترويج فوراً بتاريخ البدء (
-          {request.requestDate}) وينتهي تلقائياً بتاريخ {endDate} دون جدولة
-          مسبقة، مع إخطار المعرض عبر الرسائل الفورية والتطبيق.
+          {request.ruleText ||
+            `عند اعتماد الطلب، يبدأ الترويج فوراً بتاريخ البدء (${request.requestDate}) وينتهي تلقائياً بتاريخ ${endDate} دون جدولة مسبقة.`}
         </p>
       </div>
     </div>

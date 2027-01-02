@@ -13,13 +13,13 @@ import { PromotionsFilters } from "../promotions-filters";
 import { useQueryStates } from "nuqs";
 
 import { promotionsParams } from "../../utils/promotions-params";
+import { usePromotions } from "../../hooks/use-promotions";
 
-import { promotionsCurrentData } from "../../data/promotions-current.data";
-
-const pageSize = 8;
+const pageSize = 10;
 
 export const PromotionsCurrent = () => {
   const [{ page }, setParams] = useQueryStates(promotionsParams);
+  const { current, currentTotal, isLoading, isError } = usePromotions();
 
   return (
     <div className="promotions-current">
@@ -49,8 +49,20 @@ export const PromotionsCurrent = () => {
         </TableHeader>
 
         <TableBody>
-          {promotionsCurrentData.length > 0 ? (
-            promotionsCurrentData.map((promotion) => (
+          {isLoading ? (
+            <TableRow>
+              <TableCell colSpan={9} className="py-10 text-center text-sm">
+                جاري التحميل...
+              </TableCell>
+            </TableRow>
+          ) : isError ? (
+            <TableRow>
+              <TableCell colSpan={9} className="py-10 text-center text-sm">
+                تعذر تحميل البيانات حاليًا
+              </TableCell>
+            </TableRow>
+          ) : current.length > 0 ? (
+            current.map((promotion) => (
               <PromotionsCurrentTableRow
                 key={promotion.id}
                 promotion={promotion}
@@ -59,7 +71,7 @@ export const PromotionsCurrent = () => {
           ) : (
             <TableRow>
               <TableCell colSpan={9} className="py-10 text-center text-sm">
-                لا توجد ترويجات مطابقة
+                لا يوجد حاليًا
               </TableCell>
             </TableRow>
           )}
@@ -69,7 +81,7 @@ export const PromotionsCurrent = () => {
       <SharedPagination
         paginationLabel="ترويجات نشطة"
         currentPage={page}
-        totalItems={promotionsCurrentData.length}
+        totalItems={currentTotal}
         pageSize={pageSize}
         onPageChange={(newPage) => setParams({ page: newPage })}
         className="pt-3 pb-0"
