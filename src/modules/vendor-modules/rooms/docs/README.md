@@ -21,13 +21,19 @@
   filter, pagination (10 per page), total results, capacity card when
   quota is returned.
 - Row actions: edit (wizard prefilled from room details), publish /
-  unpublish, delete.
+  unpublish, delete behind a confirmation dialog.
 - Create/edit wizard: basic data with real categories, image file
   selection with preview, components with attributes, price/discount/
   availability, review from entered values.
 - Saving creates or updates the room, uploads selected images as
   form-data, creates new components, and publishes when requested.
-  Save buttons show «جاري حفظ التعديلات...» while saving.
+  Create carries no status and a new room is born published, so in
+  create mode «حفظ والخروج» / «حفظ كغير منشورة» explicitly sets
+  status 0 after saving; only «نشر الغرفة» sets status 1. In update
+  mode there is no «حفظ كغير منشورة» button, the publish button is
+  «حفظ التعديلات ونشر», and «حفظ والخروج» saves edits without
+  touching the current status. Save buttons show
+  «جاري حفظ التعديلات...» while saving.
 - Existing images can be deleted or set as primary; existing
   components can be deleted.
 

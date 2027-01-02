@@ -87,7 +87,8 @@ export const useCreateRoom = () => {
 
   const media = useRoomMedia({ editId, images, setImages, setComponents });
 
-  const save = async (publish: boolean) => {
+  // draft=unpublished, publish=published, preserve=keep status (update).
+  const save = async (mode: "draft" | "publish" | "preserve") => {
     if (!(await form.trigger())) {
       toast.error("أكمل البيانات المطلوبة أولًا");
       return;
@@ -102,8 +103,17 @@ export const useCreateRoom = () => {
       const fresh = components.filter((c) => c.id.startsWith("local-"));
       for (const [i, c] of fresh.entries())
         if (id) await createComponent(id, c, i);
-      if (publish && id) await setRoomStatus(id, true);
-      toast.success(publish ? "تم نشر الغرفة بنجاح" : "تم حفظ الغرفة بنجاح");
+      // New rooms are born published, so draft unpublishes explicitly.
+      if (id && mode !== "preserve")
+        await setRoomStatus(id, mode === "publish");
+      const messages = {
+        draft: "تم حفظ الغرفة بنجاح",
+        preserve: "تم حفظ التعديلات بنجاح",
+        publish: editId
+          ? "تم حفظ التعديلات ونشر الغرفة بنجاح"
+          : "تم نشر الغرفة بنجاح",
+      };
+      toast.success(messages[mode]);
       void queryClient.invalidateQueries({
         queryKey: ["vendor-rooms"],
         refetchType: "all",
@@ -132,8 +142,8 @@ export const useCreateRoom = () => {
     onPreviousStep,
     onNextStep,
     ...media,
-    onSaveDraft: () => void save(false),
-    onPublish: () => void save(true),
-    onSubmit: () => void save(false),
+    onSaveDraft: () => void save(editId ? "preserve" : "draft"),
+    onPublish: () => void save("publish"),
+    onSubmit: () => void save(editId ? "preserve" : "draft"),
   };
 };

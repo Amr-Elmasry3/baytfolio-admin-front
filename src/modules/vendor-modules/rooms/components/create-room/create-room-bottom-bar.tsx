@@ -11,6 +11,7 @@ interface CreateRoomBottomBarProps {
   onSaveDraft: () => void;
   onPublish: () => void;
   saving: boolean;
+  isEdit: boolean;
 }
 
 export const CreateRoomBottomBar = ({
@@ -20,6 +21,7 @@ export const CreateRoomBottomBar = ({
   onSaveDraft,
   onPublish,
   saving,
+  isEdit,
 }: CreateRoomBottomBarProps) => {
   const previousStep = createRoomSteps[activeStepIndex - 1];
   const nextStep = createRoomSteps[activeStepIndex + 1];
@@ -42,16 +44,18 @@ export const CreateRoomBottomBar = ({
 
         {isReviewStep ? (
           <>
-            <BtnV2
-              type="button"
-              variant="white"
-              onClick={onSaveDraft}
-              disabled={saving}
-              className={saving ? "opacity-50" : ""}
-            >
-              <Mail />
-              {saving ? "جاري حفظ التعديلات..." : "حفظ كغير منشورة"}
-            </BtnV2>
+            {!isEdit && (
+              <BtnV2
+                type="button"
+                variant="white"
+                onClick={onSaveDraft}
+                disabled={saving}
+                className={saving ? "opacity-50" : ""}
+              >
+                <Mail />
+                {saving ? "جاري حفظ التعديلات..." : "حفظ كغير منشورة"}
+              </BtnV2>
+            )}
             <BtnV2
               type="button"
               onClick={onPublish}
@@ -59,7 +63,11 @@ export const CreateRoomBottomBar = ({
               className={saving ? "opacity-50" : ""}
             >
               <Rocket />
-              {saving ? "جاري حفظ التعديلات..." : "نشر الغرفة"}
+              {saving
+                ? "جاري حفظ التعديلات..."
+                : isEdit
+                  ? "حفظ التعديلات ونشر"
+                  : "نشر الغرفة"}
             </BtnV2>
           </>
         ) : (

@@ -99,6 +99,7 @@ export const CreateRoomPage = () => {
             onSaveDraft={room.onSaveDraft}
             onPublish={room.onPublish}
             saving={room.saving}
+            isEdit={Boolean(room.editId)}
           />
         </form>
       )}
