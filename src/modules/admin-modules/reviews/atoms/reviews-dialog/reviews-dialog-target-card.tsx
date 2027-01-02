@@ -27,14 +27,14 @@ export const ReviewsDialogTargetCard = ({
           variant="outline"
           className="border-transparent bg-badge-info-bg px-2.5 py-1 text-[11px] font-medium text-badge-info-fg"
         >
-          غرفة (Room)
+          {meta.targetType}
         </Badge>
       </div>
 
       <div className="flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-3">
           <img
-            src={roomImage}
+            src={meta.targetImage || roomImage}
             alt={meta.targetTitle}
             className="h-14 w-20 shrink-0 rounded-lg border border-border object-cover"
           />
@@ -43,8 +43,7 @@ export const ReviewsDialogTargetCard = ({
             <p className="text-sm font-bold text-primary">{meta.targetTitle}</p>
 
             <p className="mt-1 text-xs text-text-secondary">
-              الرمز المرجعي:{" "}
-              <span dir="ltr" className="font-medium text-text-secondary">
+              <span className="font-medium text-text-secondary">
                 {meta.sku}
               </span>
             </p>

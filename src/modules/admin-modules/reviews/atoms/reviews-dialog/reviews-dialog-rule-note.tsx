@@ -4,10 +4,12 @@ import type { ReviewStatus } from "../../types/reviews.types";
 
 interface ReviewsDialogRuleNoteProps {
   status: ReviewStatus;
+  noteText?: string;
 }
 
 export const ReviewsDialogRuleNote = ({
   status,
+  noteText,
 }: ReviewsDialogRuleNoteProps) => {
   const isPublished = status === "منشور";
 
@@ -20,7 +22,9 @@ export const ReviewsDialogRuleNote = ({
       <p className="text-xs leading-6 text-text-secondary">
         <span className="font-bold text-primary">قاعدة الاحتساب للمنصة: </span>
 
-        {isPublished ? (
+        {noteText ? (
+          <>{noteText}</>
+        ) : isPublished ? (
           <>
             هذا التقييم منشور ومعتمد ويُحتسب في متوسط التقييم العام (Average
             Rating) وإجمالي عدد التقييمات.

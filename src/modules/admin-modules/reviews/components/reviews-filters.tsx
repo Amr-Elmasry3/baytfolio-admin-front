@@ -12,11 +12,10 @@ import {
 
 import { RotateCcw, Star } from "lucide-react";
 
-import { useQueryStates } from "nuqs";
-import { reviewsParams } from "../utils/reviews-params";
+import { useReviews } from "../hooks/use-reviews";
 
 export const ReviewsFilters = () => {
-  const [{ search, status, rating }, setParams] = useQueryStates(reviewsParams);
+  const { search, status, rating, total, setParams } = useReviews();
 
   return (
     <section className="reviews-filters">
@@ -24,30 +23,32 @@ export const ReviewsFilters = () => {
         <SearchInputGroup
           className="min-w-0 flex-1"
           value={search}
-          onChange={(event) => setParams({ search: event.target.value })}
+          onChange={(event) =>
+            setParams({ search: event.target.value, page: 1 })
+          }
           placeholder="ابحث باسم المستخدم أو التعليق..."
         />
 
         <div className="flex flex-col min-[540px]:flex-row flex-wrap min-[540px]:items-center gap-3">
           <Select
             value={status}
-            onValueChange={(value) => setParams({ status: value })}
+            onValueChange={(value) => setParams({ status: value, page: 1 })}
           >
             <SelectTrigger selectLabel="الحالة:">
               <SelectValue placeholder="كل الحالات" />
             </SelectTrigger>
 
             <SelectContent>
-              <SelectItem value="بانتظار المراجعة">بانتظار المراجعة</SelectItem>
-              <SelectItem value="منشور">منشور</SelectItem>
-              <SelectItem value="مرفوض">مرفوض</SelectItem>
-              <SelectItem value="مخفي">مخفي</SelectItem>
+              <SelectItem value="pending">بانتظار المراجعة</SelectItem>
+              <SelectItem value="published">منشور</SelectItem>
+              <SelectItem value="rejected">مرفوض</SelectItem>
+              <SelectItem value="hidden">مخفي</SelectItem>
             </SelectContent>
           </Select>
 
           <Select
             value={rating}
-            onValueChange={(value) => setParams({ rating: value })}
+            onValueChange={(value) => setParams({ rating: value, page: 1 })}
           >
             <SelectTrigger
               selectLabel="التقييم:"
@@ -80,7 +81,7 @@ export const ReviewsFilters = () => {
 
           <div className="max-[540px]:flex max-[540px]:justify-center">
             <Badge variant="secondary" className="px-3 py-1.5">
-              النتائج: 12
+              النتائج: {total}
             </Badge>
           </div>
         </div>

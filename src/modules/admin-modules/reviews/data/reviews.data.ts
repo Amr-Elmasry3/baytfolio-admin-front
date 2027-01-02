@@ -13,6 +13,7 @@ export const reviewsData: Review[] = [
     supplier: "Track Furniture",
     comment: "الغرفة جميلة جدًا والخامات ممتازة وخدمة الحجز رائعة",
     status: "بانتظار المراجعة",
+    statusValue: 0,
     date: "11/10/2026",
   },
   {
@@ -24,6 +25,7 @@ export const reviewsData: Review[] = [
     supplier: "كلاسيك هوم",
     comment: "تجربة راقية جدًا والتصميم فاق التوقعات، التفاصيل رائعة",
     status: "منشور",
+    statusValue: 1,
     date: "10/10/2026",
   },
   {
@@ -35,6 +37,7 @@ export const reviewsData: Review[] = [
     supplier: "خدمة العملاء في فرع التمحمت كانت سيئة ولم يتم الرد",
     comment: "",
     status: "منشور",
+    statusValue: 1,
     date: "09/10/2026",
   },
   {
@@ -46,6 +49,7 @@ export const reviewsData: Review[] = [
     supplier: "إعلان مضلل وألفاظ غير لائقة تم كتابتها في التقييم...",
     comment: "",
     status: "مرفوض",
+    statusValue: 2,
     date: "08/10/2026",
   },
   {
@@ -57,6 +61,7 @@ export const reviewsData: Review[] = [
     supplier: "المنتج جيد لكن تم إخفاء التقييم بطلب إداري لمراجعة",
     comment: "",
     status: "مخفي",
+    statusValue: 3,
     date: "07/10/2026",
   },
   {
@@ -68,6 +73,7 @@ export const reviewsData: Review[] = [
     supplier: "خامات ممتازة عالية الجودة والإكسسوارات إيطالية",
     comment: "",
     status: "بانتظار المراجعة",
+    statusValue: 0,
     date: "07/10/2026",
   },
   {
@@ -79,6 +85,7 @@ export const reviewsData: Review[] = [
     supplier: "معرض منظم والموظفون متعاونون للغاية، التشكيلة و",
     comment: "",
     status: "منشور",
+    statusValue: 1,
     date: "05/10/2026",
   },
 ];

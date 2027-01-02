@@ -15,5 +15,29 @@ export interface Review {
   supplier: string;
   comment: string;
   status: ReviewStatus;
+  statusValue: number;
   date: string;
+}
+
+export interface ReviewDetails {
+  id: number;
+  reviewRef: string;
+  createdAtFormatted: string;
+  status: ReviewStatus;
+  statusValue: number;
+  customerName: string;
+  userRef: string;
+  initials: string;
+  phone: string;
+  email: string;
+  rating: number;
+  sentimentLabel: string;
+  positivePercent: number;
+  targetType: string;
+  targetName: string;
+  sku: string;
+  targetImage: string;
+  showroom: string;
+  comment: string;
+  noteText: string;
 }

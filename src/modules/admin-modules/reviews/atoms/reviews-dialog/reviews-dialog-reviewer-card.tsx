@@ -36,12 +36,12 @@ export const ReviewsDialogReviewerCard = ({
 
           <p className="flex items-center gap-2 text-xs text-text-secondary">
             <Phone className="size-3.5 text-text-secondary" />
-            <span dir="ltr">+20 10 *** 1234</span>
+            <span dir="ltr">{meta.phone}</span>
           </p>
 
           <p className="flex items-center gap-2 text-xs text-text-secondary">
             <Mail className="size-3.5 text-text-secondary" />
-            <span dir="ltr">m***@example.com</span>
+            <span dir="ltr">{meta.email}</span>
           </p>
         </div>
       </div>
@@ -56,7 +56,7 @@ export const ReviewsDialogReviewerCard = ({
             className="border-transparent bg-status-active-bg px-2.5 py-1 text-[11px] font-medium text-status-active-fg"
           >
             <ThumbsUp className="size-3" />
-            تقييم إيجابي ({meta.positivePercent}%)
+            {meta.sentimentLabel || `تقييم إيجابي (${meta.positivePercent}%)`}
           </Badge>
         </div>
 
