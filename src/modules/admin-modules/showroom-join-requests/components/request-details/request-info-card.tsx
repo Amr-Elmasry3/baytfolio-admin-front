@@ -60,6 +60,42 @@ export default function RequestInfoCard({
               dir="ltr"
             />
           </div>
+          {request.vendorAccount && (
+            <DetailItem
+              label="بريد حساب المالك"
+              value={request.vendorAccount.email}
+              icon={Mail}
+              dir="ltr"
+            />
+          )}
+          {request.vendorAccount?.statusLabel && (
+            <DetailItem
+              label="حالة حساب المالك"
+              value={request.vendorAccount.statusLabel}
+              icon={UserRound}
+            />
+          )}
+          {request.createdShowroom && (
+            <DetailItem
+              label="المعرض المنشأ"
+              value={request.createdShowroom.name}
+              icon={Building2}
+            />
+          )}
+          {request.createdShowroom?.branchesCount !== undefined && (
+            <DetailItem
+              label="عدد الفروع"
+              value={String(request.createdShowroom.branchesCount)}
+              icon={Building2}
+            />
+          )}
+          {request.createdShowroom && (
+            <DetailItem
+              label="العقد والتوثيق"
+              value={`${request.createdShowroom.hasActiveContract ? "عقد نشط" : "لا يوجد عقد نشط"} · ${request.createdShowroom.hasActiveVerification ? "موثق" : "غير موثق"}`}
+              icon={FileText}
+            />
+          )}
           {request.location && (
             <div className="sm:col-span-2">
               <DetailItem

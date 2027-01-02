@@ -38,6 +38,9 @@ export const mapJoinRequest = (value: unknown): ShowroomJoinRequest => {
   const item = record(value);
   const businessType = record(item.businessType);
   const timeline = Array.isArray(item.timeline) ? item.timeline : [];
+  const vendorAccount = record(item.vendorAccount);
+  const showroom = record(item.showroom);
+  const userActive = record(vendorAccount.userActive);
   return {
     id: String(item.id ?? ""),
     reference: text(item.registrationNumber) || String(item.id ?? ""),
@@ -53,6 +56,31 @@ export const mapJoinRequest = (value: unknown): ShowroomJoinRequest => {
     submittedAt: text(item.createdAt).slice(0, 10),
     status: mapStatus(item.status),
     rejectionReason: text(item.rejectionReason) || undefined,
+    vendorAccount: vendorAccount.id
+      ? {
+          id: String(vendorAccount.id),
+          email: text(vendorAccount.email),
+          statusLabel:
+            text(userActive.label) ||
+            text(userActive.name) ||
+            (typeof vendorAccount.userActive === "number"
+              ? String(vendorAccount.userActive)
+              : undefined),
+        }
+      : undefined,
+    createdShowroom: showroom.id
+      ? {
+          id: String(showroom.id),
+          name: text(showroom.name),
+          slug: text(showroom.slug) || undefined,
+          branchesCount:
+            typeof showroom.branchesCount === "number"
+              ? showroom.branchesCount
+              : undefined,
+          hasActiveContract: Boolean(showroom.activeContract),
+          hasActiveVerification: Boolean(showroom.activeVerification),
+        }
+      : undefined,
     history: timeline.map((event) => {
       const row = record(event);
       const changedBy = record(row.changedBy);

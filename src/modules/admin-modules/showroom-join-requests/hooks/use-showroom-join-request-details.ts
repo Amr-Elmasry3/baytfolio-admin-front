@@ -24,13 +24,6 @@ import {
 } from "../utils/showroom-join-request-details.utils";
 
 const isApiConfigured = Boolean(import.meta.env.VITE_API_URL);
-const UNSUPPORTED_STATUSES: ShowroomJoinRequestStatus[] = [
-  "contacted",
-  "qualified",
-  "pending_agreement",
-  "closed",
-];
-
 export function useShowroomJoinRequestDetails(requestId?: string) {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
@@ -73,8 +66,8 @@ export function useShowroomJoinRequestDetails(requestId?: string) {
 
   const saveStatus = () => {
     if (!request || mutation.isPending) return;
-    if (!isApiConfigured || UNSUPPORTED_STATUSES.includes(selectedStatus)) {
-      toast.info("هذه الحالة غير مدعومة من الـ backend حاليًا");
+    if (!isApiConfigured) {
+      toast.info("الاتصال بالـ backend غير مهيأ حاليًا");
       return;
     }
     mutation.mutate();

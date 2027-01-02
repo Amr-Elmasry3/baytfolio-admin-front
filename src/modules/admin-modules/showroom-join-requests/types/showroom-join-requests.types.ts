@@ -44,6 +44,15 @@ export type ShowroomJoinRequest = {
   history?: ShowroomJoinRequestHistoryEvent[];
   rejectionReason?: string;
   legalInformation?: ShowroomJoinRequestLegalInformation;
+  vendorAccount?: { id: string; email: string; statusLabel?: string };
+  createdShowroom?: {
+    id: string;
+    name: string;
+    slug?: string;
+    branchesCount?: number;
+    hasActiveContract: boolean;
+    hasActiveVerification: boolean;
+  };
 };
 
 export type JoinRequestsKpis = {

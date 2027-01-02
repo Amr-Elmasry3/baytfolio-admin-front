@@ -46,7 +46,7 @@ export function useShowroomOnboardingWizard(requestId?: string) {
     resolver: zodResolver(ownerSchema),
     values: {
       name: request?.contactPerson ?? "",
-      email: request?.email ?? "",
+      email: request?.vendorAccount?.email || request?.email || "",
       phone: request?.phone ?? "",
     },
   });
