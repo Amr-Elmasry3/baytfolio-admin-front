@@ -8,9 +8,13 @@ import {
 } from "@/shared/components/ui";
 import { StatusDonut } from "../atoms/status-donut";
 
-import { contentStatusGroups } from "../data/content-status.data";
+import type { ContentStatusGroup } from "../types/dashboard.types";
 
-export const ContentStatusCard = () => {
+export const ContentStatusCard = ({
+  groups,
+}: {
+  groups: ContentStatusGroup[];
+}) => {
   return (
     <Card className="gap-0 rounded-xl border-border-subtle shadow-none">
       <CardHeader className="flex flex-wrap flex-row items-start justify-between gap-3">
@@ -33,7 +37,7 @@ export const ContentStatusCard = () => {
       </CardHeader>
 
       <CardContent className="grid gap-4 px-5 pb-5 pt-4 sm:grid-cols-2">
-        {contentStatusGroups.map((group) => (
+        {groups.map((group) => (
           <StatusDonut key={group.key} group={group} />
         ))}
       </CardContent>

@@ -10,9 +10,17 @@ import { ReviewCard } from "../atoms/review-card";
 
 import { ChevronLeft, Star } from "lucide-react";
 
-import { latestReviews, reviewsSummary } from "../data/reviews.data";
+import type { DashboardReview } from "../types/dashboard.types";
 
-export const LatestReviewsCard = () => {
+export const LatestReviewsCard = ({
+  reviews,
+  average,
+  count,
+}: {
+  reviews: DashboardReview[];
+  average: string;
+  count: string;
+}) => {
   return (
     <Card className="gap-0 rounded-xl border-border-subtle shadow-none">
       <CardHeader className="flex flex-wrap flex-row items-start justify-between gap-3">
@@ -29,10 +37,8 @@ export const LatestReviewsCard = () => {
         <div className="flex flex-wrap items-center gap-4">
           <span className="flex items-center gap-1.5 rounded-full bg-background px-3 py-1.5 text-xs text-text-secondary">
             <Star className="size-4 fill-accent text-accent" />
-            <span className="font-bold text-text-primary">
-              {reviewsSummary.average}
-            </span>
-            متوسط التقييم ({reviewsSummary.count} تقييم)
+            <span className="font-bold text-text-primary">{average}</span>
+            متوسط التقييم ({count} تقييم)
           </span>
 
           <Link
@@ -46,9 +52,15 @@ export const LatestReviewsCard = () => {
       </CardHeader>
 
       <CardContent className="grid gap-4 px-5 pb-5 pt-4 lg:grid-cols-2">
-        {latestReviews.map((review) => (
-          <ReviewCard key={review.id} review={review} />
-        ))}
+        {reviews.length ? (
+          reviews.map((review) => (
+            <ReviewCard key={review.id} review={review} />
+          ))
+        ) : (
+          <p className="rounded-xl bg-background p-4 text-center text-sm text-text-secondary lg:col-span-2">
+            لا يوجد حاليًا
+          </p>
+        )}
       </CardContent>
     </Card>
   );

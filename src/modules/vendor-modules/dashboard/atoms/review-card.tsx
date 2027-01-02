@@ -4,7 +4,7 @@ import { BtnV2 } from "@/shared/components/common";
 
 import { CheckCircle2, Clock3, Reply, Star } from "lucide-react";
 
-import type { DashboardReview } from "../data/reviews.data";
+import type { DashboardReview } from "../types/dashboard.types";
 
 interface ReviewCardProps {
   review: DashboardReview;
@@ -33,31 +33,12 @@ export const ReviewCard = ({ review }: ReviewCardProps) => {
         "{review.text}"
       </p>
 
-      {review.reply && (
-        <div className="mt-3 rounded-lg border border-border-divider bg-card p-3">
-          <div className="flex items-center justify-between">
-            <span className="flex items-center gap-1.5 text-xs font-bold text-text-primary">
-              <Reply className="size-3.5" />
-              رد المعرض
-            </span>
-
-            <span className="text-[11px] text-text-secondary">
-              {review.reply.timeAgo}
-            </span>
-          </div>
-
-          <p className="mt-1.5 text-[13px] leading-5 text-text-secondary">
-            {review.reply.text}
-          </p>
-        </div>
-      )}
-
       <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-4">
         <span className="text-xs text-text-secondary">
           العميل: {review.customer}
         </span>
 
-        {review.reply ? (
+        {review.hasReply ? (
           <span className="flex items-center gap-1 text-xs font-semibold text-success">
             <CheckCircle2 className="size-4" />
             تم الرد
@@ -70,7 +51,7 @@ export const ReviewCard = ({ review }: ReviewCardProps) => {
             </span>
 
             <BtnV2 asChild size="sm" className="rounded-sm">
-              <Link to="/vendor/reviews?review=2">
+              <Link to={`/vendor/reviews?review=${review.id}`}>
                 <Reply className="size-3.5" />
                 الرد
               </Link>

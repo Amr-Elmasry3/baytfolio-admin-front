@@ -1,7 +1,7 @@
 import { Card } from "@/shared/components/ui";
 
 import { dashboardStatsPresentation } from "../constants/dashboard-stats.constants";
-import type { DashboardStat } from "../data/dashboard-stats.data";
+import type { DashboardStat } from "../types/dashboard.types";
 
 interface StatCardProps {
   stat: DashboardStat;

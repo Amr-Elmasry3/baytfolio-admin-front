@@ -6,11 +6,8 @@ import {
   CardHeader,
   CardTitle,
 } from "@/shared/components/ui";
-import { CampaignCard } from "../atoms/campaign-card";
 
 import { ChevronLeft } from "lucide-react";
-
-import { activeCampaigns } from "../data/campaigns.data";
 
 export const ActiveCampaignsCard = () => {
   return (
@@ -36,10 +33,10 @@ export const ActiveCampaignsCard = () => {
         </Link>
       </CardHeader>
 
-      <CardContent className="grid gap-4 px-5 pb-5 pt-4 lg:grid-cols-2">
-        {activeCampaigns.map((campaign) => (
-          <CampaignCard key={campaign.id} campaign={campaign} />
-        ))}
+      <CardContent className="px-5 pb-5 pt-4">
+        <p className="rounded-xl bg-background p-4 text-center text-sm text-text-secondary">
+          لا يوجد حاليًا
+        </p>
       </CardContent>
     </Card>
   );

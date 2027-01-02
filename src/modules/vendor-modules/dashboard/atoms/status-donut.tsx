@@ -11,7 +11,7 @@ import {
   contentStatusColors,
   contentStatusIcons,
 } from "../constants/content-status.constants";
-import type { ContentStatusGroup } from "../data/content-status.data";
+import type { ContentStatusGroup } from "../types/dashboard.types";
 
 const chartConfig = {
   published: { label: "منشورة" },
@@ -28,12 +28,12 @@ export const StatusDonut = ({ group }: StatusDonutProps) => {
   const chartData = [
     {
       key: "published",
-      value: group.published,
+      value: group.published ?? 0,
       fill: contentStatusColors.published,
     },
     {
       key: "unpublished",
-      value: group.unpublished,
+      value: group.unpublished ?? 0,
       fill: contentStatusColors.unpublished,
     },
   ];
@@ -76,7 +76,7 @@ export const StatusDonut = ({ group }: StatusDonutProps) => {
 
         <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
           <span className="text-2xl font-bold leading-6 text-text-primary">
-            {group.total}
+            {group.total ?? "—"}
           </span>
 
           <span className="mt-1 text-[11px] text-text-secondary">
@@ -91,7 +91,7 @@ export const StatusDonut = ({ group }: StatusDonutProps) => {
             className="size-2 rounded-full"
             style={{ backgroundColor: contentStatusColors.published }}
           />
-          منشورة {group.published}
+          منشورة {group.published ?? "—"}
         </span>
 
         <span className="flex items-center gap-1.5">
@@ -99,7 +99,7 @@ export const StatusDonut = ({ group }: StatusDonutProps) => {
             className="size-2 rounded-full"
             style={{ backgroundColor: contentStatusColors.unpublished }}
           />
-          غير منشورة {group.unpublished}
+          غير منشورة {group.unpublished ?? "—"}
         </span>
       </div>
     </div>

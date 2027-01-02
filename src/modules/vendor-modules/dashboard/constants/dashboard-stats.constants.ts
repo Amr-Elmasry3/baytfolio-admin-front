@@ -6,7 +6,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
-import type { DashboardStatKey } from "../data/dashboard-stats.data";
+import type { DashboardStatKey } from "../types/dashboard.types";
 
 interface DashboardStatPresentation {
   icon: LucideIcon;

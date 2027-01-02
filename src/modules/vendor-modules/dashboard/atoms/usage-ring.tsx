@@ -1,7 +1,7 @@
 import { PolarAngleAxis, RadialBar, RadialBarChart } from "recharts";
 import { ChartContainer, type ChartConfig } from "@/shared/components/ui";
 
-import type { UsageLimit } from "../data/usage-limits.data";
+import type { UsageLimit } from "../types/dashboard.types";
 
 const chartConfig = {
   value: { label: "الاستخدام", color: "var(--color-brand-navy)" },
@@ -12,8 +12,14 @@ interface UsageRingProps {
 }
 
 export const UsageRing = ({ limit }: UsageRingProps) => {
-  const percent = Math.round((limit.used / limit.total) * 100);
-  const remaining = limit.total - limit.used;
+  const percent =
+    limit.used === null || !limit.total
+      ? 0
+      : Math.round((limit.used / limit.total) * 100);
+  const remaining =
+    limit.used === null || limit.total === null
+      ? null
+      : limit.total - limit.used;
 
   const chartData = [{ name: limit.label, value: percent }];
 
@@ -41,7 +47,7 @@ export const UsageRing = ({ limit }: UsageRingProps) => {
 
         <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
           <span className="text-xl font-bold text-text-primary">
-            {percent}%
+            {limit.used === null || limit.total === null ? "—" : `${percent}%`}
           </span>
         </div>
       </div>
@@ -51,11 +57,11 @@ export const UsageRing = ({ limit }: UsageRingProps) => {
       </h3>
 
       <span className="mt-0.5 text-xs text-text-secondary">
-        {limit.used} / {limit.total}
+        {limit.used ?? "—"} / {limit.total ?? "—"}
       </span>
 
       <span className="mt-0.5 text-[11px] text-text-muted">
-        متبقي {remaining} {limit.unit}
+        متبقي {remaining ?? "—"} {limit.unit}
       </span>
     </div>
   );
