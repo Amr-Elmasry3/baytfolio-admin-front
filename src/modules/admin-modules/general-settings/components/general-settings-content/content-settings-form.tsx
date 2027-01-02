@@ -21,6 +21,8 @@ interface ContentSettingsFormProps {
   isBlockedKeywordsOpen: boolean;
   onShowBlockedKeywords: () => void;
   onBlockedKeywordsOpenChange: (open: boolean) => void;
+  onSaveBlockedKeywords: (keywords: string[]) => Promise<unknown>;
+  isSavingBlockedKeywords: boolean;
 }
 
 export const ContentSettingsForm = ({
@@ -31,6 +33,8 @@ export const ContentSettingsForm = ({
   isBlockedKeywordsOpen,
   onShowBlockedKeywords,
   onBlockedKeywordsOpenChange,
+  onSaveBlockedKeywords,
+  isSavingBlockedKeywords,
 }: ContentSettingsFormProps) => {
   return (
     <form
@@ -53,6 +57,8 @@ export const ContentSettingsForm = ({
             isBlockedKeywordsOpen={isBlockedKeywordsOpen}
             onShowBlockedKeywords={onShowBlockedKeywords}
             onBlockedKeywordsOpenChange={onBlockedKeywordsOpenChange}
+            onSaveBlockedKeywords={onSaveBlockedKeywords}
+            isSavingBlockedKeywords={isSavingBlockedKeywords}
           />
         </div>
       </div>

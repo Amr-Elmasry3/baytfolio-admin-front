@@ -136,6 +136,10 @@ export const updateContentSettings = (v: ContentSettingsValues) =>
     enableProfanityFilter: v.bannedWordsFilterEnabled,
   });
 
+// Live-verified: blockedKeywords accepted by update, undocumented in body.
+export const updateBlockedKeywords = (keywords: string[]) =>
+  updateSettings({ blockedKeywords: keywords });
+
 export const updateGatewaySettings = (v: NotificationsSettingsValues) => {
   const match = v.senderIdentity.match(/^(.*?)\s*<([^>]+)>$/);
   return updateSettings({

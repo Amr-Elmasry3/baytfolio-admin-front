@@ -78,12 +78,17 @@ export const useGeneralSettings = () => {
     });
   }, [settingsQuery.data, platformForm, contentForm, notificationsForm]);
 
-  const { saveMutation, ruleMutation, templateMutation, gatewayMutation } =
-    useGeneralSettingsMutations({
-      platformForm,
-      contentForm,
-      notificationsForm,
-    });
+  const {
+    saveMutation,
+    ruleMutation,
+    templateMutation,
+    gatewayMutation,
+    blockedKeywordsMutation,
+  } = useGeneralSettingsMutations({
+    platformForm,
+    contentForm,
+    notificationsForm,
+  });
 
   const dirtyFields = notificationsForm.formState.dirtyFields;
   const isDirty =
@@ -134,5 +139,8 @@ export const useGeneralSettings = () => {
     onShowBlockedKeywords: () => void setParams({ dialog: "blocked-keywords" }),
     onBlockedKeywordsOpenChange: (open: boolean) =>
       void setParams({ dialog: open ? "blocked-keywords" : null }),
+    onSaveBlockedKeywords: (keywords: string[]) =>
+      blockedKeywordsMutation.mutateAsync(keywords),
+    isSavingBlockedKeywords: blockedKeywordsMutation.isPending,
   };
 };

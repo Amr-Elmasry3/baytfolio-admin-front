@@ -46,6 +46,8 @@ export const GeneralSettingsPage = () => {
             isBlockedKeywordsOpen={settings.isBlockedKeywordsOpen}
             onShowBlockedKeywords={settings.onShowBlockedKeywords}
             onBlockedKeywordsOpenChange={settings.onBlockedKeywordsOpenChange}
+            onSaveBlockedKeywords={settings.onSaveBlockedKeywords}
+            isSavingBlockedKeywords={settings.isSavingBlockedKeywords}
           />
         </TabsContent>
 

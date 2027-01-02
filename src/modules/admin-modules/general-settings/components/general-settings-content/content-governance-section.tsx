@@ -24,6 +24,8 @@ interface ContentGovernanceSectionProps {
   isBlockedKeywordsOpen: boolean;
   onShowBlockedKeywords: () => void;
   onBlockedKeywordsOpenChange: (open: boolean) => void;
+  onSaveBlockedKeywords: (keywords: string[]) => Promise<unknown>;
+  isSavingBlockedKeywords: boolean;
 }
 
 export const ContentGovernanceSection = ({
@@ -32,6 +34,8 @@ export const ContentGovernanceSection = ({
   isBlockedKeywordsOpen,
   onShowBlockedKeywords,
   onBlockedKeywordsOpenChange,
+  onSaveBlockedKeywords,
+  isSavingBlockedKeywords,
 }: ContentGovernanceSectionProps) => {
   const copy = governanceCopy;
   const presentation = sectionPresentation.governance;
@@ -129,9 +133,12 @@ export const ContentGovernanceSection = ({
       </div>
 
       <BlockedKeywordsDialog
+        key={isBlockedKeywordsOpen ? "open" : "closed"}
         open={isBlockedKeywordsOpen}
         keywords={blockedKeywords}
         onOpenChange={onBlockedKeywordsOpenChange}
+        onSave={onSaveBlockedKeywords}
+        isSaving={isSavingBlockedKeywords}
       />
     </SettingsSectionCard>
   );

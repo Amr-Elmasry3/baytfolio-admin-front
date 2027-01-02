@@ -4,6 +4,7 @@ import { toast } from "@/shared/lib/toast";
 import { parseApiError } from "@/shared/api/api-error";
 
 import {
+  updateBlockedKeywords,
   updateContentSettings,
   updateGatewaySettings,
   updatePlatformSettings,
@@ -80,6 +81,14 @@ export const useGeneralSettingsMutations = (forms: Forms) => {
     },
     onError,
   });
+  const blockedKeywordsMutation = useMutation({
+    mutationFn: updateBlockedKeywords,
+    onSuccess: () => {
+      toast.success("تم حفظ الكلمات المحظورة بنجاح");
+      invalidate(["admin-general-settings"]);
+    },
+    onError,
+  });
   const gatewayMutation = useMutation({
     mutationFn: testGateway,
     onSuccess: () => toast.success("الاتصال ببوابة البريد يعمل بنجاح"),
@@ -91,5 +100,6 @@ export const useGeneralSettingsMutations = (forms: Forms) => {
     ruleMutation,
     templateMutation,
     gatewayMutation,
+    blockedKeywordsMutation,
   };
 };
