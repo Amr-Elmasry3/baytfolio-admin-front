@@ -4,6 +4,7 @@ import { DialogClose, DialogFooter } from "@/shared/components/ui";
 import { CheckCircle2, EyeOff, XCircle } from "lucide-react";
 
 interface Props {
+  statusValue: number;
   onPublish: () => void;
   onHide: () => void;
   onReject: (reason: string) => void;
@@ -11,6 +12,7 @@ interface Props {
 }
 
 export const ReviewsDialogFooter = ({
+  statusValue,
   onPublish,
   onHide,
   onReject,
@@ -34,35 +36,41 @@ export const ReviewsDialogFooter = ({
           </BtnV2>
         </DialogClose>
         <div className="flex flex-wrap items-center gap-2">
-          <BtnV2
-            variant={"destructive"}
-            className="max-[490px]:w-full"
-            disabled={isPending || (rejecting && !reason.trim())}
-            onClick={() =>
-              rejecting ? onReject(reason.trim()) : setRejecting(true)
-            }
-          >
-            <XCircle className="size-4" />
-            {rejecting ? "تأكيد الرفض" : "رفض التقييم"}
-          </BtnV2>
-          <BtnV2
-            variant={"background"}
-            className="max-[490px]:w-full"
-            disabled={isPending}
-            onClick={onHide}
-          >
-            <EyeOff className="size-4" />
-            إخفاء التقييم
-          </BtnV2>
-          <BtnV2
-            variant={"default"}
-            className="max-[490px]:w-full"
-            disabled={isPending}
-            onClick={onPublish}
-          >
-            <CheckCircle2 className="size-4" />
-            نشر التقييم واعتماده
-          </BtnV2>
+          {statusValue !== 2 && (
+            <BtnV2
+              variant={"destructive"}
+              className="max-[490px]:w-full"
+              disabled={isPending || (rejecting && !reason.trim())}
+              onClick={() =>
+                rejecting ? onReject(reason.trim()) : setRejecting(true)
+              }
+            >
+              <XCircle className="size-4" />
+              {rejecting ? "تأكيد الرفض" : "رفض التقييم"}
+            </BtnV2>
+          )}
+          {statusValue !== 3 && (
+            <BtnV2
+              variant={"background"}
+              className="max-[490px]:w-full"
+              disabled={isPending}
+              onClick={onHide}
+            >
+              <EyeOff className="size-4" />
+              إخفاء التقييم
+            </BtnV2>
+          )}
+          {statusValue !== 1 && (
+            <BtnV2
+              variant={"default"}
+              className="max-[490px]:w-full"
+              disabled={isPending}
+              onClick={onPublish}
+            >
+              <CheckCircle2 className="size-4" />
+              نشر التقييم واعتماده
+            </BtnV2>
+          )}
         </div>
       </div>
     </DialogFooter>

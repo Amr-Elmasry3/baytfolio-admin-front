@@ -70,7 +70,8 @@ export const fetchReviews = async (query: {
   };
   if (query.search.trim()) params.search = query.search.trim();
   if (query.status in VALUE_BY_KEY) params.status = VALUE_BY_KEY[query.status];
-  if (query.rating) params.rating = Number(query.rating);
+  if (query.rating && query.rating !== "all")
+    params.rating = Number(query.rating);
   const { data } = await httpClient.get("/v1/admin/reviews", { params });
   const payload = rec(rec(data).data);
   const pagination = rec(payload.pagination);

@@ -39,6 +39,7 @@ export const ReviewsFilters = () => {
             </SelectTrigger>
 
             <SelectContent>
+              <SelectItem value="all">كل الحالات</SelectItem>
               <SelectItem value="pending">بانتظار المراجعة</SelectItem>
               <SelectItem value="published">منشور</SelectItem>
               <SelectItem value="rejected">مرفوض</SelectItem>
@@ -58,6 +59,7 @@ export const ReviewsFilters = () => {
             </SelectTrigger>
 
             <SelectContent>
+              <SelectItem value="all">كل التقييمات</SelectItem>
               {[5, 4, 3, 2, 1].map((value) => (
                 <SelectItem key={value} value={String(value)}>
                   {value} نجوم

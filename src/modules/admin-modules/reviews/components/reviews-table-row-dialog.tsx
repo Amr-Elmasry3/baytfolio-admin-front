@@ -95,6 +95,7 @@ export const ReviewsTableRowDialog = ({ review }: { review: Review }) => {
           <ReviewsDialogRuleNote status={status} noteText={meta.noteText} />
         </div>
         <ReviewsDialogFooter
+          statusValue={details?.statusValue ?? review.statusValue}
           onPublish={() => act(1)}
           onHide={() => act(3)}
           onReject={(reason) => act(2, reason)}

@@ -20,9 +20,11 @@
 ## Wired
 
 - Heading badges from `kpis` total/pending, results count, table,
-  search, status and rating filters, server pagination (10/page).
+  search, status filter (all + pending/published/rejected/hidden)
+  and rating filter (all + 5–1 stars), server pagination (10/page).
 - Details dialog from the details response; publish/hide/reject
-  actions with reject-reason input, toasts, and refetch.
+  actions with reject-reason input, toasts, and refetch; the action
+  matching the current status is hidden in the dialog.
 - Empty returned list shows «لا يوجد حاليًا»; absent email/values
   show «—».
 
