@@ -26,12 +26,18 @@ export const CategoriesAndTagsTableRow = ({
     <TableRow>
       {/* Content image */}
       <TableCell className="ps-4">
-        <img
-          src={item.image}
-          alt={item.nameAr}
-          loading="lazy"
-          className="h-12 w-16 min-w-16 rounded-lg border border-border object-cover"
-        />
+        {item.image ? (
+          <img
+            src={item.image}
+            alt={item.nameAr}
+            loading="lazy"
+            className="h-12 w-16 min-w-16 rounded-lg border border-border object-cover"
+          />
+        ) : (
+          <span className="flex h-12 w-16 items-center justify-center rounded-lg border border-border text-sm">
+            —
+          </span>
+        )}
       </TableCell>
 
       {/* Name */}
@@ -40,7 +46,7 @@ export const CategoriesAndTagsTableRow = ({
           <p className="text-sm font-semibold text-primary">{item.nameAr}</p>
 
           <p dir="ltr" className="mt-1 text-xs text-text-muted">
-            {item.nameEn}
+            {item.nameEn || "—"}
           </p>
         </div>
       </TableCell>

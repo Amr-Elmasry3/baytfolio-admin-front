@@ -24,7 +24,7 @@ import { cateAndTagsParams } from "../utils/categories-and-tags-params";
 
 import { cateAndTagsCopy } from "../constants/categories-and-tags-form";
 
-import { categoriesData, tagsData } from "../data/categories-and-tags.data";
+import { useCateAndTagsMutations } from "../hooks/use-categories-and-tags";
 
 import type { CateAndTagsItem } from "../types/categories-and-tags.types";
 
@@ -33,8 +33,6 @@ interface CategoriesAndTagsFormDialogContentProps {
   onSave?: (item: CateAndTagsItem) => void;
   onClose: () => void;
 }
-
-const createItemId = () => Date.now();
 
 export const CategoriesAndTagsFormDialogContent = ({
   item,
@@ -45,13 +43,12 @@ export const CategoriesAndTagsFormDialogContent = ({
   const copy = cateAndTagsCopy[type];
   const formId = React.useId().replace(/:/g, "");
 
-  const fallbackImage =
-    type === "categories" ? categoriesData[0].image : tagsData[0].image;
+  const { save } = useCateAndTagsMutations(type);
 
   const form = useForm<CategoriesAndTagsFormValues>({
     resolver: zodResolver(categoriesAndTagsSchema),
     defaultValues: {
-      image: item?.image ?? fallbackImage,
+      image: item?.image ?? "",
       nameAr: item?.nameAr ?? "",
       nameEn: item?.nameEn ?? "",
       order: String(item?.order ?? ""),
@@ -60,15 +57,24 @@ export const CategoriesAndTagsFormDialogContent = ({
   });
 
   const onSubmit = (values: CategoriesAndTagsFormValues) => {
-    onSave?.({
-      id: item?.id ?? createItemId(),
-      nameAr: values.nameAr,
-      nameEn: values.nameEn,
-      order: Number(values.order),
-      status: values.status,
-      image: values.image,
-    });
-    onClose();
+    save.mutate(
+      {
+        item,
+        values: {
+          nameAr: values.nameAr,
+          nameEn: values.nameEn,
+          order: Number(values.order),
+          status: values.status,
+          imageFile: values.imageFile ?? null,
+        },
+      },
+      {
+        onSuccess: () => {
+          onSave?.(item as CateAndTagsItem);
+          onClose();
+        },
+      },
+    );
   };
 
   return (
@@ -86,6 +92,7 @@ export const CategoriesAndTagsFormDialogContent = ({
       >
         <CategoriesAndTagsFormFields
           control={form.control}
+          setValue={form.setValue}
           formId={formId}
           nameLabel={copy.nameLabel}
           namePlaceholder={copy.namePlaceholder}
@@ -97,11 +104,7 @@ export const CategoriesAndTagsFormDialogContent = ({
             إلغاء
           </BtnV2>
 
-          <BtnV2
-            type="submit"
-            form={formId}
-            disabled={form.formState.isSubmitting}
-          >
+          <BtnV2 type="submit" form={formId} disabled={save.isPending}>
             {item ? (
               <>
                 <Save />

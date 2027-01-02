@@ -15,11 +15,9 @@ import { useQueryStates } from "nuqs";
 import { cateAndTagsParams } from "../utils/categories-and-tags-params";
 
 import {
-  totalItems,
-  pageSize,
-  categoriesData,
-  tagsData,
-} from "../data/categories-and-tags.data";
+  useCateAndTagsList,
+  useCateAndTagsMutations,
+} from "../hooks/use-categories-and-tags";
 
 import {
   cateAndTagsPaginationLabels,
@@ -29,7 +27,9 @@ import {
 export const CategoriesAndTagsContent = () => {
   const [{ type, page }, setParams] = useQueryStates(cateAndTagsParams);
 
-  const items = type === "categories" ? categoriesData : tagsData;
+  const query = useCateAndTagsList(type, page);
+  const { toggle } = useCateAndTagsMutations(type);
+  const items = query.data?.items ?? [];
 
   return (
     <div>
@@ -52,12 +52,16 @@ export const CategoriesAndTagsContent = () => {
         <TableBody>
           {items.length > 0 ? (
             items.map((item) => (
-              <CategoriesAndTagsTableRow key={item.id} item={item} />
+              <CategoriesAndTagsTableRow
+                key={item.id}
+                item={item}
+                onStop={(value) => toggle.mutate(value)}
+              />
             ))
           ) : (
             <TableRow>
               <TableCell colSpan={5} className="py-10 text-center text-sm">
-                لا توجد بيانات لعرضها
+                {query.isLoading ? "جاري التحميل..." : "لا يوجد حاليًا"}
               </TableCell>
             </TableRow>
           )}
@@ -68,8 +72,8 @@ export const CategoriesAndTagsContent = () => {
       <SharedPagination
         paginationLabel={cateAndTagsPaginationLabels[type]}
         currentPage={page}
-        totalItems={totalItems}
-        pageSize={pageSize}
+        totalItems={query.data?.total ?? 0}
+        pageSize={10}
         onPageChange={(newPage) => setParams({ page: newPage })}
         className="pt-3 pb-0"
       />

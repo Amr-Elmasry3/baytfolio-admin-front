@@ -1,7 +1,8 @@
 import { z } from "zod";
 
 export const categoriesAndTagsSchema = z.object({
-  image: z.string().min(1, "يرجى اختيار صورة المحتوى."),
+  image: z.string(),
+  imageFile: z.custom<File | null>().optional(),
 
   nameAr: z.string().trim().min(1, "الاسم باللغة العربية حقل إلزامي."),
 

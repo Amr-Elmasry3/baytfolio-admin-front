@@ -11,4 +11,5 @@ export interface CateAndTagsItem {
   order: number;
   status: CateAndTagsStatus;
   image: string;
+  slug?: string;
 }

@@ -17,7 +17,7 @@ export const CategoriesAndTagsTabs = () => {
               key={value}
               value={value}
               onClick={() => {
-                setParams({ type: value });
+                setParams({ type: value, page: 1 });
               }}
             >
               {label}

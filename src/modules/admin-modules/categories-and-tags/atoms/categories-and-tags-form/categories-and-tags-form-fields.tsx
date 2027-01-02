@@ -2,7 +2,11 @@ import { Field, FieldError, FieldLabel, Input } from "@/shared/components/ui";
 
 import { ImagePlus } from "lucide-react";
 
-import { Controller, type Control } from "react-hook-form";
+import {
+  Controller,
+  type Control,
+  type UseFormSetValue,
+} from "react-hook-form";
 
 import type { CategoriesAndTagsFormValues } from "../../schemas/categories-and-tags.schema";
 
@@ -10,6 +14,7 @@ import { CategoriesAndTagsMetadataFields } from "./categories-and-tags-metadata-
 
 interface CategoriesAndTagsFormFieldsProps {
   control: Control<CategoriesAndTagsFormValues>;
+  setValue: UseFormSetValue<CategoriesAndTagsFormValues>;
   formId: string;
   nameLabel: string;
   namePlaceholder: string;
@@ -18,6 +23,7 @@ interface CategoriesAndTagsFormFieldsProps {
 
 export const CategoriesAndTagsFormFields = ({
   control,
+  setValue,
   formId,
   nameLabel,
   namePlaceholder,
@@ -34,11 +40,17 @@ export const CategoriesAndTagsFormFields = ({
             <FieldLabel htmlFor={`${formId}-image`}>صورة المحتوى</FieldLabel>
 
             <div className="flex items-center gap-3">
-              <img
-                src={field.value}
-                alt="معاينة صورة المحتوى"
-                className="h-14 w-20 rounded-lg border border-border object-cover"
-              />
+              {field.value ? (
+                <img
+                  src={field.value}
+                  alt="معاينة صورة المحتوى"
+                  className="h-14 w-20 rounded-lg border border-border object-cover"
+                />
+              ) : (
+                <span className="flex h-14 w-20 items-center justify-center rounded-lg border border-border text-sm">
+                  —
+                </span>
+              )}
 
               <FieldLabel
                 htmlFor={`${formId}-image`}
@@ -58,6 +70,7 @@ export const CategoriesAndTagsFormFields = ({
                   const file = event.target.files?.[0];
 
                   if (!file) return;
+                  setValue("imageFile", file);
 
                   const reader = new FileReader();
                   reader.onload = () =>
