@@ -30,6 +30,7 @@ export interface RoomImage {
   caption: string;
   meta?: string;
   isCover?: boolean;
+  file?: File;
 }
 
 export interface RoomComponentItem {
@@ -38,6 +39,7 @@ export interface RoomComponentItem {
   quantity: number;
   description: string;
   attributes: string[];
+  rawAttributes?: { name: string; value: string; unit: string }[];
 }
 
 export interface CreateRoomValues {

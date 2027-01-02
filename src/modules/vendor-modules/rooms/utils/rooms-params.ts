@@ -17,6 +17,7 @@ export const roomsListParams = {
 };
 
 export const createRoomParams = {
+  edit: parseAsString.withDefault("").withOptions(urlOptions),
   step: parseAsStringEnum<CreateRoomStepKey>(
     createRoomSteps.map((step) => step.value),
   )

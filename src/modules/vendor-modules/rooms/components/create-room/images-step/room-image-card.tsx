@@ -7,9 +7,15 @@ import { BtnV2 } from "@/shared/components/common";
 
 interface RoomImageCardProps {
   roomImage: RoomImage;
+  onDelete: (image: RoomImage) => void;
+  onMakePrimary: (image: RoomImage) => void;
 }
 
-export const RoomImageCard = ({ roomImage }: RoomImageCardProps) => {
+export const RoomImageCard = ({
+  roomImage,
+  onDelete,
+  onMakePrimary,
+}: RoomImageCardProps) => {
   return (
     <article
       className={`relative overflow-hidden rounded-xl ${
@@ -46,6 +52,7 @@ export const RoomImageCard = ({ roomImage }: RoomImageCardProps) => {
             variant={"destructive"}
             aria-label={`حذف ${roomImage.caption}`}
             className="bg-destructive hover:bg-destructive/90 text-white px-5"
+            onClick={() => onDelete(roomImage)}
           >
             <Trash2 />
           </BtnV2>
@@ -53,6 +60,7 @@ export const RoomImageCard = ({ roomImage }: RoomImageCardProps) => {
             type="button"
             size="lg"
             className=" bg-white/20 hover:bg-bg-white/20 px-3 text-xs font-medium backdrop-blur"
+            onClick={() => onMakePrimary(roomImage)}
           >
             {roomImage.isCover ? (
               <>

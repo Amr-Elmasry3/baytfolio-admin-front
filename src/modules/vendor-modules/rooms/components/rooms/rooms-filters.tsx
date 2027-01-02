@@ -13,7 +13,12 @@ import { roomsListParams } from "../../utils/rooms-params";
 
 import { roomFilterOptions } from "../../constants/rooms.constants";
 
-export const RoomsFilters = () => {
+interface RoomsFiltersProps {
+  categories: { value: string; label: string }[];
+  total: number;
+}
+
+export const RoomsFilters = ({ categories, total }: RoomsFiltersProps) => {
   const [params, setParams] = useQueryStates(roomsListParams);
   const { search, category, subcategory, availability, status, sort } = params;
 
@@ -31,7 +36,7 @@ export const RoomsFilters = () => {
         <FilterSelect
           label="التصنيف:"
           value={category}
-          options={roomFilterOptions.category}
+          options={[{ value: "all", label: "الكل" }, ...categories]}
           onChange={(value) => void setParams({ category: value, page: 1 })}
         />
         <FilterSelect
@@ -67,7 +72,7 @@ export const RoomsFilters = () => {
         <div className="flex flex-wrap items-center gap-3">
           <Badge className="bg-white px-3 py-1.5 text-xs text-text-secondary">
             <ArrowUpDown className="size-3.5" />
-            إجمالي النتائج: 23 غرفة
+            إجمالي النتائج: {total} غرفة
           </Badge>
           <BtnV2
             type="button"

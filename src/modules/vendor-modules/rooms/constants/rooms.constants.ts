@@ -39,14 +39,6 @@ export const createRoomSteps: {
   },
 ];
 
-export const categoryOptions: SelectOption[] = [
-  { value: "bedrooms", label: "غرف نوم" },
-  { value: "living", label: "غرفة معيشة" },
-  { value: "dining", label: "غرفة سفرة" },
-  { value: "majlis", label: "مجالس وصالونات" },
-  { value: "office", label: "مكاتب منزلية" },
-];
-
 export const subcategoryOptions: SelectOption[] = [
   { value: "full-master-bedrooms", label: "غرف نوم رئيسية كاملة" },
   { value: "master-bedrooms", label: "غرف نوم ماستر" },
@@ -64,7 +56,6 @@ export const warrantyOptions: SelectOption[] = [
 const allOption: SelectOption = { value: "all", label: "الكل" };
 
 export const roomFilterOptions = {
-  category: [allOption, ...categoryOptions],
   subcategory: [allOption, ...subcategoryOptions],
   availability: [
     allOption,
@@ -116,3 +107,16 @@ export const discountOptions = [
   { value: "fixed", label: "مبلغ ثابت" },
   { value: "percentage", label: "نسبة مئوية" },
 ] as const;
+
+export const basicCompletionItems = [
+  "اسم الغرفة",
+  "التصنيف الرئيسي",
+  "نبذة عن الغرفة",
+  "الضمان المعتمد",
+];
+
+export const priceCompletionItems = [
+  "السعر الحالي",
+  "حالة التوفر",
+  "مدة التجهيز",
+];

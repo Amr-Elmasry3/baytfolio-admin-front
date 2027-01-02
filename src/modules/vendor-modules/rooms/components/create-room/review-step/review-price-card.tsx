@@ -4,11 +4,26 @@ import { Banknote, Truck } from "lucide-react";
 
 import { ReviewCardHeader } from "./review-card-header";
 
+import type { CreateRoomValues } from "../../../types/rooms.types";
+
 interface ReviewPriceCardProps {
   onEdit: () => void;
+  values: CreateRoomValues;
 }
 
-export const ReviewPriceCard = ({ onEdit }: ReviewPriceCardProps) => {
+export const ReviewPriceCard = ({ onEdit, values }: ReviewPriceCardProps) => {
+  const saving =
+    values.discountType === "fixed"
+      ? values.discountValue
+      : values.discountType === "percentage" && values.discountValue < 100
+        ? Math.round(
+            (values.price * values.discountValue) /
+              (100 - values.discountValue),
+          )
+        : 0;
+  const before = values.price + saving;
+  const percent = before ? Math.round((saving / before) * 100) : 0;
+  const fmt = (n: number) => n.toLocaleString("en-US");
   return (
     <section className="overflow-hidden rounded-xl border border-border-subtle bg-card">
       <ReviewCardHeader icon={Banknote} title="السعر والتوفر" onEdit={onEdit} />
@@ -20,20 +35,21 @@ export const ReviewPriceCard = ({ onEdit }: ReviewPriceCardProps) => {
               السعر الحالي للعميل
             </p>
             <p className="mt-1 text-3xl font-bold text-text-primary">
-              95,000 <span className="text-sm font-medium">ج.م</span>
+              {fmt(values.price)}{" "}
+              <span className="text-sm font-medium">ج.م</span>
             </p>
           </div>
           <div className="text-start">
             <p className="flex items-center gap-2">
               <span className="text-sm text-text-secondary line-through">
-                110,000 ج.م
+                {fmt(before)} ج.م
               </span>
               <Badge className="bg-brand-navy text-primary-foreground">
-                خصم 14%
+                خصم {percent}%
               </Badge>
             </p>
             <p className="mt-1 text-[11px] text-text-secondary">
-              وفر 15,000 ج.م كعرض حصري
+              وفر {fmt(saving)} ج.م
             </p>
           </div>
         </div>
@@ -43,7 +59,9 @@ export const ReviewPriceCard = ({ onEdit }: ReviewPriceCardProps) => {
             <p className="text-[11px] text-text-secondary">حالة توفر المخزون</p>
             <p className="mt-1 flex items-center gap-2 font-bold text-text-primary">
               <span className="size-2 rounded-full bg-primary" />
-              متاحة وجاهزة للطلب
+              {values.availability === "available"
+                ? "متاحة وجاهزة للطلب"
+                : "غير متاحة"}
             </p>
           </div>
           <div className="rounded-xl bg-background p-4">
@@ -52,7 +70,7 @@ export const ReviewPriceCard = ({ onEdit }: ReviewPriceCardProps) => {
             </p>
             <p className="mt-1 flex items-center gap-2 font-bold text-text-primary">
               <Truck className="size-4 text-text-secondary" />
-              14 يوم عمل
+              {values.preparationDays} يوم عمل
             </p>
           </div>
         </div>

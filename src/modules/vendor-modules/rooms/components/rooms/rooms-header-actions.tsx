@@ -5,10 +5,17 @@ import { Progress } from "@/shared/components/ui";
 import { Plus } from "lucide-react";
 
 import { createRoomRoute } from "../../constants/rooms.constants";
-import { roomsCapacity } from "../../data/rooms.data";
 
-export const RoomsHeaderActions = () => {
-  const capacityPercentage = (roomsCapacity.used / roomsCapacity.total) * 100;
+interface RoomsHeaderActionsProps {
+  used: number | null;
+  total: number | null;
+}
+
+export const RoomsHeaderActions = ({
+  used,
+  total,
+}: RoomsHeaderActionsProps) => {
+  const capacityPercentage = used !== null && total ? (used / total) * 100 : 0;
 
   return (
     <div className="flex flex-wrap items-center gap-3">
@@ -18,7 +25,7 @@ export const RoomsHeaderActions = () => {
             السعة المستهلكة
           </span>
           <span className="font-bold text-text-primary">
-            {roomsCapacity.used} / {roomsCapacity.total}
+            {used ?? "—"} / {total ?? "—"}
           </span>
         </div>
         <Progress value={capacityPercentage} className="mt-2" />

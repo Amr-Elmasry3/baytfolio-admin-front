@@ -7,24 +7,37 @@ import {
 } from "@/shared/components/ui";
 import { AvailabilityBadge, StatusBadge } from "../../atoms/rooms/room-badges";
 
-import { MoreVertical } from "lucide-react";
+import { ImageIcon, MoreVertical } from "lucide-react";
+import { Link } from "react-router";
 
 import type { RoomListItem } from "../../types/rooms.types";
 
 interface RoomsTableRowProps {
   room: RoomListItem;
+  onToggleStatus: (room: RoomListItem) => void;
+  onDelete: (room: RoomListItem) => void;
 }
 
-export const RoomsTableRow = ({ room }: RoomsTableRowProps) => {
+export const RoomsTableRow = ({
+  room,
+  onToggleStatus,
+  onDelete,
+}: RoomsTableRowProps) => {
   return (
     <TableRow>
       <TableCell>
         <div className="flex items-center gap-3">
-          <img
-            src={room.image}
-            alt={room.name}
-            className="size-12 shrink-0 rounded-lg object-cover"
-          />
+          {room.image ? (
+            <img
+              src={room.image}
+              alt={room.name}
+              className="size-12 shrink-0 rounded-lg object-cover"
+            />
+          ) : (
+            <span className="flex size-12 shrink-0 items-center justify-center rounded-lg border border-border text-text-secondary">
+              <ImageIcon className="size-5" />
+            </span>
+          )}
           <div className="min-w-0">
             <p className="font-bold text-text-primary">{room.name}</p>
             <p className="mt-0.5 text-[11px] text-text-secondary">
@@ -66,9 +79,18 @@ export const RoomsTableRow = ({ room }: RoomsTableRowProps) => {
             <MoreVertical className="size-5" />
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
-            <DropdownMenuItem>تعديل</DropdownMenuItem>
-            <DropdownMenuItem>نشر أو إلغاء النشر</DropdownMenuItem>
-            <DropdownMenuItem variant="destructive">حذف</DropdownMenuItem>
+            <DropdownMenuItem asChild>
+              <Link to={`/vendor/rooms/create?edit=${room.id}`}>تعديل</Link>
+            </DropdownMenuItem>
+            <DropdownMenuItem onSelect={() => onToggleStatus(room)}>
+              {room.status === "published" ? "إلغاء النشر" : "نشر"}
+            </DropdownMenuItem>
+            <DropdownMenuItem
+              variant="destructive"
+              onSelect={() => onDelete(room)}
+            >
+              حذف
+            </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       </TableCell>

@@ -10,22 +10,36 @@ import { SlidersHorizontal } from "lucide-react";
 import type { UseFormReturn } from "react-hook-form";
 
 import {
-  categoryOptions,
   subcategoryOptions,
   warrantyOptions,
 } from "../../../constants/rooms.constants";
-import {
-  basicCompletionItems,
-  roomPreview,
-} from "../../../data/create-room.data";
+import { basicCompletionItems } from "../../../constants/rooms.constants";
 
-import type { CreateRoomValues } from "../../../types/rooms.types";
+import type {
+  CreateRoomValues,
+  SelectOption,
+} from "../../../types/rooms.types";
 
 interface BasicRoomStepProps {
   form: UseFormReturn<CreateRoomValues>;
+  categories: SelectOption[];
+  image?: string;
 }
 
-export const BasicRoomStep = ({ form }: BasicRoomStepProps) => {
+export const BasicRoomStep = ({
+  form,
+  categories,
+  image,
+}: BasicRoomStepProps) => {
+  const values = form.watch();
+  const categoryLabel =
+    categories.find((c) => c.value === values.category)?.label ?? "—";
+  const done = [
+    values.name,
+    values.category,
+    values.about,
+    values.warranty,
+  ].filter(Boolean).length;
   return (
     <div className="grid gap-4 lg:grid-cols-3">
       <div className="lg:col-span-2">
@@ -48,7 +62,7 @@ export const BasicRoomStep = ({ form }: BasicRoomStepProps) => {
               name="category"
               label="التصنيف الرئيسي"
               required
-              options={categoryOptions}
+              options={categories}
             />
             <SelectField
               control={form.control}
@@ -83,7 +97,7 @@ export const BasicRoomStep = ({ form }: BasicRoomStepProps) => {
             name="about"
             label="نبذة عن الغرفة وتفاصيلها"
             maxLength={600}
-            counterLabel="212 / 600 حرف"
+            counterLabel={`${values.about.length} / 600 حرف`}
             helper="اكتب وصفاً مختصراً وواضحاً يشرح فكرة الغرفة وما يميزها."
           />
         </SectionCard>
@@ -91,14 +105,20 @@ export const BasicRoomStep = ({ form }: BasicRoomStepProps) => {
 
       <div className="space-y-4">
         <section className="rounded-xl border border-border-subtle bg-card p-5">
-          <RoomPreviewHeader title="معاينة البطاقة" />
+          <RoomPreviewHeader
+            title="معاينة البطاقة"
+            image={image}
+            categoryLabel={categoryLabel}
+            code={values.sku}
+            name={values.name}
+          />
           <p className="mt-1 text-xs leading-5 text-text-secondary">
-            {roomPreview.description}
+            {values.about || "—"}
           </p>
         </section>
 
         <CompletionCard
-          summary="4 من 4 بيانات أساسية مكتملة"
+          summary={`${done} من 4 بيانات أساسية مكتملة`}
           items={basicCompletionItems}
         />
       </div>

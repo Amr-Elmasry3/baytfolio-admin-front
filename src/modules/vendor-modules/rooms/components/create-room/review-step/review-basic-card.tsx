@@ -2,13 +2,19 @@ import { ReviewCardHeader } from "./review-card-header";
 
 import { Info, ShieldCheck } from "lucide-react";
 
-import { createRoomDefaults } from "../../../data/create-room.data";
+import type { CreateRoomValues } from "../../../types/rooms.types";
 
 interface ReviewBasicCardProps {
   onEdit: () => void;
+  values: CreateRoomValues;
+  categoryLabel: string;
 }
 
-export const ReviewBasicCard = ({ onEdit }: ReviewBasicCardProps) => {
+export const ReviewBasicCard = ({
+  onEdit,
+  values,
+  categoryLabel,
+}: ReviewBasicCardProps) => {
   return (
     <section className="overflow-hidden rounded-xl border border-border-subtle bg-card">
       <ReviewCardHeader
@@ -22,22 +28,23 @@ export const ReviewBasicCard = ({ onEdit }: ReviewBasicCardProps) => {
           <div className="rounded-xl bg-background p-4">
             <p className="text-[11px] text-text-secondary">اسم الغرفة الكامل</p>
             <p className="mt-1 font-bold text-text-primary">
-              غرفة نوم ميلانو كونسويت
+              {values.name || "—"}
             </p>
           </div>
           <div className="rounded-xl bg-background p-4">
             <p className="text-[11px] text-text-secondary">
               كود المعرض الداخلي (SKU)
             </p>
-            <p className="mt-1 font-bold text-text-primary">TRK-MLN-2025</p>
+            <p className="mt-1 font-bold text-text-primary">
+              {values.sku || "—"}
+            </p>
           </div>
         </div>
 
         <div className="rounded-xl bg-background p-4">
           <p className="text-[11px] text-text-secondary">المسار والتصنيف</p>
           <p className="mt-1 text-sm text-text-secondary">
-            غرف نوم <span aria-hidden="true">‹</span>{" "}
-            <span className="font-bold text-primary">غرف نوم ماستر كاملة</span>
+            <span className="font-bold text-primary">{categoryLabel}</span>
           </p>
         </div>
 
@@ -46,7 +53,7 @@ export const ReviewBasicCard = ({ onEdit }: ReviewBasicCardProps) => {
             نبذة المعمار والتصميم
           </p>
           <p className="mt-1 text-sm leading-6 text-text-primary">
-            {createRoomDefaults.about}
+            {values.about || "—"}
           </p>
         </div>
 
@@ -54,7 +61,7 @@ export const ReviewBasicCard = ({ onEdit }: ReviewBasicCardProps) => {
           <ShieldCheck className="size-5 text-primary" />
           <span className="text-text-secondary">مدة الضمان والصيانة:</span>
           <span className="font-bold text-text-primary">
-            5 سنوات ضد عيوب الصناعة
+            {values.warranty || "—"}
           </span>
         </div>
 

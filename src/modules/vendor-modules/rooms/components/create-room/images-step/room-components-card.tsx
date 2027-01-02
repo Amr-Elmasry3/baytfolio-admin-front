@@ -1,21 +1,31 @@
 import { BtnV2 } from "@/shared/components/common";
 import { Badge } from "@/shared/components/ui";
 
-import { Boxes, Plus, Pencil, Trash2, GripVertical } from "lucide-react";
+import { Boxes, Plus, Trash2, GripVertical } from "lucide-react";
 
 import { SectionCard } from "../../../atoms/create-room/section-card";
-import { roomComponents } from "../../../data/room-media.data";
+import type { RoomComponentItem } from "../../../types/rooms.types";
 import { AddComponentDialog } from "./add-component-dialog";
 
-export const RoomComponentsCard = () => {
+interface RoomComponentsCardProps {
+  components: RoomComponentItem[];
+  onAdd: (component: RoomComponentItem) => void;
+  onDelete: (component: RoomComponentItem) => void;
+}
+
+export const RoomComponentsCard = ({
+  components,
+  onAdd,
+  onDelete,
+}: RoomComponentsCardProps) => {
   return (
     <SectionCard
       icon={Boxes}
       title="مكونات الغرفة"
       description="أضف القطع الرئيسية التي تشملها الغرفة وحدد تفاصيل كل قطعة."
-      badge="4 مكونات"
+      badge={`${components.length} مكونات`}
       details={
-        <AddComponentDialog>
+        <AddComponentDialog onAdd={onAdd}>
           <BtnV2 type="button">
             <Plus />
             إضافة مكون
@@ -24,7 +34,12 @@ export const RoomComponentsCard = () => {
       }
     >
       <div className="space-y-3">
-        {roomComponents.map((component) => (
+        {components.length === 0 && (
+          <p className="py-2 text-center text-sm text-text-secondary">
+            لا يوجد حاليًا
+          </p>
+        )}
+        {components.map((component) => (
           <article
             key={component.id}
             className="rounded-xl border border-border-subtle bg-background/60 p-4 flex items-center gap-3"
@@ -47,17 +62,9 @@ export const RoomComponentsCard = () => {
                     type="button"
                     size={"icon-sm"}
                     variant={"white"}
-                    aria-label={`تعديل ${component.name}`}
-                    className="px-3"
-                  >
-                    <Pencil className="size-4" />
-                  </BtnV2>
-                  <BtnV2
-                    type="button"
-                    size={"icon-sm"}
-                    variant={"white"}
                     aria-label={`حذف ${component.name}`}
                     className="text-destructive px-3"
+                    onClick={() => onDelete(component)}
                   >
                     <Trash2 className="size-4" />
                   </BtnV2>
