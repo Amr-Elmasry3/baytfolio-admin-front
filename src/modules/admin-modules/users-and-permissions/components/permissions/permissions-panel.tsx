@@ -3,38 +3,36 @@ import { PermissionsAside } from "./permissions-aside";
 import { PermissionsRoleEditor } from "./permissions-role-editor";
 
 export const PermissionsPanel = () => {
-  const {
-    selectedRole,
-    selectedRoleData,
-    draftPermissions,
-    savedPermissions,
-    setSelectedRole,
-    updateDraftPermissions,
-    saveRolePermissions,
-  } = usePermissionsPanel();
+  const panel = usePermissionsPanel();
+
+  if (panel.isLoading || !panel.selectedRoleData) {
+    return (
+      <p className="py-10 text-center text-sm text-text-muted">
+        {panel.isLoading ? "جاري التحميل..." : "لا يوجد حاليًا"}
+      </p>
+    );
+  }
 
   return (
     <div className="grid grid-cols-1 gap-4 md:grid-cols-12">
       <div className="md:col-span-4 ">
         <PermissionsAside
-          selectedRole={selectedRole}
-          draftPermissions={draftPermissions}
-          onRoleSelect={setSelectedRole}
+          roles={panel.roles}
+          selectedRole={panel.selectedRole}
+          grantedCounts={panel.grantedCounts}
+          onRoleSelect={panel.setSelectedRole}
         />
       </div>
-
       <main className="md:col-span-8 min-w-0">
         <PermissionsRoleEditor
-          key={selectedRole}
-          role={selectedRoleData}
-          permissions={draftPermissions[selectedRole]}
-          savedPermissions={savedPermissions[selectedRole]}
-          onDraftChange={(permissions) =>
-            updateDraftPermissions(selectedRole, permissions)
-          }
-          onSave={(permissions) =>
-            saveRolePermissions(selectedRole, permissions)
-          }
+          key={panel.selectedRole}
+          role={panel.selectedRoleData}
+          groups={panel.groups}
+          permissions={panel.draftPermissions}
+          savedPermissions={panel.savedPermissions}
+          isSaving={panel.isSaving}
+          onDraftChange={panel.updateDraftPermissions}
+          onSave={panel.saveRolePermissions}
         />
       </main>
     </div>

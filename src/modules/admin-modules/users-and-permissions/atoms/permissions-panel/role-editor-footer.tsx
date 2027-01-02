@@ -1,11 +1,12 @@
 import { BtnV2 } from "@/shared/components/common";
 
-import { Save, X } from "lucide-react";
+import { Loader2, Save, X } from "lucide-react";
 
 interface RoleEditorFooterProps {
   formId: string;
   hasUnsavedChanges: boolean;
   isSuperAdmin: boolean;
+  isSaving: boolean;
   onDiscardChanges: () => void;
 }
 
@@ -13,6 +14,7 @@ export const RoleEditorFooter = ({
   formId,
   hasUnsavedChanges,
   isSuperAdmin,
+  isSaving,
   onDiscardChanges,
 }: RoleEditorFooterProps) => {
   return (
@@ -39,10 +41,17 @@ export const RoleEditorFooter = ({
           type="submit"
           size="lg"
           form={formId}
-          disabled={!hasUnsavedChanges || isSuperAdmin}
+          disabled={!hasUnsavedChanges || isSuperAdmin || isSaving}
+          className={
+            !hasUnsavedChanges && !isSaving ? "opacity-50" : "opacity-100"
+          }
         >
-          <Save className="size-3.5" />
-          حفظ التعديلات على الدور
+          {isSaving ? (
+            <Loader2 className="size-3.5 animate-spin" />
+          ) : (
+            <Save className="size-3.5" />
+          )}
+          {isSaving ? "جاري حفظ التعديلات..." : "حفظ التعديلات على الدور"}
         </BtnV2>
       </div>
     </footer>

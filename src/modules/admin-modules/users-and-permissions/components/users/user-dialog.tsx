@@ -1,4 +1,4 @@
-import { useId } from "react";
+import { useId, useState } from "react";
 
 import {
   Dialog,
@@ -26,6 +26,10 @@ import type {
   TeamUser,
   UserFormMode,
 } from "../../types/users-and-permissions.types";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { createStaff, updateStaff } from "../../api/staff.api";
+import { toast } from "@/shared/lib/toast";
+import { parseApiError } from "@/shared/api/api-error";
 
 interface UserDialogProps {
   dialogTrigger: React.ReactNode;
@@ -36,6 +40,8 @@ interface UserDialogProps {
 export const UserDialog = ({ dialogTrigger, mode, user }: UserDialogProps) => {
   const formId = useId().replace(/:/g, "");
   const isCreate = mode === "create";
+  const [open, setOpen] = useState(false);
+  const queryClient = useQueryClient();
 
   const form = useForm<UserFormValues>({
     resolver: zodResolver(
@@ -45,17 +51,33 @@ export const UserDialog = ({ dialogTrigger, mode, user }: UserDialogProps) => {
       name: user?.name ?? "",
       email: user?.email ?? "",
       role: user?.role ?? "commercial_admin",
-      status: user?.status ?? "active",
+      status: user?.status === "active" ? "active" : "suspended",
       password: "",
     },
   });
 
   const status = useWatch({ control: form.control, name: "status" });
 
-  const onSubmit = () => {};
+  const mutation = useMutation({
+    mutationFn: (values: UserFormValues) =>
+      isCreate ? createStaff(values) : updateStaff(user?.id ?? "", values),
+    onSuccess: () => {
+      toast.success(
+        isCreate ? "تمت إضافة المستخدم بنجاح" : "تم حفظ التعديلات بنجاح",
+      );
+      queryClient.invalidateQueries({ queryKey: ["admin-staff"] });
+      queryClient.invalidateQueries({ queryKey: ["admin-staff-stats"] });
+      queryClient.invalidateQueries({ queryKey: ["admin-staff-roles"] });
+      setOpen(false);
+      form.reset();
+    },
+    onError: (error) => toast.error(parseApiError(error).message),
+  });
+
+  const onSubmit = (values: UserFormValues) => mutation.mutate(values);
 
   return (
-    <Dialog>
+    <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>{dialogTrigger}</DialogTrigger>
 
       <DialogContent className="max-h-[92dvh] overflow-y-auto sm:max-w-180">
@@ -81,7 +103,8 @@ export const UserDialog = ({ dialogTrigger, mode, user }: UserDialogProps) => {
           <UserDialogFooter
             mode={mode}
             formId={formId}
-            isSubmitting={form.formState.isSubmitting}
+            isSubmitting={mutation.isPending}
+            isDirty={form.formState.isDirty}
           />
         </form>
       </DialogContent>

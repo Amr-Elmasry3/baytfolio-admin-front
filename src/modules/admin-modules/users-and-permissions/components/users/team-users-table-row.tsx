@@ -7,10 +7,12 @@ import { Pencil, Power } from "lucide-react";
 
 import {
   teamUserRoleBadgeClasses,
-  teamUserRoleLabels,
   teamUserStatusBadgeClasses,
-  teamUserStatusLabels,
 } from "../../constants/users-and-permissions.constants";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { toggleStaffStatus } from "../../api/staff.api";
+import { toast } from "@/shared/lib/toast";
+import { parseApiError } from "@/shared/api/api-error";
 
 import type { TeamUser } from "../../types/users-and-permissions.types";
 
@@ -19,6 +21,20 @@ interface TeamUsersTableRowProps {
 }
 
 export const TeamUsersTableRow = ({ user }: TeamUsersTableRowProps) => {
+  const queryClient = useQueryClient();
+  const toggleMutation = useMutation({
+    mutationFn: () => toggleStaffStatus(user),
+    onSuccess: () => {
+      toast.success(
+        user.status === "active"
+          ? "تم تعطيل الحساب بنجاح"
+          : "تم تفعيل الحساب بنجاح",
+      );
+      queryClient.invalidateQueries({ queryKey: ["admin-staff"] });
+      queryClient.invalidateQueries({ queryKey: ["admin-staff-stats"] });
+    },
+    onError: (error) => toast.error(parseApiError(error).message),
+  });
   return (
     <TableRow>
       {/* Identity */}
@@ -35,7 +51,7 @@ export const TeamUsersTableRow = ({ user }: TeamUsersTableRowProps) => {
           variant="outline"
           className={`whitespace-nowrap border-transparent px-3 py-1 font-inter text-[11px] font-medium ${teamUserRoleBadgeClasses[user.role]}`}
         >
-          {teamUserRoleLabels[user.role]}
+          {user.roleLabel}
         </Badge>
       </TableCell>
 
@@ -45,14 +61,12 @@ export const TeamUsersTableRow = ({ user }: TeamUsersTableRowProps) => {
           variant="outline"
           className={`whitespace-nowrap border-transparent px-3 py-1 text-[11px] font-medium ${teamUserStatusBadgeClasses[user.status]}`}
         >
-          {teamUserStatusLabels[user.status]}
+          {user.statusLabel}
         </Badge>
       </TableCell>
 
       {/* Last Login */}
-      <TableCell className="text-[11px]" dir="ltr">
-        {user.lastLogin}
-      </TableCell>
+      <TableCell className="text-[11px]">{user.lastLogin}</TableCell>
 
       {/* Actions */}
       <TableCell>
@@ -76,15 +90,17 @@ export const TeamUsersTableRow = ({ user }: TeamUsersTableRowProps) => {
           <BtnV2
             type="button"
             size="sm"
-            variant={user.status === "suspended" ? "success" : "destructive"}
+            variant={user.status === "active" ? "destructive" : "success"}
             aria-label={
-              user.status === "suspended"
-                ? `تفعيل حساب ${user.name}`
-                : `إيقاف حساب ${user.name}`
+              user.status === "active"
+                ? `تعطيل حساب ${user.name}`
+                : `تفعيل حساب ${user.name}`
             }
+            disabled={toggleMutation.isPending}
+            onClick={() => toggleMutation.mutate()}
           >
             <Power className="size-3.5" />
-            {user.status === "suspended" ? "تفعيل" : "إيقاف"}
+            {user.status === "active" ? "تعطيل" : "تفعيل"}
           </BtnV2>
         </div>
       </TableCell>

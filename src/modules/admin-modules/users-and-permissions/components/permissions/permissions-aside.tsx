@@ -3,22 +3,22 @@ import { Badge } from "@/shared/components/ui";
 
 import { ShieldAlert } from "lucide-react";
 
-import { rolesData } from "../../data/permissions.data";
-
 import type {
-  PermissionsByRole,
+  RoleSummary,
   TeamUserRole,
 } from "../../types/users-and-permissions.types";
 
 interface PermissionsAsideProps {
+  roles: RoleSummary[];
   selectedRole: TeamUserRole;
-  draftPermissions: PermissionsByRole;
+  grantedCounts: Record<TeamUserRole, number>;
   onRoleSelect: (role: TeamUserRole) => void;
 }
 
 export const PermissionsAside = ({
+  roles,
   selectedRole,
-  draftPermissions,
+  grantedCounts,
   onRoleSelect,
 }: PermissionsAsideProps) => {
   return (
@@ -34,17 +34,17 @@ export const PermissionsAside = ({
           </div>
 
           <Badge variant="outline" className="shrink-0 text-[10px]">
-            {rolesData.length} أدوار
+            {roles.length} أدوار
           </Badge>
         </div>
 
         <div className="space-y-2">
-          {rolesData.map((role) => (
+          {roles.map((role) => (
             <RoleCard
               key={role.role}
               role={role}
               selected={role.role === selectedRole}
-              activePermissionCount={draftPermissions[role.role].length}
+              activePermissionCount={grantedCounts[role.role] ?? 0}
               onSelect={() => onRoleSelect(role.role)}
             />
           ))}

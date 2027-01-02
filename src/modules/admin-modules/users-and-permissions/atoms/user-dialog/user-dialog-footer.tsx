@@ -1,7 +1,7 @@
 import { BtnV2 } from "@/shared/components/common";
 import { DialogFooter, DialogClose } from "@/shared/components/ui";
 
-import { Save, UserPlus } from "lucide-react";
+import { Loader2, Save, UserPlus } from "lucide-react";
 
 import type { UserFormMode } from "../../types/users-and-permissions.types";
 
@@ -9,12 +9,14 @@ interface UserDialogFooterProps {
   mode: UserFormMode;
   formId: string;
   isSubmitting: boolean;
+  isDirty: boolean;
 }
 
 export const UserDialogFooter = ({
   mode,
   formId,
   isSubmitting,
+  isDirty,
 }: UserDialogFooterProps) => {
   const isCreate = mode === "create";
 
@@ -29,15 +31,21 @@ export const UserDialogFooter = ({
       <BtnV2
         type="submit"
         form={formId}
-        disabled={isSubmitting}
-        className="gap-1.5"
+        disabled={isSubmitting || !isDirty}
+        className={`gap-1.5 ${!isDirty && !isSubmitting ? "opacity-50" : "opacity-100"}`}
       >
-        {isCreate ? (
+        {isSubmitting ? (
+          <Loader2 className="size-4 animate-spin" />
+        ) : isCreate ? (
           <UserPlus className="size-4" />
         ) : (
           <Save className="size-4" />
         )}
-        {isCreate ? "إنشاء المستخدم" : "حفظ التعديلات"}
+        {isSubmitting
+          ? "جاري حفظ التعديلات..."
+          : isCreate
+            ? "إنشاء المستخدم"
+            : "حفظ التعديلات"}
       </BtnV2>
     </DialogFooter>
   );

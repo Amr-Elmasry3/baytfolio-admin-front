@@ -20,7 +20,7 @@ export const teamUserRoleOptions: Array<{
   },
   {
     value: "operations",
-    label: "Operations",
+    label: "Operations Admin",
     description: "متابعة العمليات اليومية والجدولة والشؤون المالية.",
   },
   {
@@ -40,25 +40,44 @@ export const teamUserStatusOptions: Array<{
   label: string;
 }> = [
   { value: "active", label: "نشط" },
-  { value: "suspended", label: "موقوف" },
+  { value: "suspended", label: "معطل" },
+  { value: "inactive", label: "غير نشط" },
 ];
+
+export const roleNameByKey: Record<TeamUserRole, string> = {
+  super_admin: "Super Admin",
+  commercial_admin: "Commercial Admin",
+  operations: "Operations Admin",
+  cms_admin: "CMS Admin",
+  moderator: "Moderator",
+};
+
+export const roleKeyByName: Record<string, TeamUserRole> = {
+  "Super Admin": "super_admin",
+  "Commercial Admin": "commercial_admin",
+  "Operations Admin": "operations",
+  "CMS Admin": "cms_admin",
+  Moderator: "moderator",
+};
 
 export const teamUserRoleLabels: Record<TeamUserRole, string> = {
   super_admin: "Super Admin",
   commercial_admin: "Commercial Admin",
-  operations: "Operations",
+  operations: "Operations Admin",
   cms_admin: "CMS Admin",
   moderator: "Moderator",
 };
 
 export const teamUserStatusLabels: Record<TeamUserStatus, string> = {
   active: "نشط",
-  suspended: "موقوف",
+  suspended: "معطل",
+  inactive: "غير نشط",
 };
 
 export const teamUserStatusBadgeClasses: Record<TeamUserStatus, string> = {
   active: "bg-status-active-bg text-status-active-fg",
   suspended: "bg-status-suspended-bg text-status-suspended-fg",
+  inactive: "bg-muted text-text-secondary",
 };
 
 export const teamUserRoleBadgeClasses: Record<TeamUserRole, string> = {

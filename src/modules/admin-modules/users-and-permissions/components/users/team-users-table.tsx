@@ -7,9 +7,14 @@ import {
 } from "@/shared/components/common";
 import { TeamUsersTableRow } from "./team-users-table-row";
 
-import { teamUsersData } from "../../data/team-users.data";
+import type { TeamUser } from "../../types/users-and-permissions.types";
 
-export const TeamUsersTable = () => {
+interface TeamUsersTableProps {
+  users: TeamUser[];
+  isLoading?: boolean;
+}
+
+export const TeamUsersTable = ({ users, isLoading }: TeamUsersTableProps) => {
   return (
     <Table>
       <TableHeader>
@@ -24,19 +29,17 @@ export const TeamUsersTable = () => {
       </TableHeader>
 
       <TableBody>
-        {teamUsersData.length === 0 ? (
+        {users.length === 0 ? (
           <TableRow>
             <TableHead
               colSpan={6}
               className="py-10 text-center text-text-muted"
             >
-              لا توجد نتائج مطابقة للبحث أو التصفية الحالية.
+              {isLoading ? "جاري التحميل..." : "لا يوجد حاليًا"}
             </TableHead>
           </TableRow>
         ) : (
-          teamUsersData.map((user) => (
-            <TeamUsersTableRow key={user.id} user={user} />
-          ))
+          users.map((user) => <TeamUsersTableRow key={user.id} user={user} />)
         )}
       </TableBody>
     </Table>

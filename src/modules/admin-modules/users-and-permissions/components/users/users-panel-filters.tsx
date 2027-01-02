@@ -27,7 +27,7 @@ export const UsersPanelFilters = () => {
         className="min-w-0 flex-1"
         value={search}
         onChange={(event) => setParams({ search: event.target.value, page: 1 })}
-        placeholder="ابحث باسم الغرفة أو الباقة أو المعرض..."
+        placeholder="ابحث باسم المستخدم أو بريده الإلكتروني..."
       />
 
       <Select

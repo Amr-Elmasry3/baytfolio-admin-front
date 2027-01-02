@@ -5,32 +5,9 @@ export type UsersAndPermissionsTab = "users" | "permissions";
 export type TeamUserRole =
   "super_admin" | "commercial_admin" | "operations" | "cms_admin" | "moderator";
 
-export type TeamUserStatus = "active" | "suspended";
+export type TeamUserStatus = "active" | "suspended" | "inactive";
 
-export type PermissionKey =
-  | "join_requests.view"
-  | "join_requests.manage"
-  | "showrooms.view"
-  | "showrooms.edit"
-  | "showrooms.contracts"
-  | "showrooms.suspend"
-  | "app_users.view"
-  | "app_users.manage"
-  | "catalog.view"
-  | "catalog.manage"
-  | "reviews.view"
-  | "reviews.moderate"
-  | "promotions.view"
-  | "promotions.approve"
-  | "promotions.pricing"
-  | "cms.view"
-  | "cms.edit"
-  | "analytics.view"
-  | "admins.view"
-  | "admins.manage"
-  | "settings.view"
-  | "settings.manage"
-  | "audit_log.view";
+export type PermissionKey = string;
 
 export type TeamUserPermissionKey =
   | "catalog.manage"
@@ -60,7 +37,9 @@ export interface TeamUser {
   name: string;
   email: string;
   role: TeamUserRole;
+  roleLabel: string;
   status: TeamUserStatus;
+  statusLabel: string;
   permissions: TeamUserPermissionKey[];
   createdAt: string;
   lastLogin: string;

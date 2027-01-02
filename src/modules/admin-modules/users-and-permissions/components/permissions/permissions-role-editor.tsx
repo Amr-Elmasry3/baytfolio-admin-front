@@ -4,19 +4,19 @@ import { PermissionGroupCard } from "./permission-group-card";
 
 import { usePermissionsRoleEditor } from "../../hooks/use-permissions-role-editor";
 
-import { permissionGroups } from "../../constants/permissions-panel.constants";
-
 import type {
-  PermissionKey,
+  PermissionGroupDefinition,
   RoleSummary,
 } from "../../types/users-and-permissions.types";
 
 interface PermissionsRoleEditorProps {
   role: RoleSummary;
+  groups: PermissionGroupDefinition[];
   permissions: string[];
   savedPermissions: string[];
+  isSaving: boolean;
   onDraftChange: (permissions: string[]) => void;
-  onSave: (permissions: PermissionKey[]) => void;
+  onSave: (permissions: string[]) => void;
 }
 
 export const PermissionsRoleEditor = (props: PermissionsRoleEditorProps) => {
@@ -46,7 +46,7 @@ export const PermissionsRoleEditor = (props: PermissionsRoleEditorProps) => {
       />
 
       <div className="space-y-3">
-        {permissionGroups.map((group) => (
+        {props.groups.map((group) => (
           <PermissionGroupCard
             key={group.key}
             group={group}
@@ -62,6 +62,7 @@ export const PermissionsRoleEditor = (props: PermissionsRoleEditorProps) => {
         formId={formId}
         hasUnsavedChanges={hasUnsavedChanges}
         isSuperAdmin={isSuperAdmin}
+        isSaving={props.isSaving}
         onDiscardChanges={discardChanges}
       />
     </form>

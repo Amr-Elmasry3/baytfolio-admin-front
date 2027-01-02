@@ -79,11 +79,13 @@ export const UserRoleFields = ({ control, mode }: UserRoleFieldsProps) => {
               </SelectTrigger>
 
               <SelectContent>
-                {teamUserStatusOptions.map((option) => (
-                  <SelectItem key={option.value} value={option.value}>
-                    {option.label}
-                  </SelectItem>
-                ))}
+                {teamUserStatusOptions
+                  .filter((option) => option.value !== "inactive")
+                  .map((option) => (
+                    <SelectItem key={option.value} value={option.value}>
+                      {option.label}
+                    </SelectItem>
+                  ))}
               </SelectContent>
             </Select>
 
