@@ -7,7 +7,6 @@ import ShowroomJoinRequestsPagination from "../components/requests-list/showroom
 import ShowroomJoinRequestsStats from "../components/requests-list/showroom-join-requests-stats";
 import ShowroomJoinRequestsTable from "../components/requests-list/showroom-join-requests-table";
 import { useShowroomJoinRequestsPage } from "../hooks/use-showroom-join-requests-page";
-import { mockShowroomJoinRequests } from "../api/showroom-join-requests.mock";
 export const ShowroomJoinRequestsPage = () => {
   const state = useShowroomJoinRequestsPage();
 
@@ -52,10 +51,7 @@ export const ShowroomJoinRequestsPage = () => {
         </div>
       </header>
 
-      <ShowroomJoinRequestsStats
-        requests={mockShowroomJoinRequests}
-        kpis={state.kpis}
-      />
+      <ShowroomJoinRequestsStats kpis={state.kpis} />
       <ShowroomJoinRequestsFilters
         search={state.search}
         onSearchChange={(value) =>

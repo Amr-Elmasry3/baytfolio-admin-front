@@ -98,7 +98,7 @@ export const setupJoinRequest = async (
     name: request.showroomName,
     bio: request.description ?? "",
     status: 1,
-    notes: contract.internalNotes || contract.specialTerms || undefined,
+    notes: contract.internalNotes || undefined,
     branch: {
       name: request.showroomName,
       city: request.location,

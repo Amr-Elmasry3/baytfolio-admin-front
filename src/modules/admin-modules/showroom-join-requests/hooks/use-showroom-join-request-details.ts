@@ -11,7 +11,6 @@ import {
   fetchJoinRequest,
   updateJoinRequestStatus,
 } from "../api/join-requests.api";
-import { mockShowroomJoinRequests } from "../api/showroom-join-requests.mock";
 import {
   DEFAULT_REJECTION_REASON,
   REQUEST_DETAILS_ACTIVITY_CONFIG,
@@ -25,7 +24,7 @@ import {
 } from "../utils/showroom-join-request-details.utils";
 
 const isApiConfigured = Boolean(import.meta.env.VITE_API_URL);
-const MOCK_ONLY: ShowroomJoinRequestStatus[] = [
+const UNSUPPORTED_STATUSES: ShowroomJoinRequestStatus[] = [
   "contacted",
   "qualified",
   "pending_agreement",
@@ -45,15 +44,8 @@ export function useShowroomJoinRequestDetails(requestId?: string) {
     isError,
   } = useQuery({
     queryKey: ["showroom-join-request", requestId],
-    queryFn: async () => {
-      if (isApiConfigured) return fetchJoinRequest(requestId!);
-      const found = mockShowroomJoinRequests.find(
-        (item) => item.id === requestId || item.reference === requestId,
-      );
-      if (!found) throw new Error("Showroom join request not found");
-      return found;
-    },
-    enabled: Boolean(requestId),
+    queryFn: () => fetchJoinRequest(requestId!),
+    enabled: Boolean(requestId) && isApiConfigured,
     retry: false,
   });
 
@@ -81,7 +73,7 @@ export function useShowroomJoinRequestDetails(requestId?: string) {
 
   const saveStatus = () => {
     if (!request || mutation.isPending) return;
-    if (!isApiConfigured || MOCK_ONLY.includes(selectedStatus)) {
+    if (!isApiConfigured || UNSUPPORTED_STATUSES.includes(selectedStatus)) {
       toast.info("هذه الحالة غير مدعومة من الـ backend حاليًا");
       return;
     }

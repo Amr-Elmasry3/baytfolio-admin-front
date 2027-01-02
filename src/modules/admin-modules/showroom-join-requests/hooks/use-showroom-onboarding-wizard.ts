@@ -9,7 +9,6 @@ import { toast } from "@/shared/lib/toast";
 import { parseApiError } from "@/shared/api/api-error";
 
 import { fetchJoinRequest, setupJoinRequest } from "../api/join-requests.api";
-import { mockShowroomJoinRequests } from "../api/showroom-join-requests.mock";
 import { INITIAL_ONBOARDING_CONTRACT_DATA } from "../constants/showroom-onboarding-wizard.constants";
 import {
   ownerSchema,
@@ -39,12 +38,8 @@ export function useShowroomOnboardingWizard(requestId?: string) {
     isError,
   } = useQuery({
     queryKey: ["showroom-join-request", requestId],
-    queryFn: async () =>
-      isApiConfigured
-        ? fetchJoinRequest(requestId!)
-        : (mockShowroomJoinRequests.find((item) => item.id === requestId) ??
-          null),
-    enabled: Boolean(requestId),
+    queryFn: () => fetchJoinRequest(requestId!),
+    enabled: Boolean(requestId) && isApiConfigured,
   });
 
   const ownerForm = useForm<OwnerFormValues>({

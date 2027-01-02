@@ -1,14 +1,9 @@
-import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useQueryStates } from "nuqs";
 
 import { fetchJoinRequests } from "../api/join-requests.api";
-import { mockShowroomJoinRequests } from "../api/showroom-join-requests.mock";
 import { showroomJoinRequestsSearchParams } from "../constants/showroom-join-requests-search-params";
-import {
-  exportJoinRequestsToCsv,
-  filterAndSortJoinRequests,
-} from "../utils/showroom-join-requests.utils";
+import { exportJoinRequestsToCsv } from "../utils/showroom-join-requests.utils";
 
 const isApiConfigured = Boolean(import.meta.env.VITE_API_URL);
 
@@ -16,10 +11,9 @@ export function useShowroomJoinRequestsPage() {
   const [params, setSearchParams] = useQueryStates(
     showroomJoinRequestsSearchParams,
   );
-  // Sort oldest is accepted by the backend but its effect is
-  // unconfirmed, so it stays on mock data. Search, status,
-  // business type, date and pagination are real.
-  const isMockFilter = params.sortOrder !== "newest";
+  // Sort oldest is backend-unsupported (live-tested params are
+  // ignored): the control stays UI-only and the real list is
+  // never replaced with mock data.
   const dateFrom = params.date;
   const query = useQuery({
     queryKey: [
@@ -43,45 +37,23 @@ export function useShowroomJoinRequestsPage() {
     enabled: isApiConfigured,
   });
 
-  const mockFiltered = useMemo(
-    () =>
-      filterAndSortJoinRequests({
-        requests: mockShowroomJoinRequests,
-        search: params.search,
-        status: params.status,
-        activityType: params.activityType,
-        date: params.date,
-        sortOrder: params.sortOrder,
-      }),
-    [params],
-  );
-  const useMock = !isApiConfigured || isMockFilter;
-  const totalPages = useMock
-    ? Math.ceil(mockFiltered.length / params.pageSize)
-    : (query.data?.lastPage ?? 1);
+  const totalPages = query.data?.lastPage ?? 1;
   const safePage = Math.min(params.page, Math.max(totalPages, 1));
-  const paginatedRequests = useMock
-    ? mockFiltered.slice(
-        (safePage - 1) * params.pageSize,
-        safePage * params.pageSize,
-      )
-    : (query.data?.items ?? []);
+  const paginatedRequests = query.data?.items ?? [];
 
   return {
     ...params,
     setSearchParams,
-    totalCount: useMock
-      ? mockShowroomJoinRequests.length
-      : (query.data?.kpis?.total ?? query.data?.total ?? 0),
-    kpis: useMock ? null : (query.data?.kpis ?? null),
+    totalCount: query.data?.kpis?.total ?? query.data?.total ?? 0,
+    kpis: query.data?.kpis ?? null,
     businessTypes: query.data?.businessTypes ?? [],
     statusOptions: query.data?.statusOptions ?? [],
-    filteredCount: useMock ? mockFiltered.length : (query.data?.total ?? 0),
+    filteredCount: query.data?.total ?? 0,
     totalPages,
     safePage,
     paginatedRequests,
-    isLoading: !useMock && query.isLoading,
-    isError: !useMock && query.isError,
+    isLoading: query.isLoading,
+    isError: query.isError,
     handleReset: () =>
       setSearchParams({
         search: "",

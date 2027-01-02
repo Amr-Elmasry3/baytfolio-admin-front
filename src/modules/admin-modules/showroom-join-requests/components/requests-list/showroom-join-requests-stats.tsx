@@ -1,22 +1,15 @@
 import { CheckCircle2, Handshake, RefreshCw, Store } from "lucide-react";
 
-import type {
-  JoinRequestsKpis,
-  ShowroomJoinRequest,
-} from "../../types/showroom-join-requests.types";
+import type { JoinRequestsKpis } from "../../types/showroom-join-requests.types";
 
-type Props = {
-  requests: ShowroomJoinRequest[];
-  kpis?: JoinRequestsKpis | null;
-};
+type Props = { kpis?: JoinRequestsKpis | null };
 
-export default function ShowroomJoinRequestsStats({ requests, kpis }: Props) {
+export default function ShowroomJoinRequestsStats({ kpis }: Props) {
   const stats = [
     {
       id: "new",
       title: "طلبات جديدة",
-      value:
-        kpis?.new ?? requests.filter((item) => item.status === "new").length,
+      value: kpis?.new ?? "—",
       description: "جديدة بانتظار المراجعة",
       badge: "جديد",
       icon: Store,
@@ -27,9 +20,7 @@ export default function ShowroomJoinRequestsStats({ requests, kpis }: Props) {
     {
       id: "under_review",
       title: "قيد المراجعة",
-      value:
-        kpis?.underReview ??
-        requests.filter((item) => item.status === "under_review").length,
+      value: kpis?.underReview ?? "—",
       description: "خاضعة للتقييم الأولي",
       badge: "تحت الدراسة",
       icon: RefreshCw,
@@ -40,9 +31,7 @@ export default function ShowroomJoinRequestsStats({ requests, kpis }: Props) {
     {
       id: "pending_agreement",
       title: "بانتظار الاتفاق",
-      value:
-        kpis?.awaitingAgreement ??
-        requests.filter((item) => item.status === "pending_agreement").length,
+      value: kpis?.awaitingAgreement ?? "—",
       description: "صياغة مسودة الشروط والتأهيل",
       badge: "مفاوضة",
       icon: Handshake,
@@ -53,9 +42,7 @@ export default function ShowroomJoinRequestsStats({ requests, kpis }: Props) {
     {
       id: "approved",
       title: "معتمدة لبدء التجهيز",
-      value:
-        kpis?.approved ??
-        requests.filter((item) => item.status === "approved").length,
+      value: kpis?.approved ?? "—",
       description: "جاهزة للتهيئة وتوقيع العقد",
       badge: "معتمد",
       icon: CheckCircle2,

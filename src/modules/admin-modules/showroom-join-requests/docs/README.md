@@ -33,15 +33,19 @@
 - Setup wizard: request data prefill and final create via setup endpoint
   (contract dates/amount/limits, verification months when enabled).
 
-## Still mock (no returned data)
+## UI-only (backend-unsupported, detached from mock data)
 
-- Sort oldest: backend accepts it but the effect is unconfirmed, so
-  choosing it shows the designed list on mock data.
-- Contacted/qualified/pending-agreement/closed status changes
-  (backend accepts only 0/1 via status endpoint).
-- Location/legal information (not returned), owner-account fields and
-  legal/special-terms fields in the wizard (not in setup payload),
-  save-draft.
+Unsupported controls stay visible as designed but never replace real
+data with mock rows or values, and never fake success:
+
+- Sort oldest: live-tested sort params are ignored by the backend, so
+  the control is UI-only and the real list stays as returned.
+- Contacted/qualified/pending-agreement/closed status changes show a
+  not-supported toast (backend accepts only 0/1 via status endpoint).
+- Location/legal information shows only returned values (absent stays
+  absent); owner-account and legal/special-terms wizard fields are
+  UI-only and are not sent in the setup payload; save-draft shows a
+  not-supported toast.
 
 ## Empty states
 
@@ -50,6 +54,6 @@ never mock data.
 
 ## Backend missing
 
-- Confirmed sort effect, location and legal fields, status transitions
+- Working sort-oldest support, location and legal fields, status transitions
   beyond 0/1 (except approve/reject), owner/legal fields in setup,
   draft saving.
