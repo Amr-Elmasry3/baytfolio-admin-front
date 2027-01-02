@@ -12,9 +12,19 @@ import { RotateCw } from "lucide-react";
 
 import { notificationsCopy } from "../../constants/content-notifications-copy.constants";
 import { deliveryChannelPresentation } from "../../constants/general-settings.presentation";
-import { deliveryAttempts } from "../../data/notifications-settings.data";
+import type { DeliveryAttempt } from "../../types/general-settings.types";
 
-export const DeliveryMonitorCard = () => {
+interface DeliveryMonitorCardProps {
+  attempts: DeliveryAttempt[];
+  isRefreshing: boolean;
+  onRefresh: () => void;
+}
+
+export const DeliveryMonitorCard = ({
+  attempts,
+  isRefreshing,
+  onRefresh,
+}: DeliveryMonitorCardProps) => {
   const copy = notificationsCopy.delivery;
 
   return (
@@ -33,8 +43,12 @@ export const DeliveryMonitorCard = () => {
           variant="white"
           size="icon-sm"
           aria-label={copy.refresh}
+          onClick={onRefresh}
+          disabled={isRefreshing}
         >
-          <RotateCw className="size-4" />
+          <RotateCw
+            className={`size-4 ${isRefreshing ? "animate-spin" : ""}`}
+          />
         </BtnV2>
       </header>
 
@@ -50,7 +64,14 @@ export const DeliveryMonitorCard = () => {
         </TableHeader>
 
         <TableBody>
-          {deliveryAttempts.map((attempt) => {
+          {attempts.length === 0 ? (
+            <TableRow>
+              <TableCell colSpan={5} className="py-8 text-center">
+                لا يوجد حاليًا
+              </TableCell>
+            </TableRow>
+          ) : null}
+          {attempts.map((attempt) => {
             const channel = deliveryChannelPresentation[attempt.channel];
             const ChannelIcon = channel.icon;
 

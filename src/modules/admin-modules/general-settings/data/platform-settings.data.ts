@@ -4,16 +4,16 @@ import type {
 } from "../types/general-settings.types";
 
 export const platformSettingsDefaults: PlatformSettingsValues = {
-  platformNameAr: "BaytFolio — بيت فوليو",
-  platformNameEn: "BaytFolio Platform",
-  officialEmail: "support@baytfolio.com",
+  platformNameAr: "",
+  platformNameEn: "",
+  officialEmail: "",
   defaultCurrency: "EGP",
   defaultLanguage: "ar-rtl",
-  contractDurationMonths: 12,
-  renewalReminderDays: 30,
-  dailyPromotionPrice: 200,
-  requireAdminReview: true,
-  acceptWebJoinRequests: true,
+  contractDurationMonths: 0,
+  renewalReminderDays: 0,
+  dailyPromotionPrice: 0,
+  requireAdminReview: false,
+  acceptWebJoinRequests: false,
 };
 
 export const currencyOptions: SelectOption[] = [

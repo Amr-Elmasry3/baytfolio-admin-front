@@ -6,22 +6,22 @@ import type {
 } from "../types/general-settings.types";
 
 export const contentSettingsDefaults: ContentSettingsValues = {
-  minRoomImages: 3,
-  maxRoomImages: 10,
-  requireItemPricing: true,
-  requireProductDimensions: true,
-  minRoomDescriptionLength: 50,
-  minBundleRooms: 2,
-  maxBundleRooms: 6,
+  minRoomImages: 0,
+  maxRoomImages: 0,
+  requireItemPricing: false,
+  requireProductDimensions: false,
+  minRoomDescriptionLength: 0,
+  minBundleRooms: 0,
+  maxBundleRooms: 0,
   bundleDiscountPolicy: "percent-of-items-total",
-  minBundleSavingPercent: 10,
-  showLiveStockStatus: true,
-  maxImageSizeMb: 8,
+  minBundleSavingPercent: 0,
+  showLiveStockStatus: false,
+  maxImageSizeMb: 0,
   watermarkPolicy: "block-external-generate-code",
-  allowedFormats: ["jpg", "png", "webp"],
+  allowedFormats: [],
   publishingMode: "live-with-post-review",
-  autoSuspendReportThreshold: 5,
-  bannedWordsFilterEnabled: true,
+  autoSuspendReportThreshold: 0,
+  bannedWordsFilterEnabled: false,
 };
 
 export const bundleDiscountPolicyOptions: SelectOption[] = [
@@ -63,19 +63,3 @@ export const publishingModeOptions: PublishingModeOption[] = [
     footnote: "يؤدي لتأخير إطلاق الحملات التسويقية",
   },
 ];
-
-export const contentStandardsDisplay = {
-  compliancePercent: 94,
-  complianceTitle: "نسبة التزام المعارض الحالية",
-  complianceSubtitle: "معدل امتثال مرتفع جدًا لمعايير V1",
-  standardSize: {
-    dimensions: "1600 × 1200 px",
-    ratioLabel: "نسبة العرض للارتفاع 4:3",
-    minSizeLabel: "الحد الأدنى المقبول",
-    minSize: "1024 × 768 px",
-    colorSpaceLabel: "مساحة اللون",
-    colorSpace: "sRGB Rec. 709",
-    maxFileSizeLabel: "الحد الأقصى لوزن الملف",
-    maxFileSize: "8.0 MB",
-  },
-};

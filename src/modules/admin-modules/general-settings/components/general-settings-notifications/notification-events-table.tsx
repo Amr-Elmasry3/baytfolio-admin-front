@@ -9,9 +9,21 @@ import {
 import { ChannelStatusCell } from "../../atoms/channel-status-cell";
 import { notificationsCopy } from "../../constants/content-notifications-copy.constants";
 import { eventDotClassNames } from "../../constants/general-settings.presentation";
-import { notificationEvents } from "../../data/notifications-settings.data";
+import { BtnV2 } from "@/shared/components/common";
+import type { NotificationEvent } from "../../types/general-settings.types";
 
-export const NotificationEventsTable = () => {
+interface NotificationEventsTableProps {
+  events: NotificationEvent[];
+  onToggleChannel: (
+    event: NotificationEvent,
+    channel: keyof NotificationEvent["channels"],
+  ) => void;
+}
+
+export const NotificationEventsTable = ({
+  events,
+  onToggleChannel,
+}: NotificationEventsTableProps) => {
   const copy = notificationsCopy.events;
 
   return (
@@ -27,7 +39,7 @@ export const NotificationEventsTable = () => {
         <p className="flex items-center gap-2 text-xs text-text-secondary">
           {copy.totalLabel}
           <span className="rounded border border-border px-2 py-1 font-bold text-primary">
-            {copy.totalValue}
+            {events.length} أحداث مركزية
           </span>
         </p>
       </header>
@@ -45,7 +57,14 @@ export const NotificationEventsTable = () => {
         </TableHeader>
 
         <TableBody>
-          {notificationEvents.map((event) => (
+          {events.length === 0 ? (
+            <TableRow>
+              <TableCell colSpan={6} className="py-8 text-center">
+                لا يوجد حاليًا
+              </TableCell>
+            </TableRow>
+          ) : null}
+          {events.map((event) => (
             <TableRow key={event.key}>
               <TableCell className="ps-5">
                 <div className="flex items-start gap-2">
@@ -65,15 +84,36 @@ export const NotificationEventsTable = () => {
               </TableCell>
 
               <TableCell className="text-center">
-                <ChannelStatusCell enabled={event.channels.push} />
+                <BtnV2
+                  type="button"
+                  variant="none"
+                  aria-label="تبديل قناة push"
+                  onClick={() => onToggleChannel(event, "push")}
+                >
+                  <ChannelStatusCell enabled={event.channels.push} />
+                </BtnV2>
               </TableCell>
 
               <TableCell className="text-center">
-                <ChannelStatusCell enabled={event.channels.email} />
+                <BtnV2
+                  type="button"
+                  variant="none"
+                  aria-label="تبديل قناة email"
+                  onClick={() => onToggleChannel(event, "email")}
+                >
+                  <ChannelStatusCell enabled={event.channels.email} />
+                </BtnV2>
               </TableCell>
 
               <TableCell className="text-center">
-                <ChannelStatusCell enabled={event.channels.sms} />
+                <BtnV2
+                  type="button"
+                  variant="none"
+                  aria-label="تبديل قناة sms"
+                  onClick={() => onToggleChannel(event, "sms")}
+                >
+                  <ChannelStatusCell enabled={event.channels.sms} />
+                </BtnV2>
               </TableCell>
 
               <TableCell>
@@ -87,7 +127,9 @@ export const NotificationEventsTable = () => {
               </TableCell>
 
               <TableCell className="text-center">
-                <span className="rounded bg-status-active-bg px-2 py-1 text-[11px] font-semibold text-status-active-fg">
+                <span
+                  className={`rounded px-2 py-1 text-[11px] font-semibold ${event.isActive ? "bg-status-active-bg text-status-active-fg" : "bg-muted text-text-secondary"}`}
+                >
                   {event.status}
                 </span>
               </TableCell>

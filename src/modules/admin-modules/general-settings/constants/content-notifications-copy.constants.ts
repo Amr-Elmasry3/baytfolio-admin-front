@@ -44,7 +44,7 @@ export const governanceCopy = {
   bannedWordsTitle: "فلترة النصوص والكلمات المحظورة تلقائيًا",
   bannedWordsDescription:
     "منع أرقام الهواتف الشخصية والروابط الخارجية والألفاظ المخالفة للشروط.",
-  bannedWordsLink: "عرض وتعديل قائمة الكلمات المحظورة (48 كلمة مخصصة)",
+  bannedWordsLink: "عرض قائمة الكلمات المحظورة",
 };
 
 export const notificationsCopy = {
@@ -62,7 +62,6 @@ export const notificationsCopy = {
     description:
       "تحديد مسارات وصول الرسائل وتفعيل القنوات المعتمدة لكل حدث تشغيلي داخل منظومة BaytFolio.",
     totalLabel: "إجمالي الأحداث المعرفة:",
-    totalValue: "5 أحداث مركزية",
     columns: {
       event: "الحدث التشغيلي في النظام",
       push: "Push اللوحة/تطبيق",

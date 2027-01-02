@@ -6,6 +6,7 @@ import { FieldLabel, RadioGroup, RadioGroupItem } from "@/shared/components/ui";
 import { Check, ListChecks } from "lucide-react";
 
 import { Controller, type Control } from "react-hook-form";
+import { BtnV2 } from "@/shared/components/common";
 
 import { governanceCopy } from "../../constants/content-notifications-copy.constants";
 import {
@@ -18,10 +19,14 @@ import type { ContentSettingsValues } from "../../types/general-settings.types";
 
 interface ContentGovernanceSectionProps {
   control: Control<ContentSettingsValues>;
+  blockedKeywordsCount: number;
+  onShowBlockedKeywords: () => void;
 }
 
 export const ContentGovernanceSection = ({
   control,
+  blockedKeywordsCount,
+  onShowBlockedKeywords,
 }: ContentGovernanceSectionProps) => {
   const copy = governanceCopy;
   const presentation = sectionPresentation.governance;
@@ -105,13 +110,15 @@ export const ContentGovernanceSection = ({
           description={copy.bannedWordsDescription}
           className="rounded-lg bg-light-sand/30 p-4"
           footnote={
-            <button
+            <BtnV2
               type="button"
+              variant="none"
+              onClick={onShowBlockedKeywords}
               className="mt-3 flex items-center gap-1.5 text-[11px] font-semibold text-primary hover:underline"
             >
               <ListChecks className="size-3.5" />
-              {copy.bannedWordsLink}
-            </button>
+              {copy.bannedWordsLink} ({blockedKeywordsCount})
+            </BtnV2>
           }
         />
       </div>

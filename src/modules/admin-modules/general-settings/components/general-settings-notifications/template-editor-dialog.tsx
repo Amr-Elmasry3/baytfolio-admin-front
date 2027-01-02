@@ -3,6 +3,7 @@ import { useState } from "react";
 import { Editor } from "@tinymce/tinymce-react";
 
 import { BtnV2 } from "@/shared/components/common";
+import { Loader2 } from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -22,20 +23,22 @@ import { useTinyMceAiTokenProvider } from "../../hooks/use-tinymce-ai-token-prov
 interface TemplateEditorDialogProps {
   open: boolean;
   initialContent: string;
+  isSaving: boolean;
   onOpenChange: (open: boolean) => void;
-  onSave: (content: string) => void;
+  onSave: (content: string) => Promise<void>;
 }
 
 export const TemplateEditorDialog = ({
   open,
   initialContent,
+  isSaving,
   onOpenChange,
   onSave,
 }: TemplateEditorDialogProps) => {
   const copy = notificationsCopy.templates;
 
-  const handleSave = (content: string) => {
-    onSave(content);
+  const handleSave = async (content: string) => {
+    await onSave(content);
     onOpenChange(false);
   };
 
@@ -51,6 +54,7 @@ export const TemplateEditorDialog = ({
         {open ? (
           <TemplateEditorForm
             initialContent={initialContent}
+            isSaving={isSaving}
             onCancel={() => onOpenChange(false)}
             onSave={handleSave}
           />
@@ -62,12 +66,14 @@ export const TemplateEditorDialog = ({
 
 interface TemplateEditorFormProps {
   initialContent: string;
+  isSaving: boolean;
   onCancel: () => void;
-  onSave: (content: string) => void;
+  onSave: (content: string) => Promise<void>;
 }
 
 const TemplateEditorForm = ({
   initialContent,
+  isSaving,
   onCancel,
   onSave,
 }: TemplateEditorFormProps) => {
@@ -80,48 +86,10 @@ const TemplateEditorForm = ({
       <Editor
         apiKey={TINYMCE_API_KEY}
         init={{
-          plugins: [
-            // Core editing features
-            "anchor",
-            "autolink",
-            "charmap",
-            "codesample",
-            "emoticons",
-            "link",
-            "lists",
-            "media",
-            "searchreplace",
-            "table",
-            "visualblocks",
-            "wordcount",
-            // Premium features
-            "checklist",
-            "mediaembed",
-            "casechange",
-            "formatpainter",
-            "pageembed",
-            "a11ychecker",
-            "tinymcespellchecker",
-            "permanentpen",
-            "powerpaste",
-            "advtable",
-            "advcode",
-            "advtemplate",
-            "tinymceai",
-            "uploadcare",
-            "mentions",
-            "tinycomments",
-            "tableofcontents",
-            "footnotes",
-            "mergetags",
-            "autocorrect",
-            "typography",
-            "inlinecss",
-            "markdown",
-            "importword",
-            "exportword",
-            "exportpdf",
-          ],
+          plugins:
+            "anchor autolink charmap codesample emoticons link lists media searchreplace table visualblocks wordcount checklist mediaembed casechange formatpainter pageembed a11ychecker tinymcespellchecker permanentpen powerpaste advtable advcode advtemplate tinymceai uploadcare mentions tinycomments tableofcontents footnotes mergetags autocorrect typography inlinecss markdown importword exportword exportpdf".split(
+              " ",
+            ),
           toolbar:
             "undo redo | tinymceai-chat tinymceai-quickactions tinymceai-review | blocks fontfamily fontsize | bold italic underline strikethrough | link media table mergetags | addcomment showcomments | spellcheckdialog a11ycheck typography uploadcare | align lineheight | checklist numlist bullist indent outdent | emoticons charmap | removeformat",
           tinycomments_mode: "embedded",
@@ -142,8 +110,14 @@ const TemplateEditorForm = ({
           {copy.editorCancel}
         </BtnV2>
 
-        <BtnV2 type="button" onClick={() => onSave(draft)}>
-          {copy.saveTemplate}
+        <BtnV2
+          type="button"
+          disabled={isSaving || draft === initialContent}
+          className={draft === initialContent ? "opacity-50" : "opacity-100"}
+          onClick={() => void onSave(draft)}
+        >
+          {isSaving ? <Loader2 className="size-4 animate-spin" /> : null}
+          {isSaving ? "جاري حفظ التعديلات..." : copy.saveTemplate}
         </BtnV2>
       </DialogFooter>
     </>

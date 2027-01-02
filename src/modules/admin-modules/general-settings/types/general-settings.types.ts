@@ -54,6 +54,7 @@ export interface NotificationEventChannels {
 }
 
 export interface NotificationEvent {
+  id: number;
   key: string;
   title: string;
   description: string;
@@ -61,6 +62,7 @@ export interface NotificationEvent {
   recipientsTitle: string;
   recipientsDetail: string;
   status: string;
+  isActive: boolean;
 }
 
 export type DeliveryChannel = "email" | "sms" | "push";
@@ -98,4 +100,46 @@ export interface SettingsTabDefinition {
 export interface SectionPresentation {
   icon: LucideIcon;
   badgeClassName: string;
+}
+
+export interface NotificationTemplate {
+  id: number;
+  key: string;
+  title: string;
+  titleAr: string;
+  titleEn: string;
+  subjectAr: string;
+  subjectEn: string;
+  emailBody: string;
+  smsBody: string;
+  senderName: string;
+  senderEmail: string;
+  variables: string[];
+  isActive: boolean;
+}
+
+export interface GatewayInfo {
+  provider: string;
+  connected: boolean;
+  protocol: string;
+  host: string;
+  senderName: string;
+  senderEmail: string;
+}
+
+export interface ContentStandards {
+  compliancePercent: number;
+  dimensions: string;
+  ratio: string;
+  minSize: string;
+  colorSpace: string;
+  maxFileSize: string;
+}
+
+export interface GeneralSettingsData {
+  platform: PlatformSettingsValues;
+  content: ContentSettingsValues;
+  gateway: GatewayInfo;
+  standards: ContentStandards;
+  blockedKeywords: string[];
 }

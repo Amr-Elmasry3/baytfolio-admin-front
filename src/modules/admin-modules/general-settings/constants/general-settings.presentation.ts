@@ -57,11 +57,11 @@ export const togglePresentation: Record<string, { icon: typeof ShieldCheck }> =
   };
 
 export const eventDotClassNames: Record<string, string> = {
-  "showroom-join-request": "bg-amber-500",
-  "showroom-approved": "bg-emerald-500",
-  "contract-expiry-near": "bg-amber-500",
-  "promotion-request-review": "bg-primary",
-  "room-suspended-reports": "bg-red-500",
+  vendor_registration_submitted: "bg-amber-500",
+  vendor_registration_approved: "bg-emerald-500",
+  contract_expiring_soon: "bg-amber-500",
+  promotion_request_submitted: "bg-primary",
+  room_suspended_by_reports: "bg-red-500",
 };
 
 export const deliveryChannelPresentation: Record<

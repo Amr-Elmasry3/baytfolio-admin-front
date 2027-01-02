@@ -1,19 +1,31 @@
 import { SettingsTextField } from "../../atoms/settings-text-field";
 
-import { PlugZap } from "lucide-react";
+import { Loader2, PlugZap } from "lucide-react";
+import { BtnV2 } from "@/shared/components/common";
 
 import type { Control } from "react-hook-form";
 
 import { notificationsCopy } from "../../constants/content-notifications-copy.constants";
 import { gatewayIcon as GatewayIcon } from "../../constants/general-settings.presentation";
 
-import type { NotificationsSettingsValues } from "../../types/general-settings.types";
+import type {
+  GatewayInfo,
+  NotificationsSettingsValues,
+} from "../../types/general-settings.types";
 
 interface EmailGatewayCardProps {
   control: Control<NotificationsSettingsValues>;
+  gateway?: GatewayInfo;
+  isTesting: boolean;
+  onTestGateway: () => void;
 }
 
-export const EmailGatewayCard = ({ control }: EmailGatewayCardProps) => {
+export const EmailGatewayCard = ({
+  control,
+  gateway,
+  isTesting,
+  onTestGateway,
+}: EmailGatewayCardProps) => {
   const copy = notificationsCopy.gateway;
 
   return (
@@ -28,14 +40,14 @@ export const EmailGatewayCard = ({ control }: EmailGatewayCardProps) => {
             <h2 className="text-base font-bold text-primary">{copy.title}</h2>
 
             <p className="mt-0.5 text-xs text-text-secondary">
-              {copy.subtitle}
+              {gateway?.provider ?? "—"}
             </p>
           </div>
         </div>
 
         <span className="flex shrink-0 items-center gap-1.5 rounded-md border border-emerald-200 bg-emerald-50 px-2.5 py-1.5 text-[11px] font-semibold text-emerald-700">
           <span className="size-1.5 rounded-full bg-emerald-500" />
-          {copy.statusLabel}
+          {gateway?.connected ? copy.statusLabel : "غير متصل"}
         </span>
       </div>
 
@@ -54,15 +66,24 @@ export const EmailGatewayCard = ({ control }: EmailGatewayCardProps) => {
       </div>
 
       <div className="mt-4 flex items-center justify-between gap-3">
-        <span className="text-xs text-text-secondary">{copy.protocolNote}</span>
+        <span className="text-xs text-text-secondary">
+          {gateway?.protocol ?? "—"}
+        </span>
 
-        <button
+        <BtnV2
           type="button"
+          variant="none"
+          onClick={onTestGateway}
+          disabled={isTesting}
           className="flex items-center gap-1.5 text-xs font-bold text-primary hover:underline"
         >
-          <PlugZap className="size-4" />
-          {copy.checkConnection}
-        </button>
+          {isTesting ? (
+            <Loader2 className="size-4 animate-spin" />
+          ) : (
+            <PlugZap className="size-4" />
+          )}
+          {isTesting ? "جاري فحص الاتصال..." : copy.checkConnection}
+        </BtnV2>
       </div>
     </section>
   );

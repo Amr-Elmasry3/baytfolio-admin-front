@@ -1,18 +1,20 @@
 import { BtnV2 } from "@/shared/components/common";
 
-import { CheckCircle2, Undo2 } from "lucide-react";
+import { CheckCircle2, Loader2, Undo2 } from "lucide-react";
 
 import { generalSettingsCopy } from "../constants/general-settings.constants";
 
 interface GeneralSettingsSaveBarProps {
   activeFormId: string;
-  isSaved: boolean;
+  isDirty: boolean;
+  isSaving: boolean;
   onCancelChanges: () => void;
 }
 
 export const GeneralSettingsSaveBar = ({
   activeFormId,
-  isSaved,
+  isDirty,
+  isSaving,
   onCancelChanges,
 }: GeneralSettingsSaveBarProps) => {
   return (
@@ -37,17 +39,32 @@ export const GeneralSettingsSaveBar = ({
         </div>
 
         <div className="flex flex-wrap shrink-0 items-center gap-2 max-sm:justify-end">
-          <BtnV2 type="button" variant="white" onClick={onCancelChanges}>
+          <BtnV2
+            type="button"
+            variant="white"
+            onClick={onCancelChanges}
+            disabled={!isDirty || isSaving}
+            className={!isDirty ? "opacity-50" : undefined}
+          >
             <Undo2 className="size-4" />
 
             {generalSettingsCopy.cancelChanges}
           </BtnV2>
 
-          <BtnV2 type="submit" form={activeFormId}>
-            <CheckCircle2 className="size-4" />
+          <BtnV2
+            type="submit"
+            form={activeFormId}
+            disabled={!isDirty || isSaving}
+            className={!isDirty ? "opacity-50" : "opacity-100"}
+          >
+            {isSaving ? (
+              <Loader2 className="size-4 animate-spin" />
+            ) : (
+              <CheckCircle2 className="size-4" />
+            )}
 
-            {isSaved
-              ? generalSettingsCopy.saved
+            {isSaving
+              ? "جاري حفظ التعديلات..."
               : generalSettingsCopy.saveChanges}
           </BtnV2>
         </div>

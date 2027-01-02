@@ -5,13 +5,30 @@ import { ComplianceRing } from "../../atoms/compliance-ring";
 import { Image as ImageIcon, Settings2, Stamp } from "lucide-react";
 
 import { contentCopy } from "../../constants/general-settings.constants";
-import { contentStandardsDisplay } from "../../data/content-settings.data";
+import type { ContentStandards } from "../../types/general-settings.types";
 
-export const ContentSideColumn = () => {
+interface ContentSideColumnProps {
+  standards?: ContentStandards;
+}
+
+export const ContentSideColumn = ({ standards }: ContentSideColumnProps) => {
   const quality = contentCopy.qualityCard;
   const size = contentCopy.sizeCard;
-  const display = contentStandardsDisplay;
-  const standard = display.standardSize;
+  const display = {
+    compliancePercent: standards?.compliancePercent ?? 0,
+    complianceTitle: "نسبة التزام المعارض الحالية",
+    complianceSubtitle: "—",
+  };
+  const standard = {
+    dimensions: standards?.dimensions ?? "—",
+    ratioLabel: standards ? `نسبة العرض للارتفاع ${standards.ratio}` : "—",
+    minSizeLabel: "الحد الأدنى المقبول",
+    minSize: standards?.minSize ?? "—",
+    colorSpaceLabel: "مساحة اللون",
+    colorSpace: standards?.colorSpace ?? "—",
+    maxFileSizeLabel: "الحد الأقصى لوزن الملف",
+    maxFileSize: standards?.maxFileSize ?? "—",
+  };
 
   return (
     <aside className="space-y-4">
