@@ -1,5 +1,4 @@
 import { Field, FieldError, FieldLabel, Input } from "@/shared/components/ui";
-
 import { Image as ImageIcon, ImagePlus } from "lucide-react";
 
 import {
@@ -19,6 +18,7 @@ interface CategoriesAndTagsFormFieldsProps {
   nameLabel: string;
   namePlaceholder: string;
   nameEnPlaceholder: string;
+  imageChangeDisabled?: boolean;
 }
 
 export const CategoriesAndTagsFormFields = ({
@@ -28,10 +28,10 @@ export const CategoriesAndTagsFormFields = ({
   nameLabel,
   namePlaceholder,
   nameEnPlaceholder,
+  imageChangeDisabled = false,
 }: CategoriesAndTagsFormFieldsProps) => {
   return (
     <div className="grid gap-4">
-      {/* Image */}
       <Controller
         control={control}
         name="image"
@@ -57,7 +57,8 @@ export const CategoriesAndTagsFormFields = ({
 
               <FieldLabel
                 htmlFor={`${formId}-image`}
-                className="flex h-10 cursor-pointer items-center gap-2 rounded-xl border border-border bg-white px-4 text-xs font-medium text-text-secondary"
+                aria-disabled={imageChangeDisabled}
+                className={`flex h-10 items-center gap-2 rounded-xl border border-border bg-white px-4 text-xs font-medium text-text-secondary ${imageChangeDisabled ? "cursor-not-allowed opacity-50" : "cursor-pointer"}`}
               >
                 <ImagePlus className="size-4" />
                 اختيار صورة
@@ -67,6 +68,7 @@ export const CategoriesAndTagsFormFields = ({
                 id={`${formId}-image`}
                 type="file"
                 accept="image/*"
+                disabled={imageChangeDisabled}
                 className="sr-only"
                 aria-invalid={fieldState.invalid}
                 onChange={(event) => {
@@ -83,12 +85,17 @@ export const CategoriesAndTagsFormFields = ({
               />
             </div>
 
+            {imageChangeDisabled && (
+              <p className="text-xs text-text-muted">
+                تغيير صورة التاج غير متاح حاليًا
+              </p>
+            )}
+
             <FieldError errors={[fieldState.error]} />
           </Field>
         )}
       />
 
-      {/* Names */}
       <div className="grid gap-4 sm:grid-cols-2">
         <Controller
           control={control}

@@ -97,6 +97,7 @@ export const CategoriesAndTagsFormDialogContent = ({
           nameLabel={copy.nameLabel}
           namePlaceholder={copy.namePlaceholder}
           nameEnPlaceholder={copy.nameEnPlaceholder}
+          imageChangeDisabled={type === "tags" && Boolean(item)}
         />
 
         <DialogFooter>
