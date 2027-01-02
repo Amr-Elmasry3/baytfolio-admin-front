@@ -7,20 +7,15 @@ import { usersAndPermissionsParams } from "../utils/users-and-permissions-params
 import { usersAndPermissionsTabs } from "../constants/users-and-permissions-tabs.constants";
 import { useQuery } from "@tanstack/react-query";
 import { fetchRoles } from "../api/roles.api";
-import { fetchStaffStats } from "../api/staff.api";
 
 export const UsersAndPermissionsTabs = () => {
   const [{ tab }, setParams] = useQueryStates(usersAndPermissionsParams);
-  const statsQuery = useQuery({
-    queryKey: ["admin-staff-stats"],
-    queryFn: fetchStaffStats,
-  });
   const rolesQuery = useQuery({
     queryKey: ["admin-staff-roles"],
     queryFn: fetchRoles,
   });
-  const counts = {
-    users: statsQuery.data?.total ?? 0,
+  const counts: Record<string, number | null> = {
+    users: null,
     permissions: rolesQuery.data?.length ?? 0,
   };
 
@@ -44,7 +39,13 @@ export const UsersAndPermissionsTabs = () => {
           >
             <Icon className="size-4" />
             {label}
-            <TabCount count={counts[value]} />
+            {counts[value] === null ? (
+              <span className="flex size-5 items-center justify-center rounded-full bg-white font-inter text-[10px] text-primary">
+                —
+              </span>
+            ) : (
+              <TabCount count={counts[value]} />
+            )}
           </TabsTrigger>
         ))}
       </TabsList>

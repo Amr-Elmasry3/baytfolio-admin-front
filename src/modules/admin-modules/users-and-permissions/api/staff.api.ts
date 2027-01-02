@@ -66,22 +66,6 @@ export const fetchStaff = async (query: {
   };
 };
 
-const staffTotal = async (status?: number) => {
-  const { data } = await httpClient.get("/v1/admin/staff", {
-    params: { page: 1, perPage: 1, ...(status ? { status } : {}) },
-  });
-  return num(rec(rec(rec(data).data).pagination).total);
-};
-
-export const fetchStaffStats = async () => {
-  const [total, active, suspended] = await Promise.all([
-    staffTotal(),
-    staffTotal(1),
-    staffTotal(3),
-  ]);
-  return { total, active, suspended };
-};
-
 export interface StaffFormPayload {
   name: string;
   email: string;

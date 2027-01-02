@@ -66,7 +66,6 @@ export const UserDialog = ({ dialogTrigger, mode, user }: UserDialogProps) => {
         isCreate ? "تمت إضافة المستخدم بنجاح" : "تم حفظ التعديلات بنجاح",
       );
       queryClient.invalidateQueries({ queryKey: ["admin-staff"] });
-      queryClient.invalidateQueries({ queryKey: ["admin-staff-stats"] });
       queryClient.invalidateQueries({ queryKey: ["admin-staff-roles"] });
       setOpen(false);
       form.reset();

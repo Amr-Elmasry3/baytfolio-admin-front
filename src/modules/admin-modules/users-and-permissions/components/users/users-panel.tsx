@@ -9,7 +9,7 @@ import { Download, UserPlus } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { useQueryStates } from "nuqs";
 import { usersAndPermissionsParams } from "../../utils/users-and-permissions-params";
-import { fetchStaff, fetchStaffStats } from "../../api/staff.api";
+import { fetchStaff } from "../../api/staff.api";
 import { exportStaffCsv } from "../../utils/export-staff-csv";
 
 export const UsersPanel = () => {
@@ -19,10 +19,6 @@ export const UsersPanel = () => {
   const query = useQuery({
     queryKey: ["admin-staff", search, role, status, page],
     queryFn: () => fetchStaff({ search, role, status, page }),
-  });
-  const statsQuery = useQuery({
-    queryKey: ["admin-staff-stats"],
-    queryFn: fetchStaffStats,
   });
   const items = query.data?.items ?? [];
 
@@ -56,7 +52,7 @@ export const UsersPanel = () => {
         </div>
       </div>
 
-      <UsersPanelStats stats={statsQuery.data} />
+      <UsersPanelStats />
       <UsersPanelFilters />
       {query.isError ? (
         <p className="py-10 text-center text-sm text-text-muted">

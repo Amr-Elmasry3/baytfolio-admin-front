@@ -31,7 +31,6 @@ export const TeamUsersTableRow = ({ user }: TeamUsersTableRowProps) => {
           : "تم تفعيل الحساب بنجاح",
       );
       queryClient.invalidateQueries({ queryKey: ["admin-staff"] });
-      queryClient.invalidateQueries({ queryKey: ["admin-staff-stats"] });
     },
     onError: (error) => toast.error(parseApiError(error).message),
   });
@@ -87,21 +86,23 @@ export const TeamUsersTableRow = ({ user }: TeamUsersTableRowProps) => {
             user={user}
           />
 
-          <BtnV2
-            type="button"
-            size="sm"
-            variant={user.status === "active" ? "destructive" : "success"}
-            aria-label={
-              user.status === "active"
-                ? `تعطيل حساب ${user.name}`
-                : `تفعيل حساب ${user.name}`
-            }
-            disabled={toggleMutation.isPending}
-            onClick={() => toggleMutation.mutate()}
-          >
-            <Power className="size-3.5" />
-            {user.status === "active" ? "تعطيل" : "تفعيل"}
-          </BtnV2>
+          {!(user.role === "super_admin" && user.status === "active") && (
+            <BtnV2
+              type="button"
+              size="sm"
+              variant={user.status === "active" ? "destructive" : "success"}
+              aria-label={
+                user.status === "active"
+                  ? `تعطيل حساب ${user.name}`
+                  : `تفعيل حساب ${user.name}`
+              }
+              disabled={toggleMutation.isPending}
+              onClick={() => toggleMutation.mutate()}
+            >
+              <Power className="size-3.5" />
+              {user.status === "active" ? "تعطيل" : "تفعيل"}
+            </BtnV2>
+          )}
         </div>
       </TableCell>
     </TableRow>

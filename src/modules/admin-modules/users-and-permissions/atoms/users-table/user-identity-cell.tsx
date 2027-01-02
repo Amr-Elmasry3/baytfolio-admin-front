@@ -14,7 +14,7 @@ export const UserIdentityCell = ({ user }: UserIdentityCellProps) => {
       <div className="min-w-0">
         <p className="text-sm font-semibold text-primary">{user.name}</p>
 
-        <p className="font-inter mt-1 text-[11px] text-text-muted">{user.id}</p>
+        <p className="font-inter mt-1 text-[11px] text-text-muted">—</p>
       </div>
     </div>
   );
