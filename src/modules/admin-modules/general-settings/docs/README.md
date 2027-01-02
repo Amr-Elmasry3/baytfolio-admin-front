@@ -18,7 +18,8 @@
   review and vendor registration toggles; save via settings update.
 - Content tab: room/bundle/media/governance settings, compliance ring
   and standard-size card from `contentCompliance`, blocked-keywords
-  count and list; save via settings update.
+  count and read-only list dialog (editing unavailable); save via
+  settings update.
 - Notifications tab: mail gateway host/sender/provider/status/protocol,
   test-gateway button, event rules table with clickable channel toggles
   saved per rule, templates select/preview/editor saved per template,

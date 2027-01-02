@@ -42,8 +42,10 @@ export const GeneralSettingsPage = () => {
             form={settings.contentForm}
             onSaved={settings.onSave("content")}
             standards={settings.data?.standards}
-            blockedKeywordsCount={settings.data?.blockedKeywords.length ?? 0}
+            blockedKeywords={settings.data?.blockedKeywords ?? []}
+            isBlockedKeywordsOpen={settings.isBlockedKeywordsOpen}
             onShowBlockedKeywords={settings.onShowBlockedKeywords}
+            onBlockedKeywordsOpenChange={settings.onBlockedKeywordsOpenChange}
           />
         </TabsContent>
 

@@ -1,3 +1,4 @@
+import { BlockedKeywordsDialog } from "./blocked-keywords-dialog";
 import { SettingsNumberField } from "../../atoms/settings-number-field";
 import { SettingsSectionCard } from "../../atoms/settings-section-card";
 import { SettingsToggleField } from "../../atoms/settings-toggle-field";
@@ -19,14 +20,18 @@ import type { ContentSettingsValues } from "../../types/general-settings.types";
 
 interface ContentGovernanceSectionProps {
   control: Control<ContentSettingsValues>;
-  blockedKeywordsCount: number;
+  blockedKeywords: string[];
+  isBlockedKeywordsOpen: boolean;
   onShowBlockedKeywords: () => void;
+  onBlockedKeywordsOpenChange: (open: boolean) => void;
 }
 
 export const ContentGovernanceSection = ({
   control,
-  blockedKeywordsCount,
+  blockedKeywords,
+  isBlockedKeywordsOpen,
   onShowBlockedKeywords,
+  onBlockedKeywordsOpenChange,
 }: ContentGovernanceSectionProps) => {
   const copy = governanceCopy;
   const presentation = sectionPresentation.governance;
@@ -117,11 +122,17 @@ export const ContentGovernanceSection = ({
               className="mt-3 flex items-center gap-1.5 text-[11px] font-semibold text-primary hover:underline"
             >
               <ListChecks className="size-3.5" />
-              {copy.bannedWordsLink} ({blockedKeywordsCount})
+              {copy.bannedWordsLink} ({blockedKeywords.length})
             </BtnV2>
           }
         />
       </div>
+
+      <BlockedKeywordsDialog
+        open={isBlockedKeywordsOpen}
+        keywords={blockedKeywords}
+        onOpenChange={onBlockedKeywordsOpenChange}
+      />
     </SettingsSectionCard>
   );
 };

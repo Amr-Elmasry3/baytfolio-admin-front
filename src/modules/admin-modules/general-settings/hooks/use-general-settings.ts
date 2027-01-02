@@ -4,8 +4,6 @@ import { useQueryStates } from "nuqs";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQuery } from "@tanstack/react-query";
 
-import { toast } from "@/shared/lib/toast";
-
 import { fetchGeneralSettings } from "../api/general-settings.api";
 import {
   fetchDeliveries,
@@ -132,11 +130,9 @@ export const useGeneralSettings = () => {
     isSavingTemplate: templateMutation.isPending,
     onTestGateway: () => gatewayMutation.mutate(),
     onRefreshDeliveries: () => void deliveriesQuery.refetch(),
-    onShowBlockedKeywords: () =>
-      toast.info(
-        settingsQuery.data?.blockedKeywords.length
-          ? settingsQuery.data.blockedKeywords.join("، ")
-          : "لا يوجد حاليًا",
-      ),
+    isBlockedKeywordsOpen: params.dialog === "blocked-keywords",
+    onShowBlockedKeywords: () => void setParams({ dialog: "blocked-keywords" }),
+    onBlockedKeywordsOpenChange: (open: boolean) =>
+      void setParams({ dialog: open ? "blocked-keywords" : null }),
   };
 };

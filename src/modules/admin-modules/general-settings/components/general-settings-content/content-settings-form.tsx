@@ -17,16 +17,20 @@ interface ContentSettingsFormProps {
   form: UseFormReturn<ContentSettingsValues>;
   onSaved: () => void;
   standards?: ContentStandards;
-  blockedKeywordsCount: number;
+  blockedKeywords: string[];
+  isBlockedKeywordsOpen: boolean;
   onShowBlockedKeywords: () => void;
+  onBlockedKeywordsOpenChange: (open: boolean) => void;
 }
 
 export const ContentSettingsForm = ({
   form,
   onSaved,
   standards,
-  blockedKeywordsCount,
+  blockedKeywords,
+  isBlockedKeywordsOpen,
   onShowBlockedKeywords,
+  onBlockedKeywordsOpenChange,
 }: ContentSettingsFormProps) => {
   return (
     <form
@@ -45,8 +49,10 @@ export const ContentSettingsForm = ({
 
           <ContentGovernanceSection
             control={form.control}
-            blockedKeywordsCount={blockedKeywordsCount}
+            blockedKeywords={blockedKeywords}
+            isBlockedKeywordsOpen={isBlockedKeywordsOpen}
             onShowBlockedKeywords={onShowBlockedKeywords}
+            onBlockedKeywordsOpenChange={onBlockedKeywordsOpenChange}
           />
         </div>
       </div>

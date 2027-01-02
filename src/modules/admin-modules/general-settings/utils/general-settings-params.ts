@@ -12,4 +12,5 @@ export const generalSettingsParams = {
   )
     .withDefault("platform")
     .withOptions(urlOptions),
+  dialog: parseAsStringEnum(["blocked-keywords"]).withOptions(urlOptions),
 };
