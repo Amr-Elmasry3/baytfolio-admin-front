@@ -41,7 +41,6 @@ export const teamUserStatusOptions: Array<{
 }> = [
   { value: "active", label: "نشط" },
   { value: "suspended", label: "معطل" },
-  { value: "inactive", label: "غير نشط" },
 ];
 
 export const roleNameByKey: Record<TeamUserRole, string> = {

@@ -7,7 +7,6 @@ import {
   type PermissionsFormInput,
   type PermissionsFormValues,
 } from "../schemas/permissions-form.schema";
-import { toast } from "@/shared/lib/toast";
 import type {
   PermissionGroupDefinition,
   RoleSummary,
@@ -61,6 +60,11 @@ export const usePermissionsRoleEditor = ({
     onDraftChange(next);
   };
 
+  const discardChanges = () => {
+    form.reset({ permissions: savedPermissions });
+    onDraftChange(savedPermissions);
+  };
+
   return {
     formId,
     isSuperAdmin,
@@ -75,12 +79,8 @@ export const usePermissionsRoleEditor = ({
           ? selectedPermissions.filter((key) => !editableSet.has(key))
           : [...new Set([...selectedPermissions, ...editableKeys])],
       ),
-    restoreDefaults: () =>
-      toast.info("استعادة الصلاحيات الافتراضية غير متاحة حاليًا"),
-    discardChanges: () => {
-      form.reset({ permissions: savedPermissions });
-      onDraftChange(savedPermissions);
-    },
+    restoreDefaults: discardChanges,
+    discardChanges,
     submitForm: form.handleSubmit((values) => onSave(values.permissions)),
   };
 };

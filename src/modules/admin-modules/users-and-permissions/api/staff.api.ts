@@ -54,10 +54,9 @@ export const fetchStaff = async (query: {
   if (query.search.trim()) params.search = query.search.trim();
   if (query.role !== "all")
     params.role = roleNameByKey[query.role as TeamUserRole] ?? query.role;
-  // Live-tested: 1=نشط, 3=معطل, 0=غير نشط (empty currently).
+  // Live-tested: 1=نشط, 3=معطل.
   if (query.status === "active") params.status = 1;
   if (query.status === "suspended") params.status = 3;
-  if (query.status === "inactive") params.status = 0;
   const { data } = await httpClient.get("/v1/admin/staff", { params });
   const payload = rec(rec(data).data);
   return {
